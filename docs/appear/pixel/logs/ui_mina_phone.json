@@ -1,0 +1,2312 @@
+{
+ "VIEW": "phone",
+ "isPhone": true,
+ "ok": 57,
+ "ng": 0,
+ "steps": [
+  {
+   "ok": true,
+   "m": "準備：主人公・ミナ（thief Lv5）。加入したとき何も装備していない。短弓（bow）・短剣（dagger）はゲームのデータで装備できる"
+  },
+  {
+   "ok": true,
+   "m": "［装備なし（加入したまま）］ミナ：加入したまま → なかまの画面の立ち絵 base_plain（そうびの画面の絵 —）"
+  },
+  {
+   "ok": true,
+   "m": "［装備なし（加入したまま）］ミナ：そのまま戦闘 → 背面に合成（pixel:dir:back・装備 {\"weapon\":null,\"armor\":null,\"shield\":null,\"head\":null,\"acc\":null}）"
+  },
+  {
+   "ok": true,
+   "m": "［装備なし（加入したまま）］ミナ：勝利の振り向き → 正面にも同じ装備を合成（pixel:dir:front・範囲 {\"w\":0.84,\"h\":1.16}）"
+  },
+  {
+   "ok": true,
+   "m": "［装備なし（加入したまま）］ミナ：戦闘のあとのメニュー：戦闘の前と同じ装備・同じ部品（base_plain）"
+  },
+  {
+   "ok": true,
+   "m": "［装備なし（加入したまま）］ミナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜193px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）"
+  },
+  {
+   "ok": true,
+   "m": "［装備なし（加入したまま）］戦闘のあとフィールドへ戻った"
+  },
+  {
+   "ok": true,
+   "m": "［銅の剣を装備（v9.8.5 片手剣）］ミナ：装備メニューで weapon:copper_sword → なかまの画面の立ち絵 base_plain weapon_sword hand（そうびの画面の絵 base_plain weapon_sword hand）"
+  },
+  {
+   "ok": true,
+   "m": "［銅の剣を装備（v9.8.5 片手剣）］ミナ：キャンセル（［そうび］→ 武器 → 品の一覧で Esc）→ 装備も絵も変わらない（{\"weapon\":\"copper_sword\",\"armor\":null,\"shield\":null,\"head\":null,\"acc\":null}・そうびの画面の絵 base_plain weapon_sword hand）"
+  },
+  {
+   "ok": true,
+   "m": "［銅の剣を装備（v9.8.5 片手剣）］ミナ：そのまま戦闘 → 背面に合成（pixel:dir:back・装備 {\"weapon\":\"copper_sword\",\"armor\":null,\"shield\":null,\"head\":null,\"acc\":null}）"
+  },
+  {
+   "ok": true,
+   "m": "［銅の剣を装備（v9.8.5 片手剣）］ミナ：勝利の振り向き → 正面にも同じ装備を合成（pixel:dir:front・範囲 {\"w\":0.84,\"h\":1.16}）"
+  },
+  {
+   "ok": true,
+   "m": "［銅の剣を装備（v9.8.5 片手剣）］ミナ：戦闘のあとのメニュー：戦闘の前と同じ装備・同じ部品（base_plain weapon_sword hand）"
+  },
+  {
+   "ok": true,
+   "m": "［銅の剣を装備（v9.8.5 片手剣）］ミナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜193px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）"
+  },
+  {
+   "ok": true,
+   "m": "［銅の剣を装備（v9.8.5 片手剣）］戦闘のあとフィールドへ戻った"
+  },
+  {
+   "ok": true,
+   "m": "［銅の剣 → 短弓に持ち替え］ミナ：装備メニューで weapon:short_bow → なかまの画面の立ち絵 base_plain weapon_bow hand（そうびの画面の絵 base_plain weapon_bow hand）"
+  },
+  {
+   "ok": true,
+   "m": "［銅の剣 → 短弓に持ち替え］ミナ：キャンセル（［そうび］→ 武器 → 品の一覧で Esc）→ 装備も絵も変わらない（{\"weapon\":\"short_bow\",\"armor\":null,\"shield\":null,\"head\":null,\"acc\":null}・そうびの画面の絵 base_plain weapon_bow hand）"
+  },
+  {
+   "ok": true,
+   "m": "［銅の剣 → 短弓に持ち替え］ミナ：そのまま戦闘 → 背面に合成（pixel:dir:back・装備 {\"weapon\":\"short_bow\",\"armor\":null,\"shield\":null,\"head\":null,\"acc\":null}）"
+  },
+  {
+   "ok": true,
+   "m": "［銅の剣 → 短弓に持ち替え］ミナ：勝利の振り向き → 正面にも同じ装備を合成（pixel:dir:front・範囲 {\"w\":0.84,\"h\":1.16}）"
+  },
+  {
+   "ok": true,
+   "m": "［銅の剣 → 短弓に持ち替え］ミナ：戦闘のあとのメニュー：戦闘の前と同じ装備・同じ部品（base_plain weapon_bow hand）"
+  },
+  {
+   "ok": true,
+   "m": "［銅の剣 → 短弓に持ち替え］ミナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜193px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）"
+  },
+  {
+   "ok": true,
+   "m": "［銅の剣 → 短弓に持ち替え］戦闘のあとフィールドへ戻った"
+  },
+  {
+   "ok": true,
+   "m": "［短弓 → 短剣に持ち替え］ミナ：装備メニューで weapon:dagger → なかまの画面の立ち絵 base_plain weapon_dagger（そうびの画面の絵 base_plain weapon_dagger）"
+  },
+  {
+   "ok": true,
+   "m": "［短弓 → 短剣に持ち替え］ミナ：キャンセル（［そうび］→ 武器 → 品の一覧で Esc）→ 装備も絵も変わらない（{\"weapon\":\"dagger\",\"armor\":null,\"shield\":null,\"head\":null,\"acc\":null}・そうびの画面の絵 base_plain weapon_dagger）"
+  },
+  {
+   "ok": true,
+   "m": "［短弓 → 短剣に持ち替え］ミナ：そのまま戦闘 → 背面に合成（pixel:dir:back・装備 {\"weapon\":\"dagger\",\"armor\":null,\"shield\":null,\"head\":null,\"acc\":null}）"
+  },
+  {
+   "ok": true,
+   "m": "［短弓 → 短剣に持ち替え］ミナ：勝利の振り向き → 正面にも同じ装備を合成（pixel:dir:front・範囲 {\"w\":0.84,\"h\":1.16}）"
+  },
+  {
+   "ok": true,
+   "m": "［短弓 → 短剣に持ち替え］ミナ：戦闘のあとのメニュー：戦闘の前と同じ装備・同じ部品（base_plain weapon_dagger）"
+  },
+  {
+   "ok": true,
+   "m": "［短弓 → 短剣に持ち替え］ミナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜193px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）"
+  },
+  {
+   "ok": true,
+   "m": "［短弓 → 短剣に持ち替え］戦闘のあとフィールドへ戻った"
+  },
+  {
+   "ok": true,
+   "m": "［武器をはずす（解除）］ミナ：装備メニューで weapon:はずす → なかまの画面の立ち絵 base_plain（そうびの画面の絵 base_plain）"
+  },
+  {
+   "ok": true,
+   "m": "［武器をはずす（解除）］ミナ：そのまま戦闘 → 背面に合成（pixel:dir:back・装備 {\"weapon\":null,\"armor\":null,\"shield\":null,\"head\":null,\"acc\":null}）"
+  },
+  {
+   "ok": true,
+   "m": "［武器をはずす（解除）］ミナ：勝利の振り向き → 正面にも同じ装備を合成（pixel:dir:front・範囲 {\"w\":0.84,\"h\":1.16}）"
+  },
+  {
+   "ok": true,
+   "m": "［武器をはずす（解除）］ミナ：戦闘のあとのメニュー：戦闘の前と同じ装備・同じ部品（base_plain）"
+  },
+  {
+   "ok": true,
+   "m": "［武器をはずす（解除）］ミナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜193px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）"
+  },
+  {
+   "ok": true,
+   "m": "［武器をはずす（解除）］戦闘のあとフィールドへ戻った"
+  },
+  {
+   "ok": true,
+   "m": "ミナ：メニューの足もと（枠の下辺）・左右の中心・1 ドットの大きさが 5 つとも同じ（下辺 270.9・中心 195・1 ドット 0.7037px）"
+  },
+  {
+   "ok": true,
+   "m": "ミナ：弓・短剣の先まで、絵の枠と画面の中に収まる（見切れなし）"
+  },
+  {
+   "ok": true,
+   "m": "ミナ：戦闘の背面・勝利の正面の範囲（カメラ合わせ・影・HP の位置）が組み合わせで同じ（背面 0.99×1.16 0.99×1.16 0.99×1.16 0.99×1.16 0.99×1.16／正面 0.84×1.16 0.84×1.16 0.84×1.16 0.84×1.16 0.84×1.16）"
+  },
+  {
+   "ok": true,
+   "m": "ミナ：勝利の正面の画面の足もと・高さが組み合わせで同じ（同じ瞬間の主人公との差・比：Δ足もと 0.6px・高さ比 1.007／Δ足もと 0.6px・高さ比 1.007／Δ足もと 0.6px・高さ比 1.007／Δ足もと 0.6px・高さ比 1.007／Δ足もと 0.6px・高さ比 1.007）"
+  },
+  {
+   "ok": true,
+   "m": "銅の剣：手ぶらにならず、片手剣がメニュー正面・戦闘の背面・勝利の正面の 3 つに出る（柄の上に拳を描き直す）"
+  },
+  {
+   "ok": true,
+   "m": "剣 → 弓に持ち替え：剣は消える"
+  },
+  {
+   "ok": true,
+   "m": "短弓：同じ装備ID（short_bow）が、メニュー正面・戦闘の背面・勝利の正面の 3 つに出る（弓の握りの上に拳を描き直す）"
+  },
+  {
+   "ok": true,
+   "m": "短剣に持ち替え：弓は消え、短剣（元の絵の 2 本）が 3 つの向きに出る"
+  },
+  {
+   "ok": true,
+   "m": "武器をはずすと手ぶら（素の絵 base_plain。短剣・弓のドットは残らない）"
+  },
+  {
+   "ok": true,
+   "m": "セーブ（スロット 1）に外見の情報を書かない（部品の名前・画像なし。LocalStorage に外見のためのキーなし：5 個のキー）"
+  },
+  {
+   "ok": true,
+   "m": "セーブを読み直す（ページの読み込み直し）：装備ID short_bow のまま → 3 つの向きとも弓。短剣を装備したセーブ（装備ID dagger）は 3 つの向きとも短剣（base_plain weapon_bow／base_plain weapon_bow／base_plain weapon_bow）"
+  },
+  {
+   "ok": true,
+   "m": "以前の版のセーブ v983（8861f81・外見の版 v9.8.3）：パーティ（hero・lina・mina・kyle）と、全員の装備ID が作ったときと同じ（ミナ \"copper_sword\"）"
+  },
+  {
+   "ok": true,
+   "m": "以前の版のセーブ v983（8861f81・外見の版 v9.8.3）：所持数が作ったときと同じ（{\"copper_sword\":1,\"short_bow\":2,\"dagger\":1,\"herb\":5}・1234G）"
+  },
+  {
+   "ok": true,
+   "m": "以前の版のセーブ v983（8861f81・外見の版 v9.8.3）：装備ID から、3 つの向きとも対応する外見になる（hero＝base_helm armor_heavy head_helm weapon_sword／lina＝base_plain armor_robe head_cap weapon_staff／mina＝base_plain weapon_sword／kyle＝base_plain armor_heavy shield weapon_spear）"
+  },
+  {
+   "ok": true,
+   "m": "以前の版のセーブ v983（8861f81・外見の版 v9.8.3）：読んだだけではセーブを書き換えない（LocalStorage の中身・セーブのファイルとも同じ）"
+  },
+  {
+   "ok": true,
+   "m": "以前の版のセーブ v983（8861f81・外見の版 v9.8.3）：ミナ（銅の剣）は、なかまの画面・戦闘の背面・勝利の正面とも片手剣（base_plain weapon_sword hand）"
+  },
+  {
+   "ok": true,
+   "m": "以前の版のセーブ v972（4ed959b・外見の版 v9.7）：パーティ（hero・lina・mina・kyle）と、全員の装備ID が作ったときと同じ（ミナ \"copper_sword\"）"
+  },
+  {
+   "ok": true,
+   "m": "以前の版のセーブ v972（4ed959b・外見の版 v9.7）：所持数が作ったときと同じ（{\"copper_sword\":1,\"short_bow\":2,\"dagger\":1,\"herb\":5}・1234G）"
+  },
+  {
+   "ok": true,
+   "m": "以前の版のセーブ v972（4ed959b・外見の版 v9.7）：装備ID から、3 つの向きとも対応する外見になる（hero＝base_helm armor_heavy head_helm weapon_sword／lina＝base_plain armor_robe head_cap weapon_staff／mina＝base_plain weapon_sword／kyle＝base_plain armor_heavy shield weapon_spear）"
+  },
+  {
+   "ok": true,
+   "m": "以前の版のセーブ v972（4ed959b・外見の版 v9.7）：読んだだけではセーブを書き換えない（LocalStorage の中身・セーブのファイルとも同じ）"
+  },
+  {
+   "ok": true,
+   "m": "以前の版のセーブ v972（4ed959b・外見の版 v9.7）：ミナ（銅の剣）は、なかまの画面・戦闘の背面・勝利の正面とも片手剣（base_plain weapon_sword hand）"
+  },
+  {
+   "ok": true,
+   "m": "ページのエラーなし"
+  },
+  {
+   "ok": true,
+   "m": "読み込みの失敗なし"
+  }
+ ],
+ "rec": {
+  "plain": {
+   "name": "装備なし（加入したまま）",
+   "ui": {},
+   "menu": {
+    "mina": {
+     "actor": "mina",
+     "st": "ok",
+     "parts": "base_plain",
+     "skipped": null,
+     "view": "menu",
+     "job": "thief",
+     "rect": {
+      "top": 80.9,
+      "bottom": 270.9,
+      "left": 124.6,
+      "right": 265.4,
+      "w": 140.7,
+      "h": 190,
+      "cx": 195
+     },
+     "px": 0.7037,
+     "pxw": 0.7037,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": null,
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 48,
+      "maxMp": 19,
+      "atk": 15,
+      "def": 8,
+      "agi": 21,
+      "mag": 7,
+      "mdef": 2,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   },
+   "cancel": {},
+   "battle": {
+    "mina": {
+     "id": "mina",
+     "model": "pixel:dir:back",
+     "ready": true,
+     "anim": "Idle",
+     "dead": false,
+     "status": "2D",
+     "job": "thief",
+     "sprite": "mina",
+     "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/mina/back.png?v=a2574b1ab4",
+     "pd": "ok",
+     "ea": "[\"mina\",\"thief\",\"\",\"px:v9.9.1\",\"back\",[]]",
+     "eaWait": false,
+     "eaModel": null,
+     "vis": true,
+     "size": {
+      "w": 0.99,
+      "h": 1.16
+     }
+    },
+    "hero": {
+     "id": "hero",
+     "model": "pixel:dir:back",
+     "ready": true,
+     "anim": "Idle",
+     "dead": false,
+     "status": "2D",
+     "job": "warrior",
+     "sprite": "hero_warrior",
+     "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/back.png?v=d12d883c98",
+     "pd": "ok",
+     "ea": "[\"hero\",\"warrior\",\"\",\"px:v9.9.1\",\"back\",[]]",
+     "eaWait": false,
+     "eaModel": null,
+     "vis": true,
+     "size": {
+      "w": 0.84,
+      "h": 1.17
+     }
+    },
+    "equip": {
+     "mina": {
+      "weapon": null,
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     }
+    },
+    "fell": [],
+    "rects": {
+     "hero": {
+      "x": 176.7,
+      "y": 330.9,
+      "w": 72.5,
+      "h": 90.2
+     },
+     "mina": {
+      "x": 245.6,
+      "y": 331.5,
+      "w": 84.1,
+      "h": 90.2
+     }
+    },
+    "victory": {
+     "mina": {
+      "id": "mina",
+      "model": "pixel:dir:front",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "thief",
+      "sprite": "mina",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/mina/front.png?v=df0287d372",
+      "pd": "ok",
+      "ea": "[\"mina\",\"thief\",\"\",\"px:v9.9.1\",\"front\",[]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.84,
+       "h": 1.16
+      }
+     },
+     "hero": {
+      "id": "hero",
+      "model": "pixel:dir:front",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "warrior",
+      "sprite": "hero_warrior",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/front.png?v=67103f3a18",
+      "pd": "ok",
+      "ea": "[\"hero\",\"warrior\",\"\",\"px:v9.9.1\",\"front\",[]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.75,
+       "h": 1.15
+      }
+     }
+    },
+    "vrects": {
+     "hero": {
+      "x": 179.2,
+      "y": 322.4,
+      "w": 64.6,
+      "h": 89.6
+     },
+     "mina": {
+      "x": 260.8,
+      "y": 321.8,
+      "w": 71.9,
+      "h": 90.2
+     }
+    },
+    "cover": {
+     "wins": [
+      {
+       "cls": "rw-panel result-victory result-simple rs",
+       "x": 12,
+       "y": 4,
+       "w": 367,
+       "h": 189
+      }
+     ],
+     "hero": {
+      "covered": 0,
+      "headCovered": 0,
+      "fullCovered": 0,
+      "fullTop": 326,
+      "rect": {
+       "x": 179,
+       "y": 326,
+       "w": 65,
+       "h": 90
+      }
+     },
+     "mina": {
+      "covered": 0,
+      "headCovered": 0,
+      "fullCovered": 0,
+      "fullTop": 325,
+      "rect": {
+       "x": 261,
+       "y": 325,
+       "w": 72,
+       "h": 90
+      }
+     }
+    },
+    "panel": {
+     "cls": "rw-panel result-victory result-simple rs-top",
+     "top": 4,
+     "bottom": 193,
+     "h": 189,
+     "scroll": null,
+     "close": {
+      "top": 140,
+      "bottom": 184,
+      "in": true
+     },
+     "more": false
+    },
+    "vrects2": {
+     "hero": {
+      "x": 179.2,
+      "y": 331.5,
+      "w": 64,
+      "h": 89.6
+     },
+     "mina": {
+      "x": 260.8,
+      "y": 331.5,
+      "w": 71.9,
+      "h": 90.2
+     }
+    },
+    "ended": true
+   },
+   "after": {
+    "mina": {
+     "actor": "mina",
+     "st": "ok",
+     "parts": "base_plain",
+     "skipped": null,
+     "view": "menu",
+     "job": "thief",
+     "rect": {
+      "top": 80.9,
+      "bottom": 270.9,
+      "left": 124.6,
+      "right": 265.4,
+      "w": 140.7,
+      "h": 190,
+      "cx": 195
+     },
+     "px": 0.7037,
+     "pxw": 0.7037,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": null,
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 48,
+      "maxMp": 19,
+      "atk": 15,
+      "def": 8,
+      "agi": 21,
+      "mag": 7,
+      "mdef": 2,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   }
+  },
+  "sword": {
+   "name": "銅の剣を装備（v9.8.5 片手剣）",
+   "ui": {
+    "mina": {
+     "done": [
+      "weapon:copper_sword"
+     ],
+     "head": "base_plain weapon_sword hand"
+    }
+   },
+   "menu": {
+    "mina": {
+     "actor": "mina",
+     "st": "ok",
+     "parts": "base_plain weapon_sword hand",
+     "skipped": null,
+     "view": "menu",
+     "job": "thief",
+     "rect": {
+      "top": 80.9,
+      "bottom": 270.9,
+      "left": 124.6,
+      "right": 265.4,
+      "w": 140.7,
+      "h": 190,
+      "cx": 195
+     },
+     "px": 0.7037,
+     "pxw": 0.7037,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": "copper_sword",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 48,
+      "maxMp": 19,
+      "atk": 23,
+      "def": 8,
+      "agi": 21,
+      "mag": 7,
+      "mdef": 2,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   },
+   "cancel": {
+    "mina": {
+     "same": true,
+     "back": true,
+     "head0": "base_plain weapon_sword hand",
+     "head1": "base_plain weapon_sword hand",
+     "before": "{\"weapon\":\"copper_sword\",\"armor\":null,\"shield\":null,\"head\":null,\"acc\":null}"
+    }
+   },
+   "battle": {
+    "mina": {
+     "id": "mina",
+     "model": "pixel:dir:back",
+     "ready": true,
+     "anim": "Idle",
+     "dead": false,
+     "status": "2D",
+     "job": "thief",
+     "sprite": "mina",
+     "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/mina/back.png?v=a2574b1ab4",
+     "pd": "ok",
+     "ea": "[\"mina\",\"thief\",\"\",\"px:v9.9.1\",\"back\",[\"copper_sword\"]]",
+     "eaWait": false,
+     "eaModel": null,
+     "vis": true,
+     "size": {
+      "w": 0.99,
+      "h": 1.16
+     }
+    },
+    "hero": {
+     "id": "hero",
+     "model": "pixel:dir:back",
+     "ready": true,
+     "anim": "Idle",
+     "dead": false,
+     "status": "2D",
+     "job": "warrior",
+     "sprite": "hero_warrior",
+     "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/back.png?v=d12d883c98",
+     "pd": "ok",
+     "ea": "[\"hero\",\"warrior\",\"\",\"px:v9.9.1\",\"back\",[]]",
+     "eaWait": false,
+     "eaModel": null,
+     "vis": true,
+     "size": {
+      "w": 0.84,
+      "h": 1.17
+     }
+    },
+    "equip": {
+     "mina": {
+      "weapon": "copper_sword",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     }
+    },
+    "fell": [],
+    "rects": {
+     "hero": {
+      "x": 177.3,
+      "y": 330.9,
+      "w": 72.5,
+      "h": 90.2
+     },
+     "mina": {
+      "x": 245.6,
+      "y": 331.5,
+      "w": 84.1,
+      "h": 90.2
+     }
+    },
+    "victory": {
+     "mina": {
+      "id": "mina",
+      "model": "pixel:dir:front",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "thief",
+      "sprite": "mina",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/mina/front.png?v=df0287d372",
+      "pd": "ok",
+      "ea": "[\"mina\",\"thief\",\"\",\"px:v9.9.1\",\"front\",[\"copper_sword\"]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.84,
+       "h": 1.16
+      }
+     },
+     "hero": {
+      "id": "hero",
+      "model": "pixel:dir:front",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "warrior",
+      "sprite": "hero_warrior",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/front.png?v=67103f3a18",
+      "pd": "ok",
+      "ea": "[\"hero\",\"warrior\",\"\",\"px:v9.9.1\",\"front\",[]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.75,
+       "h": 1.15
+      }
+     }
+    },
+    "vrects": {
+     "hero": {
+      "x": 179.2,
+      "y": 324.8,
+      "w": 64.6,
+      "h": 89.6
+     },
+     "mina": {
+      "x": 260.8,
+      "y": 324.2,
+      "w": 71.9,
+      "h": 90.2
+     }
+    },
+    "cover": {
+     "wins": [
+      {
+       "cls": "rw-panel result-victory result-simple rs",
+       "x": 12,
+       "y": 4,
+       "w": 367,
+       "h": 189
+      }
+     ],
+     "hero": {
+      "covered": 0,
+      "headCovered": 0,
+      "fullCovered": 0,
+      "fullTop": 325,
+      "rect": {
+       "x": 179,
+       "y": 325,
+       "w": 65,
+       "h": 90
+      }
+     },
+     "mina": {
+      "covered": 0,
+      "headCovered": 0,
+      "fullCovered": 0,
+      "fullTop": 325,
+      "rect": {
+       "x": 261,
+       "y": 325,
+       "w": 72,
+       "h": 90
+      }
+     }
+    },
+    "panel": {
+     "cls": "rw-panel result-victory result-simple rs-top",
+     "top": 4,
+     "bottom": 193,
+     "h": 189,
+     "scroll": null,
+     "close": {
+      "top": 140,
+      "bottom": 184,
+      "in": true
+     },
+     "more": false
+    },
+    "vrects2": {
+     "hero": {
+      "x": 179.2,
+      "y": 331.5,
+      "w": 64,
+      "h": 89.6
+     },
+     "mina": {
+      "x": 260.8,
+      "y": 331.5,
+      "w": 71.9,
+      "h": 90.2
+     }
+    },
+    "ended": true
+   },
+   "after": {
+    "mina": {
+     "actor": "mina",
+     "st": "ok",
+     "parts": "base_plain weapon_sword hand",
+     "skipped": null,
+     "view": "menu",
+     "job": "thief",
+     "rect": {
+      "top": 80.9,
+      "bottom": 270.9,
+      "left": 124.6,
+      "right": 265.4,
+      "w": 140.7,
+      "h": 190,
+      "cx": 195
+     },
+     "px": 0.7037,
+     "pxw": 0.7037,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": "copper_sword",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 48,
+      "maxMp": 19,
+      "atk": 23,
+      "def": 8,
+      "agi": 21,
+      "mag": 7,
+      "mdef": 2,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   }
+  },
+  "equip": {
+   "name": "銅の剣 → 短弓に持ち替え",
+   "ui": {
+    "mina": {
+     "done": [
+      "weapon:short_bow"
+     ],
+     "head": "base_plain weapon_bow hand"
+    }
+   },
+   "menu": {
+    "mina": {
+     "actor": "mina",
+     "st": "ok",
+     "parts": "base_plain weapon_bow hand",
+     "skipped": null,
+     "view": "menu",
+     "job": "thief",
+     "rect": {
+      "top": 80.9,
+      "bottom": 270.9,
+      "left": 124.6,
+      "right": 265.4,
+      "w": 140.7,
+      "h": 190,
+      "cx": 195
+     },
+     "px": 0.7037,
+     "pxw": 0.7037,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": "short_bow",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 48,
+      "maxMp": 19,
+      "atk": 22,
+      "def": 8,
+      "agi": 21,
+      "mag": 7,
+      "mdef": 2,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   },
+   "cancel": {
+    "mina": {
+     "same": true,
+     "back": true,
+     "head0": "base_plain weapon_bow hand",
+     "head1": "base_plain weapon_bow hand",
+     "before": "{\"weapon\":\"short_bow\",\"armor\":null,\"shield\":null,\"head\":null,\"acc\":null}"
+    }
+   },
+   "battle": {
+    "mina": {
+     "id": "mina",
+     "model": "pixel:dir:back",
+     "ready": true,
+     "anim": "Idle",
+     "dead": false,
+     "status": "2D",
+     "job": "thief",
+     "sprite": "mina",
+     "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/mina/back.png?v=a2574b1ab4",
+     "pd": "ok",
+     "ea": "[\"mina\",\"thief\",\"\",\"px:v9.9.1\",\"back\",[\"short_bow\"]]",
+     "eaWait": false,
+     "eaModel": null,
+     "vis": true,
+     "size": {
+      "w": 0.99,
+      "h": 1.16
+     }
+    },
+    "hero": {
+     "id": "hero",
+     "model": "pixel:dir:back",
+     "ready": true,
+     "anim": "Idle",
+     "dead": false,
+     "status": "2D",
+     "job": "warrior",
+     "sprite": "hero_warrior",
+     "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/back.png?v=d12d883c98",
+     "pd": "ok",
+     "ea": "[\"hero\",\"warrior\",\"\",\"px:v9.9.1\",\"back\",[]]",
+     "eaWait": false,
+     "eaModel": null,
+     "vis": true,
+     "size": {
+      "w": 0.84,
+      "h": 1.17
+     }
+    },
+    "equip": {
+     "mina": {
+      "weapon": "short_bow",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     }
+    },
+    "fell": [],
+    "rects": {
+     "hero": {
+      "x": 177.3,
+      "y": 330.9,
+      "w": 72.5,
+      "h": 90.2
+     },
+     "mina": {
+      "x": 245.6,
+      "y": 331.5,
+      "w": 84.1,
+      "h": 90.2
+     }
+    },
+    "victory": {
+     "mina": {
+      "id": "mina",
+      "model": "pixel:dir:front",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "thief",
+      "sprite": "mina",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/mina/front.png?v=df0287d372",
+      "pd": "ok",
+      "ea": "[\"mina\",\"thief\",\"\",\"px:v9.9.1\",\"front\",[\"short_bow\"]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.84,
+       "h": 1.16
+      }
+     },
+     "hero": {
+      "id": "hero",
+      "model": "pixel:dir:front",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "warrior",
+      "sprite": "hero_warrior",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/front.png?v=67103f3a18",
+      "pd": "ok",
+      "ea": "[\"hero\",\"warrior\",\"\",\"px:v9.9.1\",\"front\",[]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.75,
+       "h": 1.15
+      }
+     }
+    },
+    "vrects": {
+     "hero": {
+      "x": 179.2,
+      "y": 324.8,
+      "w": 64.6,
+      "h": 89.6
+     },
+     "mina": {
+      "x": 260.8,
+      "y": 324.2,
+      "w": 71.9,
+      "h": 90.2
+     }
+    },
+    "cover": {
+     "wins": [
+      {
+       "cls": "rw-panel result-victory result-simple rs",
+       "x": 12,
+       "y": 4,
+       "w": 367,
+       "h": 189
+      }
+     ],
+     "hero": {
+      "covered": 0,
+      "headCovered": 0,
+      "fullCovered": 0,
+      "fullTop": 324,
+      "rect": {
+       "x": 179,
+       "y": 324,
+       "w": 65,
+       "h": 90
+      }
+     },
+     "mina": {
+      "covered": 0,
+      "headCovered": 0,
+      "fullCovered": 0,
+      "fullTop": 324,
+      "rect": {
+       "x": 261,
+       "y": 324,
+       "w": 72,
+       "h": 90
+      }
+     }
+    },
+    "panel": {
+     "cls": "rw-panel result-victory result-simple rs-top",
+     "top": 4,
+     "bottom": 193,
+     "h": 189,
+     "scroll": null,
+     "close": {
+      "top": 140,
+      "bottom": 184,
+      "in": true
+     },
+     "more": false
+    },
+    "vrects2": {
+     "hero": {
+      "x": 179.2,
+      "y": 331.5,
+      "w": 64,
+      "h": 89.6
+     },
+     "mina": {
+      "x": 260.8,
+      "y": 331.5,
+      "w": 71.9,
+      "h": 90.2
+     }
+    },
+    "ended": true
+   },
+   "after": {
+    "mina": {
+     "actor": "mina",
+     "st": "ok",
+     "parts": "base_plain weapon_bow hand",
+     "skipped": null,
+     "view": "menu",
+     "job": "thief",
+     "rect": {
+      "top": 80.9,
+      "bottom": 270.9,
+      "left": 124.6,
+      "right": 265.4,
+      "w": 140.7,
+      "h": 190,
+      "cx": 195
+     },
+     "px": 0.7037,
+     "pxw": 0.7037,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": "short_bow",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 48,
+      "maxMp": 19,
+      "atk": 22,
+      "def": 8,
+      "agi": 21,
+      "mag": 7,
+      "mdef": 2,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   }
+  },
+  "swap": {
+   "name": "短弓 → 短剣に持ち替え",
+   "ui": {
+    "mina": {
+     "done": [
+      "weapon:dagger"
+     ],
+     "head": "base_plain weapon_dagger"
+    }
+   },
+   "menu": {
+    "mina": {
+     "actor": "mina",
+     "st": "ok",
+     "parts": "base_plain weapon_dagger",
+     "skipped": null,
+     "view": "menu",
+     "job": "thief",
+     "rect": {
+      "top": 80.9,
+      "bottom": 270.9,
+      "left": 124.6,
+      "right": 265.4,
+      "w": 140.7,
+      "h": 190,
+      "cx": 195
+     },
+     "px": 0.7037,
+     "pxw": 0.7037,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": "dagger",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 48,
+      "maxMp": 19,
+      "atk": 20,
+      "def": 8,
+      "agi": 23,
+      "mag": 7,
+      "mdef": 2,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   },
+   "cancel": {
+    "mina": {
+     "same": true,
+     "back": true,
+     "head0": "base_plain weapon_dagger",
+     "head1": "base_plain weapon_dagger",
+     "before": "{\"weapon\":\"dagger\",\"armor\":null,\"shield\":null,\"head\":null,\"acc\":null}"
+    }
+   },
+   "battle": {
+    "mina": {
+     "id": "mina",
+     "model": "pixel:dir:back",
+     "ready": true,
+     "anim": "Idle",
+     "dead": false,
+     "status": "2D",
+     "job": "thief",
+     "sprite": "mina",
+     "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/mina/back.png?v=a2574b1ab4",
+     "pd": "ok",
+     "ea": "[\"mina\",\"thief\",\"\",\"px:v9.9.1\",\"back\",[\"dagger\"]]",
+     "eaWait": false,
+     "eaModel": null,
+     "vis": true,
+     "size": {
+      "w": 0.99,
+      "h": 1.16
+     }
+    },
+    "hero": {
+     "id": "hero",
+     "model": "pixel:dir:back",
+     "ready": true,
+     "anim": "Idle",
+     "dead": false,
+     "status": "2D",
+     "job": "warrior",
+     "sprite": "hero_warrior",
+     "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/back.png?v=d12d883c98",
+     "pd": "ok",
+     "ea": "[\"hero\",\"warrior\",\"\",\"px:v9.9.1\",\"back\",[]]",
+     "eaWait": false,
+     "eaModel": null,
+     "vis": true,
+     "size": {
+      "w": 0.84,
+      "h": 1.17
+     }
+    },
+    "equip": {
+     "mina": {
+      "weapon": "dagger",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     }
+    },
+    "fell": [],
+    "rects": {
+     "hero": {
+      "x": 177.3,
+      "y": 330.9,
+      "w": 72.5,
+      "h": 90.2
+     },
+     "mina": {
+      "x": 245.6,
+      "y": 331.5,
+      "w": 84.1,
+      "h": 90.2
+     }
+    },
+    "victory": {
+     "mina": {
+      "id": "mina",
+      "model": "pixel:dir:front",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "thief",
+      "sprite": "mina",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/mina/front.png?v=df0287d372",
+      "pd": "ok",
+      "ea": "[\"mina\",\"thief\",\"\",\"px:v9.9.1\",\"front\",[\"dagger\"]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.84,
+       "h": 1.16
+      }
+     },
+     "hero": {
+      "id": "hero",
+      "model": "pixel:dir:front",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "warrior",
+      "sprite": "hero_warrior",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/front.png?v=67103f3a18",
+      "pd": "ok",
+      "ea": "[\"hero\",\"warrior\",\"\",\"px:v9.9.1\",\"front\",[]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.75,
+       "h": 1.15
+      }
+     }
+    },
+    "vrects": {
+     "hero": {
+      "x": 179.2,
+      "y": 330.3,
+      "w": 64,
+      "h": 89.6
+     },
+     "mina": {
+      "x": 260.8,
+      "y": 329.7,
+      "w": 71.9,
+      "h": 90.2
+     }
+    },
+    "cover": {
+     "wins": [
+      {
+       "cls": "rw-panel result-victory result-simple rs",
+       "x": 12,
+       "y": 4,
+       "w": 367,
+       "h": 189
+      }
+     ],
+     "hero": {
+      "covered": 0,
+      "headCovered": 0,
+      "fullCovered": 0,
+      "fullTop": 330,
+      "rect": {
+       "x": 179,
+       "y": 330,
+       "w": 64,
+       "h": 90
+      }
+     },
+     "mina": {
+      "covered": 0,
+      "headCovered": 0,
+      "fullCovered": 0,
+      "fullTop": 330,
+      "rect": {
+       "x": 261,
+       "y": 330,
+       "w": 72,
+       "h": 90
+      }
+     }
+    },
+    "panel": {
+     "cls": "rw-panel result-victory result-simple rs-top",
+     "top": 4,
+     "bottom": 193,
+     "h": 189,
+     "scroll": null,
+     "close": {
+      "top": 140,
+      "bottom": 184,
+      "in": true
+     },
+     "more": false
+    },
+    "vrects2": {
+     "hero": {
+      "x": 179.2,
+      "y": 331.5,
+      "w": 64,
+      "h": 89.6
+     },
+     "mina": {
+      "x": 260.8,
+      "y": 331.5,
+      "w": 71.9,
+      "h": 90.2
+     }
+    },
+    "ended": true
+   },
+   "after": {
+    "mina": {
+     "actor": "mina",
+     "st": "ok",
+     "parts": "base_plain weapon_dagger",
+     "skipped": null,
+     "view": "menu",
+     "job": "thief",
+     "rect": {
+      "top": 80.9,
+      "bottom": 270.9,
+      "left": 124.6,
+      "right": 265.4,
+      "w": 140.7,
+      "h": 190,
+      "cx": 195
+     },
+     "px": 0.7037,
+     "pxw": 0.7037,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": "dagger",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 48,
+      "maxMp": 19,
+      "atk": 20,
+      "def": 8,
+      "agi": 23,
+      "mag": 7,
+      "mdef": 2,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   }
+  },
+  "unarm": {
+   "name": "武器をはずす（解除）",
+   "ui": {
+    "mina": {
+     "done": [
+      "weapon:はずす"
+     ],
+     "head": "base_plain"
+    }
+   },
+   "menu": {
+    "mina": {
+     "actor": "mina",
+     "st": "ok",
+     "parts": "base_plain",
+     "skipped": null,
+     "view": "menu",
+     "job": "thief",
+     "rect": {
+      "top": 80.9,
+      "bottom": 270.9,
+      "left": 124.6,
+      "right": 265.4,
+      "w": 140.7,
+      "h": 190,
+      "cx": 195
+     },
+     "px": 0.7037,
+     "pxw": 0.7037,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": null,
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 48,
+      "maxMp": 19,
+      "atk": 15,
+      "def": 8,
+      "agi": 21,
+      "mag": 7,
+      "mdef": 2,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   },
+   "cancel": {},
+   "battle": {
+    "mina": {
+     "id": "mina",
+     "model": "pixel:dir:back",
+     "ready": true,
+     "anim": "Idle",
+     "dead": false,
+     "status": "2D",
+     "job": "thief",
+     "sprite": "mina",
+     "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/mina/back.png?v=a2574b1ab4",
+     "pd": "ok",
+     "ea": "[\"mina\",\"thief\",\"\",\"px:v9.9.1\",\"back\",[]]",
+     "eaWait": false,
+     "eaModel": null,
+     "vis": true,
+     "size": {
+      "w": 0.99,
+      "h": 1.16
+     }
+    },
+    "hero": {
+     "id": "hero",
+     "model": "pixel:dir:back",
+     "ready": true,
+     "anim": "Idle",
+     "dead": false,
+     "status": "2D",
+     "job": "warrior",
+     "sprite": "hero_warrior",
+     "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/back.png?v=d12d883c98",
+     "pd": "ok",
+     "ea": "[\"hero\",\"warrior\",\"\",\"px:v9.9.1\",\"back\",[]]",
+     "eaWait": false,
+     "eaModel": null,
+     "vis": true,
+     "size": {
+      "w": 0.84,
+      "h": 1.17
+     }
+    },
+    "equip": {
+     "mina": {
+      "weapon": null,
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     }
+    },
+    "fell": [],
+    "rects": {
+     "hero": {
+      "x": 176.7,
+      "y": 330.9,
+      "w": 72.5,
+      "h": 90.2
+     },
+     "mina": {
+      "x": 245.6,
+      "y": 331.5,
+      "w": 84.1,
+      "h": 90.2
+     }
+    },
+    "victory": {
+     "mina": {
+      "id": "mina",
+      "model": "pixel:dir:front",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "thief",
+      "sprite": "mina",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/mina/front.png?v=df0287d372",
+      "pd": "ok",
+      "ea": "[\"mina\",\"thief\",\"\",\"px:v9.9.1\",\"front\",[]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.84,
+       "h": 1.16
+      }
+     },
+     "hero": {
+      "id": "hero",
+      "model": "pixel:dir:front",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "warrior",
+      "sprite": "hero_warrior",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/front.png?v=67103f3a18",
+      "pd": "ok",
+      "ea": "[\"hero\",\"warrior\",\"\",\"px:v9.9.1\",\"front\",[]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.75,
+       "h": 1.15
+      }
+     }
+    },
+    "vrects": {
+     "hero": {
+      "x": 179.2,
+      "y": 321.8,
+      "w": 64.6,
+      "h": 89.6
+     },
+     "mina": {
+      "x": 260.8,
+      "y": 321.1,
+      "w": 71.9,
+      "h": 90.2
+     }
+    },
+    "cover": {
+     "wins": [
+      {
+       "cls": "rw-panel result-victory result-simple rs",
+       "x": 12,
+       "y": 4,
+       "w": 367,
+       "h": 189
+      }
+     ],
+     "hero": {
+      "covered": 0,
+      "headCovered": 0,
+      "fullCovered": 0,
+      "fullTop": 325,
+      "rect": {
+       "x": 179,
+       "y": 325,
+       "w": 65,
+       "h": 90
+      }
+     },
+     "mina": {
+      "covered": 0,
+      "headCovered": 0,
+      "fullCovered": 0,
+      "fullTop": 325,
+      "rect": {
+       "x": 261,
+       "y": 325,
+       "w": 72,
+       "h": 90
+      }
+     }
+    },
+    "panel": {
+     "cls": "rw-panel result-victory result-simple rs-top",
+     "top": 4,
+     "bottom": 193,
+     "h": 189,
+     "scroll": null,
+     "close": {
+      "top": 140,
+      "bottom": 184,
+      "in": true
+     },
+     "more": false
+    },
+    "vrects2": {
+     "hero": {
+      "x": 179.2,
+      "y": 331.5,
+      "w": 64,
+      "h": 89.6
+     },
+     "mina": {
+      "x": 260.8,
+      "y": 331.5,
+      "w": 71.9,
+      "h": 90.2
+     }
+    },
+    "ended": true
+   },
+   "after": {
+    "mina": {
+     "actor": "mina",
+     "st": "ok",
+     "parts": "base_plain",
+     "skipped": null,
+     "view": "menu",
+     "job": "thief",
+     "rect": {
+      "top": 80.9,
+      "bottom": 270.9,
+      "left": 124.6,
+      "right": 265.4,
+      "w": 140.7,
+      "h": 190,
+      "cx": 195
+     },
+     "px": 0.7037,
+     "pxw": 0.7037,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": null,
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 48,
+      "maxMp": 19,
+      "atk": 15,
+      "def": 8,
+      "agi": 21,
+      "mag": 7,
+      "mdef": 2,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   }
+  },
+  "old": {
+   "v983": {
+    "load": {
+     "party": [
+      "hero",
+      "lina",
+      "mina",
+      "kyle"
+     ],
+     "equip": {
+      "hero": {
+       "weapon": "steel_sword",
+       "armor": "iron_armor",
+       "shield": null,
+       "head": "iron_helm",
+       "acc": null
+      },
+      "lina": {
+       "weapon": "oak_staff",
+       "armor": "robe_skip",
+       "shield": null,
+       "head": "leather_cap",
+       "acc": null
+      },
+      "mina": {
+       "weapon": "copper_sword",
+       "armor": null,
+       "shield": null,
+       "head": null,
+       "acc": null
+      },
+      "kyle": {
+       "weapon": "iron_spear",
+       "armor": "iron_armor",
+       "shield": "iron_shield",
+       "head": null,
+       "acc": null
+      }
+     },
+     "inventory": {
+      "copper_sword": 1,
+      "short_bow": 2,
+      "dagger": 1,
+      "herb": 5
+     },
+     "plans": {
+      "hero": [
+       "base_helm armor_heavy head_helm weapon_sword",
+       "base_helm armor_heavy head_helm weapon_sword",
+       "base_helm armor_heavy head_helm weapon_sword"
+      ],
+      "lina": [
+       "base_plain armor_robe head_cap weapon_staff",
+       "base_plain armor_robe head_cap weapon_staff",
+       "base_plain armor_robe head_cap weapon_staff"
+      ],
+      "mina": [
+       "base_plain weapon_sword",
+       "base_plain weapon_sword",
+       "base_plain weapon_sword"
+      ],
+      "kyle": [
+       "base_plain armor_heavy shield weapon_spear",
+       "base_plain armor_heavy shield weapon_spear",
+       "base_plain armor_heavy shield weapon_spear"
+      ]
+     }
+    },
+    "menu": {
+     "mina": {
+      "actor": "mina",
+      "st": "ok",
+      "parts": "base_plain weapon_sword hand",
+      "skipped": null,
+      "view": "menu",
+      "job": "thief",
+      "rect": {
+       "top": 80.9,
+       "bottom": 270.9,
+       "left": 124.6,
+       "right": 265.4,
+       "w": 140.7,
+       "h": 190,
+       "cx": 195
+      },
+      "px": 0.7037,
+      "pxw": 0.7037,
+      "clip": {
+       "top": false,
+       "bottom": false,
+       "left": false,
+       "right": false,
+       "screen": false
+      },
+      "ov": null,
+      "equip": {
+       "weapon": "copper_sword",
+       "armor": null,
+       "shield": null,
+       "head": null,
+       "acc": null
+      },
+      "stats": {
+       "maxHp": 48,
+       "maxMp": 19,
+       "atk": 23,
+       "def": 8,
+       "agi": 21,
+       "mag": 7,
+       "mdef": 2,
+       "immune": [],
+       "element": "none"
+      }
+     }
+    },
+    "battle": {
+     "mina": {
+      "id": "mina",
+      "model": "pixel:dir:back",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "thief",
+      "sprite": "mina",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/mina/back.png?v=a2574b1ab4",
+      "pd": "ok",
+      "ea": "[\"mina\",\"thief\",\"\",\"px:v9.9.1\",\"back\",[\"copper_sword\"]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.99,
+       "h": 1.16
+      }
+     },
+     "hero": {
+      "id": "hero",
+      "model": "pixel:dir:back",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "warrior",
+      "sprite": "hero_warrior",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/back.png?v=d12d883c98",
+      "pd": "ok",
+      "ea": "[\"hero\",\"warrior\",\"\",\"px:v9.9.1\",\"back\",[\"steel_sword\",\"iron_armor\",\"iron_helm\"]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.84,
+       "h": 1.17
+      }
+     },
+     "equip": {
+      "mina": {
+       "weapon": "copper_sword",
+       "armor": null,
+       "shield": null,
+       "head": null,
+       "acc": null
+      }
+     },
+     "fell": [],
+     "rects": {
+      "hero": {
+       "x": 131.6,
+       "y": 337,
+       "w": 56.7,
+       "h": 68.3
+      },
+      "mina": {
+       "x": 240.1,
+       "y": 340,
+       "w": 64,
+       "h": 68.3
+      }
+     },
+     "victory": {
+      "mina": {
+       "id": "mina",
+       "model": "pixel:dir:front",
+       "ready": true,
+       "anim": "Idle",
+       "dead": false,
+       "status": "2D",
+       "job": "thief",
+       "sprite": "mina",
+       "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/mina/front.png?v=df0287d372",
+       "pd": "ok",
+       "ea": "[\"mina\",\"thief\",\"\",\"px:v9.9.1\",\"front\",[\"copper_sword\"]]",
+       "eaWait": false,
+       "eaModel": null,
+       "vis": true,
+       "size": {
+        "w": 0.84,
+        "h": 1.16
+       }
+      },
+      "hero": {
+       "id": "hero",
+       "model": "pixel:dir:front",
+       "ready": true,
+       "anim": "Idle",
+       "dead": false,
+       "status": "2D",
+       "job": "warrior",
+       "sprite": "hero_warrior",
+       "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/front.png?v=67103f3a18",
+       "pd": "ok",
+       "ea": "[\"hero\",\"warrior\",\"\",\"px:v9.9.1\",\"front\",[\"steel_sword\",\"iron_armor\",\"iron_helm\"]]",
+       "eaWait": false,
+       "eaModel": null,
+       "vis": true,
+       "size": {
+        "w": 0.75,
+        "h": 1.15
+       }
+      }
+     },
+     "vrects": {
+      "hero": {
+       "x": 132.8,
+       "y": 331.5,
+       "w": 50.6,
+       "h": 67.6
+      },
+      "mina": {
+       "x": 251.1,
+       "y": 333.3,
+       "w": 54.8,
+       "h": 68.9
+      }
+     },
+     "cover": {
+      "wins": [
+       {
+        "cls": "rw-panel result-victory result-simple rs",
+        "x": 12,
+        "y": 4,
+        "w": 367,
+        "h": 213
+       }
+      ],
+      "hero": {
+       "covered": 0,
+       "headCovered": 0,
+       "fullCovered": 0,
+       "fullTop": 336,
+       "rect": {
+        "x": 133,
+        "y": 335,
+        "w": 51,
+        "h": 68
+       }
+      },
+      "mina": {
+       "covered": 0,
+       "headCovered": 0,
+       "fullCovered": 0,
+       "fullTop": 337,
+       "rect": {
+        "x": 251,
+        "y": 337,
+        "w": 55,
+        "h": 69
+       }
+      }
+     },
+     "panel": {
+      "cls": "rw-panel result-victory result-simple rs-top",
+      "top": 4,
+      "bottom": 217,
+      "h": 213,
+      "scroll": null,
+      "close": {
+       "top": 164,
+       "bottom": 208,
+       "in": true
+      },
+      "more": false
+     },
+     "vrects2": {
+      "hero": {
+       "x": 133.5,
+       "y": 337.6,
+       "w": 50.6,
+       "h": 67
+      },
+      "mina": {
+       "x": 251.7,
+       "y": 340,
+       "w": 54.8,
+       "h": 68.3
+      }
+     },
+     "ended": true
+    }
+   },
+   "v972": {
+    "load": {
+     "party": [
+      "hero",
+      "lina",
+      "mina",
+      "kyle"
+     ],
+     "equip": {
+      "hero": {
+       "weapon": "steel_sword",
+       "armor": "iron_armor",
+       "shield": null,
+       "head": "iron_helm",
+       "acc": null
+      },
+      "lina": {
+       "weapon": "oak_staff",
+       "armor": "robe_skip",
+       "shield": null,
+       "head": "leather_cap",
+       "acc": null
+      },
+      "mina": {
+       "weapon": "copper_sword",
+       "armor": null,
+       "shield": null,
+       "head": null,
+       "acc": null
+      },
+      "kyle": {
+       "weapon": "iron_spear",
+       "armor": "iron_armor",
+       "shield": "iron_shield",
+       "head": null,
+       "acc": null
+      }
+     },
+     "inventory": {
+      "copper_sword": 1,
+      "short_bow": 2,
+      "dagger": 1,
+      "herb": 5
+     },
+     "plans": {
+      "hero": [
+       "base_helm armor_heavy head_helm weapon_sword",
+       "base_helm armor_heavy head_helm weapon_sword",
+       "base_helm armor_heavy head_helm weapon_sword"
+      ],
+      "lina": [
+       "base_plain armor_robe head_cap weapon_staff",
+       "base_plain armor_robe head_cap weapon_staff",
+       "base_plain armor_robe head_cap weapon_staff"
+      ],
+      "mina": [
+       "base_plain weapon_sword",
+       "base_plain weapon_sword",
+       "base_plain weapon_sword"
+      ],
+      "kyle": [
+       "base_plain armor_heavy shield weapon_spear",
+       "base_plain armor_heavy shield weapon_spear",
+       "base_plain armor_heavy shield weapon_spear"
+      ]
+     }
+    },
+    "menu": {
+     "mina": {
+      "actor": "mina",
+      "st": "ok",
+      "parts": "base_plain weapon_sword hand",
+      "skipped": null,
+      "view": "menu",
+      "job": "thief",
+      "rect": {
+       "top": 80.9,
+       "bottom": 270.9,
+       "left": 124.6,
+       "right": 265.4,
+       "w": 140.7,
+       "h": 190,
+       "cx": 195
+      },
+      "px": 0.7037,
+      "pxw": 0.7037,
+      "clip": {
+       "top": false,
+       "bottom": false,
+       "left": false,
+       "right": false,
+       "screen": false
+      },
+      "ov": null,
+      "equip": {
+       "weapon": "copper_sword",
+       "armor": null,
+       "shield": null,
+       "head": null,
+       "acc": null
+      },
+      "stats": {
+       "maxHp": 48,
+       "maxMp": 19,
+       "atk": 23,
+       "def": 8,
+       "agi": 21,
+       "mag": 7,
+       "mdef": 2,
+       "immune": [],
+       "element": "none"
+      }
+     }
+    },
+    "battle": {
+     "mina": {
+      "id": "mina",
+      "model": "pixel:dir:back",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "thief",
+      "sprite": "mina",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/mina/back.png?v=a2574b1ab4",
+      "pd": "ok",
+      "ea": "[\"mina\",\"thief\",\"\",\"px:v9.9.1\",\"back\",[\"copper_sword\"]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.99,
+       "h": 1.16
+      }
+     },
+     "hero": {
+      "id": "hero",
+      "model": "pixel:dir:back",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "warrior",
+      "sprite": "hero_warrior",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/back.png?v=d12d883c98",
+      "pd": "ok",
+      "ea": "[\"hero\",\"warrior\",\"\",\"px:v9.9.1\",\"back\",[\"steel_sword\",\"iron_armor\",\"iron_helm\"]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.84,
+       "h": 1.17
+      }
+     },
+     "equip": {
+      "mina": {
+       "weapon": "copper_sword",
+       "armor": null,
+       "shield": null,
+       "head": null,
+       "acc": null
+      }
+     },
+     "fell": [],
+     "rects": {
+      "hero": {
+       "x": 131.6,
+       "y": 337,
+       "w": 56.7,
+       "h": 68.3
+      },
+      "mina": {
+       "x": 240.1,
+       "y": 340,
+       "w": 64,
+       "h": 68.3
+      }
+     },
+     "victory": {
+      "mina": {
+       "id": "mina",
+       "model": "pixel:dir:front",
+       "ready": true,
+       "anim": "Idle",
+       "dead": false,
+       "status": "2D",
+       "job": "thief",
+       "sprite": "mina",
+       "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/mina/front.png?v=df0287d372",
+       "pd": "ok",
+       "ea": "[\"mina\",\"thief\",\"\",\"px:v9.9.1\",\"front\",[\"copper_sword\"]]",
+       "eaWait": false,
+       "eaModel": null,
+       "vis": true,
+       "size": {
+        "w": 0.84,
+        "h": 1.16
+       }
+      },
+      "hero": {
+       "id": "hero",
+       "model": "pixel:dir:front",
+       "ready": true,
+       "anim": "Idle",
+       "dead": false,
+       "status": "2D",
+       "job": "warrior",
+       "sprite": "hero_warrior",
+       "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/front.png?v=67103f3a18",
+       "pd": "ok",
+       "ea": "[\"hero\",\"warrior\",\"\",\"px:v9.9.1\",\"front\",[\"steel_sword\",\"iron_armor\",\"iron_helm\"]]",
+       "eaWait": false,
+       "eaModel": null,
+       "vis": true,
+       "size": {
+        "w": 0.75,
+        "h": 1.15
+       }
+      }
+     },
+     "vrects": {
+      "hero": {
+       "x": 132.8,
+       "y": 332.7,
+       "w": 50.6,
+       "h": 67.6
+      },
+      "mina": {
+       "x": 251.1,
+       "y": 335.2,
+       "w": 54.8,
+       "h": 68.9
+      }
+     },
+     "cover": {
+      "wins": [
+       {
+        "cls": "rw-panel result-victory result-simple rs",
+        "x": 12,
+        "y": 4,
+        "w": 367,
+        "h": 213
+       }
+      ],
+      "hero": {
+       "covered": 0,
+       "headCovered": 0,
+       "fullCovered": 0,
+       "fullTop": 339,
+       "rect": {
+        "x": 133,
+        "y": 336,
+        "w": 51,
+        "h": 67
+       }
+      },
+      "mina": {
+       "covered": 0,
+       "headCovered": 0,
+       "fullCovered": 0,
+       "fullTop": 339,
+       "rect": {
+        "x": 251,
+        "y": 339,
+        "w": 55,
+        "h": 68
+       }
+      }
+     },
+     "panel": {
+      "cls": "rw-panel result-victory result-simple rs-top",
+      "top": 4,
+      "bottom": 217,
+      "h": 213,
+      "scroll": null,
+      "close": {
+       "top": 164,
+       "bottom": 208,
+       "in": true
+      },
+      "more": false
+     },
+     "vrects2": {
+      "hero": {
+       "x": 133.5,
+       "y": 337.6,
+       "w": 50.6,
+       "h": 67
+      },
+      "mina": {
+       "x": 251.7,
+       "y": 340,
+       "w": 54.8,
+       "h": 68.3
+      }
+     },
+     "ended": true
+    }
+   }
+  }
+ }
+}

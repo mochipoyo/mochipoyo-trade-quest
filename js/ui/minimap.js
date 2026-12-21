@@ -22,6 +22,11 @@
     village: '#ffb04a', castle_icon: '#ffd24a', cave_icon: '#c0c0d0', tower_icon: '#ffd24a', ship: '#8a5a30'
   };
   function colorOf(name) { if (C[name]) return C[name]; return Tiles.isSolid(name) ? '#3a3a4a' : '#9a9aa8'; }
+  // v6.8 ミニマップ・全体マップに宝箱の場所は出さない（ご要望。地面の色で塗る）。測量士（職業の能力「ダンジョンの宝箱の位置がミニマップに見える」）がパーティにいるときだけ出す
+  function showChests() { return !!(root.Vehicle && root.Vehicle.hasJob && root.Vehicle.hasJob('surveyor')); }
+  Minimap.showChests = showChests;
+  function isChestTile(t) { return t === 'chest' || t === 'chest_open'; }
+  function groundNear(map, x, y) { var dd = [[1, 0], [-1, 0], [0, 1], [0, -1]]; for (var i = 0; i < 4; i++) { var r = map.tiles[y + dd[i][1]]; var t = r && r[x + dd[i][0]]; if (t && !isChestTile(t) && !Tiles.isSolid(t)) return t; } return 'floor_stone'; }
   var SYMBOL = { stairs_down: 'stairs', stairs_up: 'stairs', warp: 'warp', chest: 'chest', chest_open: 'chest_open', door_locked: 'lock', gate: 'gate', hole: 'hole', village: 'town', castle_icon: 'castle', cave_icon: 'cave', tower_icon: 'castle', ship: 'ship', boss_mark: 'boss' };
 
   /* ---------- 探索状況（ビット列） ---------- */
@@ -45,16 +50,56 @@
 
   /* ---------- 地形キャッシュ ---------- */
   function isRegion(map) { return !!(map && map.def && map.def.region); }
+  // v7.6 つないだ世界（js/rpg/world76.js。3D 版）：地域の地図は 1 枚の世界として描く・ミニマップは境目の向こうも描く
+  function J76() { return root.World76 && root.World76.on && root.World76.on() ? root.World76 : null; }
+  // v7.6 まだ行けない地域：陸だけ暗くする（海は続けて見せる。四角く暗くしない）
+  function shadeLand(ctx, m, x0, y0, cell) { ctx.fillStyle = 'rgba(14,16,30,0.66)'; var T = root.Tiles; for (var y = 0; y < m.h; y++) { var row = m.tiles[y], run = -1; for (var x = 0; x <= m.w; x++) { var land = x < m.w && !T.isWater(row[x]); if (land && run < 0) run = x; else if (!land && run >= 0) { ctx.fillRect(x0 + run * cell, y0 + y * cell, (x - run) * cell, cell); run = -1; } } } }
+  var SEA76 = {};
+  function seaCol76(gx, gy) {   // 陸からの距離：1 以内＝浅瀬の色、2〜14 で海 → 深い海の色へ
+    var d = J76().landDist(gx, gy); var k = d <= 1 ? -1 : Math.min(12, Math.max(0, d - 2)); if (SEA76[k]) return SEA76[k];
+    if (k < 0) return (SEA76[k] = '#4f8fe0'); var t = k / 12; var a = [31, 79, 154], b = [18, 47, 106];
+    return (SEA76[k] = 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(',') + ')'); }
+  var JOINED = null;
+  function joinedMap() { var S = J76().size(); if (!JOINED || JOINED.w !== S.w) JOINED = { id: '__join76', name: 'つながった世界', w: S.w, h: S.h, kind: 'field', join76: true, def: { region: false, locations: [] }, warps: [], buildings: [], chests: [], npcs: [] }; return JOINED; }
+  function regionMap(id) { var W = root.World; return W.maps[id] || W.getMap(id); }
+  // v7.8 地球の世界：全体の地形を 1 マス 1 画素で（地図の定義の文字から直接。町・ダンジョンの印は上に描く）
+  var RGB = {};
+  function rgbOf(col) { if (RGB[col]) return RGB[col]; var c = document.createElement('canvas').getContext('2d'); var v = [60, 60, 60]; try { c.fillStyle = col; var s = c.fillStyle; if (/^#/.test(s)) v = [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)]; else { var m = /(\d+)\D+(\d+)\D+(\d+)/.exec(s); if (m) v = [+m[1], +m[2], +m[3]]; } } catch (e) { /* 灰色 */ } RGB[col] = v; return v; }
+  function earthTerrain(store) {
+    var W76 = J76(); var S = W76.size(); var key = W76.MAPS.map(function (id) { return W76.unlocked(id) ? 1 : 0; }).join('') + ':' + (Minimap._dirty.__earth || 0);
+    var e = store.__join76; if (e && e.key === key) return e;
+    var c = document.createElement('canvas'); c.width = S.w; c.height = S.h; var ctx = c.getContext('2d'); var img = ctx.createImageData(S.w, S.h); var px = img.data; var T = root.Tiles; var col = {};
+    W76.MAPS.forEach(function (id) { var def = root.MAP_DEFS[id]; if (!def) return; var rows = typeof def.rows === 'function' ? def.rows() : def.rows; var o = W76.origin(id); var lock = !W76.unlocked(id);
+      for (var y = 0; y < rows.length; y++) { var row = rows[y]; for (var x = 0; x < row.length; x++) { var ch = row[x]; var nm = T.byChar[ch] || 'grass'; var v; var gx = o.x + x, gy = o.y + y;
+        if (T.isWater(nm)) v = rgbOf(seaCol76(gx, gy)); else { v = col[ch] || (col[ch] = rgbOf(colorOf(nm))); }
+        var i = (gy * S.w + gx) * 4; var k = lock && !T.isWater(nm) ? 0.38 : 1; px[i] = v[0] * k; px[i + 1] = v[1] * k; px[i + 2] = v[2] * k + (lock && !T.isWater(nm) ? 16 : 0); px[i + 3] = 255; } } });
+    ctx.putImageData(img, 0, 0); e = { canvas: c, cell: 1, rev: 0, hk: '', key: key }; store.__join76 = e; return e;
+  }
+  Minimap.earthCanvas = function () { var W = J76(); return W && W.earth ? earthTerrain(Minimap.bigCache).canvas : null; };   // v7.8 アストラ号の飛ぶ画面の地形
+  Minimap.earthImage = function () { var e = earthTerrain(Minimap.bigCache); return e.canvas.toDataURL('image/png'); };   // v7.8 「世界」タブの背景
+  function joinedTerrain(big) {
+    if (J76().earth) return earthTerrain(big ? Minimap.bigCache : Minimap.cache);
+    var W76 = J76(); var store = big ? Minimap.bigCache : Minimap.cache; var cell = big ? 4 : 2; var ids = W76.MAPS.slice();
+    var parts = ids.map(function (id) { var m = regionMap(id); return { id: id, m: m, t: getTerrain(m, big) }; });
+    var key = parts.map(function (q) { return q.id + ':' + q.t.rev + ':' + q.t.hk + ':' + (W76.unlocked(q.id) ? 1 : 0); }).join('|');
+    var e = store.__join76; if (e && e.key === key) return e;
+    var S = W76.size(); var c = document.createElement('canvas'); c.width = S.w * cell; c.height = S.h * cell; var ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = '#122f6a'; ctx.fillRect(0, 0, c.width, c.height);
+    parts.forEach(function (q) { var o = W76.origin(q.id); ctx.drawImage(q.t.canvas, 0, 0, q.t.canvas.width, q.t.canvas.height, o.x * cell, o.y * cell, q.m.w * cell, q.m.h * cell);
+      if (!W76.unlocked(q.id)) shadeLand(ctx, q.m, o.x * cell, o.y * cell, cell); });
+    e = { canvas: c, cell: cell, rev: 0, hk: '', key: key }; store.__join76 = e; return e;
+  }
   function regionLocations() { var out = []; Object.keys(root.MAP_DEFS || {}).forEach(function (k) { var d = root.MAP_DEFS[k]; if (d.region && d.locations) d.locations.forEach(function (L) { out.push(Object.assign({ region: k }, L)); }); }); if (!out.length && root.WORLD_LOCATIONS) out = root.WORLD_LOCATIONS.map(function (L) { return Object.assign({ region: 'world' }, L); }); return out; }
   Minimap.isRegion = isRegion; Minimap.regionLocations = regionLocations;
   function cellFor(map, big) { if (big) return isRegion(map) ? 4 : 10; if (isRegion(map)) return 2; return Math.max(3, Math.min(8, Math.floor(150 / Math.max(map.w, map.h * 1.25)))); }
   function renderTerrain(map, cell) {
+    var W76r = J76(); var jo76 = W76r && W76r.inGrid(map.id) && W76r.landDist ? W76r.origin(map.id) : null;   // v7.6 つながった世界：水の色は陸からの距離で（地図の境目で切れない）
     var c = document.createElement('canvas'); c.width = map.w * cell; c.height = map.h * cell; var ctx = c.getContext('2d');
     for (var y = 0; y < map.h; y++) for (var x = 0; x < map.w; x++) {
-      var t = map.tiles[y][x]; ctx.fillStyle = colorOf(t); ctx.fillRect(x * cell, y * cell, cell, cell);
+      var t = map.tiles[y][x]; if (isChestTile(t) && !showChests()) t = groundNear(map, x, y); ctx.fillStyle = (root.Space76 && root.Space76.on(map) && root.Tiles.isWater(t)) ? root.Space76.color(t) : (jo76 && root.Tiles.isWater(t)) ? seaCol76(jo76.x + x, jo76.y + y) : colorOf(t); ctx.fillRect(x * cell, y * cell, cell, cell);   /* v7.6 異空間の周り */
       if (cell >= 4 && (t === 'tree' || t === 'forest')) { ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fillRect(x * cell + 1, y * cell + 1, cell - 2, cell - 2); }
       if (cell >= 4 && t === 'mountain') { ctx.fillStyle = '#a89a8a'; ctx.beginPath(); ctx.moveTo(x * cell, y * cell + cell); ctx.lineTo(x * cell + cell / 2, y * cell + 1); ctx.lineTo(x * cell + cell, y * cell + cell); ctx.fill(); }
-      if (cell >= 4 && (t === 'water' || t === 'shallow') && ((x + y) % 3 === 0)) { ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(x * cell, y * cell + (cell >> 1), cell >> 1, 1); }
+      if (cell >= 4 && (t === 'water' || t === 'shallow') && ((x + y) % 3 === 0) && !(root.Space76 && root.Space76.on(map))) { ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(x * cell, y * cell + (cell >> 1), cell >> 1, 1); }
     }
     // v5.9 隠された場所（hidden: true で、まだ条件を満たしていない場所）は地図に出さない（周りの地面の色で塗る）
     var hid = hiddenLocs(map); hid.forEach(function (L) { var g = map.tiles[L.y] && map.tiles[L.y][L.x - 1 >= 0 ? L.x - 1 : L.x + 1]; ctx.fillStyle = colorOf(g || 'grass'); ctx.fillRect(L.x * cell, L.y * cell, cell, cell); });
@@ -62,7 +107,8 @@
     map.buildings.forEach(function (b) { ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 1; ctx.strokeRect(b.x * cell + 0.5, b.y * cell + 0.5, b.w * cell - 1, b.h * cell - 1); });
     // 記号（階段・出入口・宝箱・扉・落とし穴・ボスの印・ワールドのアイコン）。霧は後から上に重ねるので未探索分は見えない
     var r = Math.max(2, cell * 0.45);
-    for (var sy = 0; sy < map.h; sy++) for (var sx = 0; sx < map.w; sx++) { var sym = SYMBOL[map.tiles[sy][sx]]; if (sym && !isHiddenAt(hid, sx, sy)) drawSymbol(ctx, sym, sx * cell + cell / 2, sy * cell + cell / 2, r); }
+    var chestsOn = showChests();
+    for (var sy = 0; sy < map.h; sy++) for (var sx = 0; sx < map.w; sx++) { var sym = SYMBOL[map.tiles[sy][sx]]; if ((sym === 'chest' || sym === 'chest_open') && !chestsOn) continue; if (sym && !isHiddenAt(hid, sx, sy)) drawSymbol(ctx, sym, sx * cell + cell / 2, sy * cell + cell / 2, r); }
     if (!isRegion(map)) map.warps.forEach(function (w) { var tn = map.tiles[w.y] && map.tiles[w.y][w.x]; if (SYMBOL[tn] || tn === 'bld_door') return; drawSymbol(ctx, 'warp', w.x * cell + cell / 2, w.y * cell + cell / 2, r); });
     return c;
   }
@@ -70,14 +116,44 @@
   function isHiddenAt(hid, x, y) { for (var i = 0; i < hid.length; i++) if (hid[i].x === x && hid[i].y === y) return true; return false; }
   Minimap.hiddenLocs = hiddenLocs;
   function getTerrain(map, big) {
+    if (map && map.join76) return joinedTerrain(big);   // v7.6 つながった世界
     var store = big ? Minimap.bigCache : Minimap.cache; var e = store[map.id]; var cell = cellFor(map, big);
-    var hk = hiddenLocs(map).map(function (L) { return L.id; }).join(',');   // 隠し地点が見つかったら描き直す
+    var hk = hiddenLocs(map).map(function (L) { return L.id; }).join(',') + (showChests() ? '|c' : '');   // 隠し地点が見つかったら描き直す（v6.8 測量士の有無で宝箱の表示が変わるときも）
     if (!e || e.rev !== (Minimap._dirty[map.id] || 0) || e.hk !== hk) { e = { canvas: renderTerrain(map, cell), cell: cell, rev: Minimap._dirty[map.id] || 0, hk: hk }; store[map.id] = e; }
     return e;
   }
   Minimap.markDirty = function (mapId) { Minimap._dirty[mapId] = (Minimap._dirty[mapId] || 0) + 1; };
 
   /* ---------- 記号・アイコン ---------- */
+  // v7.9 地球の記録の遺跡（町のない大陸の石の柱）の印。クエスト「失われた地球の記録」を引き受けたあと（調べた遺跡はいつでも）。調べた所は金色＋小さな点
+  function sites78() {
+    var ER = root.R78 && root.R78.earthRecords, W76 = J76(), d = root.State && root.State.data; if (!ER || !W76 || !W76.earth || !d) return [];
+    var on = !!(d.quests && d.quests[ER.quest]); return ER.sites.filter(function (s) { return s.map && (on || d.flags[s.flag]); }).map(function (s) { return { s: s, done: !!d.flags[s.flag] }; });
+  }
+  function drawSite(ctx, cx, cy, r, done) {
+    ctx.save(); ctx.fillStyle = 'rgba(10,12,24,0.75)'; ctx.beginPath(); ctx.arc(cx, cy, r * 1.15, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = done ? '#ffd24a' : '#d8d4c8'; ctx.fillRect(cx - r * 0.32, cy - r * 0.55, r * 0.64, r * 1.2); ctx.fillRect(cx - r * 0.6, cy - r * 0.75, r * 1.2, r * 0.28); ctx.fillRect(cx - r * 0.6, cy + r * 0.6, r * 1.2, r * 0.25);
+    ctx.strokeStyle = done ? '#7a5a10' : '#5a5a6a'; ctx.lineWidth = Math.max(1, r / 6); ctx.strokeRect(cx - r * 0.32, cy - r * 0.55, r * 0.64, r * 1.2);
+    if (done) { ctx.fillStyle = '#3ad07a'; ctx.beginPath(); ctx.arc(cx + r * 0.75, cy - r * 0.75, r * 0.32, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+  }
+  Minimap.sites78 = sites78;
+  // v8.0 異界の門（新しいボス 19 体の「ボスの間」の入口）の印。その外の地図に行ったことがあれば出す。倒したボスの門は金色＋小さな点
+  function lairs19() {
+    var BL = root.R78 && root.R78.bossLairs, W76 = J76(), d = root.State && root.State.data; if (!BL || !W76 || !W76.earth || !d) return [];
+    return BL.list.filter(function (L) { return (d.visited && (d.visited[L.map] || d.visited[L.id])) || d.flags[L.flag]; }).map(function (L) {
+      if (L.x === undefined && root.World && root.World.getMap) { try { root.World.getMap(L.map); } catch (e) { /* 地図が作れないときは印を出さない */ } }   // 門の位置は外の地図を作るときに決まる
+      return L.x === undefined ? null : { s: { map: L.map, x: L.x, y: L.y, name: L.name }, done: !!d.flags[L.flag], L: L };
+    }).filter(Boolean);
+  }
+  function drawLair(ctx, cx, cy, r, done) {
+    ctx.save(); ctx.fillStyle = 'rgba(10,8,20,0.8)'; ctx.beginPath(); ctx.arc(cx, cy, r * 1.15, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = done ? '#ffd24a' : '#c070ff'; ctx.lineWidth = Math.max(1.5, r / 3.2); ctx.beginPath(); ctx.arc(cx, cy, r * 0.72, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = done ? '#ffd24a' : '#ff4a6a'; ctx.beginPath(); ctx.moveTo(cx, cy - r * 0.42); ctx.lineTo(cx + r * 0.36, cy); ctx.lineTo(cx, cy + r * 0.42); ctx.lineTo(cx - r * 0.36, cy); ctx.closePath(); ctx.fill();
+    if (done) { ctx.fillStyle = '#3ad07a'; ctx.beginPath(); ctx.arc(cx + r * 0.78, cy - r * 0.78, r * 0.3, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+  }
+  Minimap.lairs19 = lairs19;
   function drawSymbol(ctx, kind, cx, cy, r) {
     ctx.save(); ctx.lineWidth = Math.max(1, r / 4);
     if (kind === 'stairs') { ctx.fillStyle = '#9fe0ff'; for (var i = 0; i < 3; i++) ctx.fillRect(cx - r + i * (r * 2 / 3), cy + r - (i + 1) * (r * 2 / 3), r * 2 / 3, (i + 1) * (r * 2 / 3)); }
@@ -231,24 +307,34 @@
     else if (Input.consume('map') && !W.busy && root.Engine.top() === W.scene && !(document.getElementById('ui').children.length)) Minimap.openBig();
     var show = Minimap.shouldShow();
     Minimap.box.classList.toggle('on', show);
-    if (show) Minimap.drawMini();
+    if (show) {   // v8.9 スマホ：主人公が動いていない（位置・向き・地図が同じ）コマは 2 コマに 1 回だけ描き直す（点滅の印は 30 回／秒でも見え方は同じ。CPU を空ける）
+      var pl = W.player; var sig = W.map && pl ? W.map.id + '|' + pl.px + ',' + pl.py + '|' + pl.dir : ''; Minimap._mmN = (Minimap._mmN || 0) + 1;
+      if (sig !== Minimap._mmSig || (Minimap._mmN & 1) === 0 || !document.body.classList.contains('mobile')) { Minimap._mmSig = sig; Minimap.drawMini(); }
+    }
     if (Minimap.open) Minimap.drawBig();
   };
   Minimap.drawMini = function () {
     var W = root.World, m = W.map, p = W.player; var ctx = Minimap.canvas.getContext('2d'); var dpr = Minimap.dpr, w = Minimap.mmW, h = Minimap.mmH;
-    Minimap.titleEl.textContent = m.name;
+    if (Minimap.titleEl.textContent !== m.name) Minimap.titleEl.textContent = m.name;   // v8.9 変わったときだけ書く（毎コマ書くと画面の配置の計算が毎コマやり直しになっていた）
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
     var t = getTerrain(m, false); var cell = t.cell; var TS = root.Engine.TS;
     // プレイヤー（補間座標）を中心に。端では補正
     var pxT = p.px / TS + 0.5, pyT = p.py / TS + 0.5;
     var mw = m.w * cell, mh = m.h * cell;
     var ox = pxT * cell - w / 2, oy = pyT * cell - h / 2;
-    if (mw <= w) ox = (mw - w) / 2; else ox = Math.max(0, Math.min(mw - w, ox));
-    if (mh <= h) oy = (mh - h) / 2; else oy = Math.max(0, Math.min(mh - h, oy));
+    var W76 = J76(); var jo = W76 && W76.inGrid(m.id) ? W76.origin(m.id) : null;   // v7.6 つながった世界：端で止めず、となりの地域も描く
+    if (jo) { var S = W76.size(); if (!W76.wrap || !W76.wrap()) ox = Math.max(-jo.x * cell, Math.min((S.w - jo.x) * cell - w, ox)); oy = Math.max(-jo.y * cell, Math.min((S.h - jo.y) * cell - h, oy)); }
+    else { if (mw <= w) ox = (mw - w) / 2; else ox = Math.max(0, Math.min(mw - w, ox));
+    if (mh <= h) oy = (mh - h) / 2; else oy = Math.max(0, Math.min(mh - h, oy)); }
     ctx.save(); ctx.translate(-ox, -oy);
+    if (jo) { W76.mapsIn(jo.x + ox / cell - 1, jo.y + oy / cell - 1, jo.x + (ox + w) / cell + 1, jo.y + (oy + h) / cell + 1).forEach(function (nid) { if (nid === m.id) return; var no = W76.origin(nid, m.id); var nx0 = (no.x - jo.x) * cell, ny0 = (no.y - jo.y) * cell;
+      var nm = regionMap(nid); ctx.save(); ctx.translate(nx0, ny0); drawMapLayer(ctx, nm, cell, false); if (!W76.unlocked(nid)) shadeLand(ctx, nm, 0, 0, cell); ctx.restore(); }); }
     drawMapLayer(ctx, m, cell, false);
     // 建物の施設アイコン（町）
     m.buildings.forEach(function (b) { drawIcon(ctx, b.type, b.doorAbs.x * cell + cell / 2, (b.y + b.h / 2) * cell, Math.max(3, cell * 0.9)); });
+    // v7.9 地球の記録の遺跡の印（いまの地図ととなり）
+    if (jo) sites78().forEach(function (it) { var so = W76.origin(it.s.map, m.id); drawSite(ctx, (so.x - jo.x + it.s.x + 0.5) * cell, (so.y - jo.y + it.s.y + 0.5) * cell, Math.max(4, cell * 1.6), it.done); });
+    if (jo) lairs19().forEach(function (it) { var so = W76.origin(it.s.map, m.id); drawLair(ctx, (so.x - jo.x + it.s.x + 0.5) * cell, (so.y - jo.y + it.s.y + 0.5) * cell, Math.max(4, cell * 1.6), it.done); });   // v8.0 異界の門
     // v6.2 航路・桟橋・次の目的地
     var navHot = []; try { navHot = drawNav(ctx, m, cell); } catch (e) { if (!Minimap._navErr) { Minimap._navErr = true; console.error('nav', e); } }
     // プレイヤー
@@ -304,7 +390,8 @@
     else if (a === 'fit') { if (WMp) WMp.fit(); else Minimap.fitAll(); }
     else { if (WMp) { WMp.home(); } else { if (Minimap.mode === 'world') Minimap.viewRegion = null; Minimap.home(); } }   // 「◎ 現在地」で今いる地域へ戻る
   };
-  Minimap.fitAll = function () { if (Minimap.mode === 'globe') return; var m = currentBigMap(); var cell = getTerrain(m, true).cell; Minimap.zoom = Math.min(Minimap.bigW / (m.w * cell), Minimap.bigH / (m.h * cell)); Minimap.clampPan(m, cell); };
+  Minimap.fitAll = function () { if (Minimap.mode === 'globe') return; var m = currentBigMap(); var cell = getTerrain(m, true).cell; var padY = m.id === '__join76' ? 80 : 0;   // v7.6 つながった世界：上の「地域」の選択と、上の段の地域の名前が重ならないよう上下をあける
+    Minimap.zoom = Math.min(Minimap.bigW / (m.w * cell), Math.max(40, Minimap.bigH - padY) / (m.h * cell)); Minimap.clampPan(m, cell); };
   // v6.0 スマホ縦向き：拡大マップを開いている間は地図の表示エリアを縦に広げる（下の方向キー・決定・メニューはその下へずらして使える）
   Minimap.tallLayout = function (on) {
     var b = document.body; var st = document.getElementById('stage'); var cv = document.getElementById('game'); if (!b || !st || !cv) return;
@@ -326,13 +413,13 @@
   // v5.9 「地域の地図」で見ている地域（null なら今いる地域）。全地域の地形を最初から見られる
   Minimap.viewRegion = null;
   Minimap.viewRegionId = function () { var v = Minimap.viewRegion; return v && root.MAP_DEFS[v] && root.MAP_DEFS[v].region ? v : Minimap.currentRegionId(); };
-  function currentBigMap() { if (Minimap.mode === 'world') return root.World.getMap(Minimap.viewRegionId()); var id = Minimap._floor || root.World.map.id; var m = root.World.maps[id] || root.World.getMap(id); if (m !== root.World.map) root.World.applyState(m); return m; }
+  function currentBigMap() { if (Minimap.mode === 'world' && J76() && !(Minimap.viewRegion && !J76().inGrid(Minimap.viewRegion) && root.MAP_DEFS[Minimap.viewRegion]) && (Minimap.viewRegion || isRegion(root.World.map) || J76().inGrid(Minimap.currentRegionId()))) return joinedMap(); if (Minimap.mode === 'world') return root.World.getMap(Minimap.viewRegionId()); var id = Minimap._floor || root.World.map.id; var m = root.World.maps[id] || root.World.getMap(id); if (m !== root.World.map) root.World.applyState(m); return m; }
   Minimap.home = function () {
     if (Minimap.mode === 'globe') { Minimap.zoom = 1; Minimap.pan = { x: 0, y: 0 }; if (root.WorldMap && root.WorldMap.isShown()) root.WorldMap.home(); return; }
     var m = currentBigMap(); var t = getTerrain(m, true); var cell = t.cell; var W = root.World;
     var fit = Math.min(Minimap.bigW / (m.w * cell), Minimap.bigH / (m.h * cell));
     Minimap.zoom = Minimap.mode === 'world' ? Math.max(fit, 0.9) : Math.max(fit, Math.min(1.2, fit * 1.0));
-    if (Minimap.mode === 'world') Minimap.zoom = fit; // 世界地図は全体表示から
+    if (Minimap.mode === 'world') Minimap.zoom = m.join76 ? (J76() && J76().earth ? Math.max(fit, Math.min(3, fit * 4)) : Math.max(fit, Math.min(1, fit * 2.2))) : fit; // 世界地図は全体表示から（つながった世界は、いまの地域のあたりを少し大きく）
     var focus = Minimap.focusTile(m);
     Minimap.pan = { x: Minimap.bigW / 2 - (focus.x + 0.5) * cell * Minimap.zoom, y: Minimap.bigH / 2 - (focus.y + 0.5) * cell * Minimap.zoom };
     Minimap.clampPan(m, cell);
@@ -340,6 +427,7 @@
   // 注目タイル：エリアなら自分の位置（他の階層ならその階の入口）、世界地図なら現在地域
   Minimap.focusTile = function (m) {
     var W = root.World;
+    if (m && m.join76) { var W76 = J76(); var v = Minimap.viewRegion && W76.inGrid(Minimap.viewRegion) ? Minimap.viewRegion : null; if (v) { var ov = W76.origin(v), rv = W76.rect(v); return { x: ov.x + rv.w / 2, y: ov.y + rv.h / 2 }; } var rid = isRegion(W.map) ? W.map.id : (Minimap.worldPosOf(W.map.id) || {}).region; var gp = rid && W76.inGrid(rid) ? (isRegion(W.map) ? W76.toGlobal(rid, W.player.x, W.player.y) : (function () { var wp = Minimap.worldPosOf(W.map.id); return W76.toGlobal(rid, wp.x, wp.y); })()) : null; return gp || { x: m.w / 2, y: m.h / 2 }; }
     if (Minimap.mode === 'world') { if (m.id !== Minimap.currentRegionId()) return { x: m.w / 2, y: m.h / 2 }; if (isRegion(W.map)) return { x: W.player.x, y: W.player.y }; var wp = Minimap.worldPosOf(W.map.id); return wp ? { x: wp.x, y: wp.y } : { x: m.w / 2, y: m.h / 2 }; }
     if (m === W.map) return { x: W.player.x, y: W.player.y };
     var w0 = m.warps[0]; return w0 ? { x: w0.x, y: w0.y } : { x: m.w / 2, y: m.h / 2 };
@@ -350,7 +438,7 @@
     if (mh <= H) Minimap.pan.y = (H - mh) / 2; else Minimap.pan.y = Math.min(0, Math.max(H - mh, Minimap.pan.y));
   };
   Minimap.zoomBy = function (f, cx, cy) {
-    var m = currentBigMap(); var cell = getTerrain(m, true).cell; var z0 = Minimap.zoom; var z1 = Math.max(0.3, Math.min(6, z0 * f)); if (cx === undefined) { cx = Minimap.bigW / 2; cy = Minimap.bigH / 2; }
+    var m = currentBigMap(); var cell = getTerrain(m, true).cell; var z0 = Minimap.zoom; var z1 = Math.max(0.3, Math.min(24 / Math.max(1, cell), z0 * f)); if (cx === undefined) { cx = Minimap.bigW / 2; cy = Minimap.bigH / 2; }
     Minimap.pan.x = cx - (cx - Minimap.pan.x) * (z1 / z0); Minimap.pan.y = cy - (cy - Minimap.pan.y) * (z1 / z0); Minimap.zoom = z1; Minimap.clampPan(m, cell);
   };
   function bindPointer(cv) {
@@ -360,7 +448,7 @@
     root.addEventListener('mouseup', function (e) { if (!drag) return; if (!drag.moved) Minimap.clickAt(e.clientX, e.clientY); drag = null; });
     cv.addEventListener('wheel', function (e) { e.preventDefault(); var r = cv.getBoundingClientRect(); Minimap.zoomBy(e.deltaY < 0 ? 1.15 : 0.87, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
     cv.addEventListener('touchstart', function (e) { e.preventDefault(); if (e.touches.length === 1) { var t = e.touches[0]; drag = { x: t.clientX, y: t.clientY, px: Minimap.pan.x, py: Minimap.pan.y, moved: false }; pinch = null; } else if (e.touches.length === 2) { drag = null; pinch = { d: dist(e.touches), z: Minimap.zoom, cx: (e.touches[0].clientX + e.touches[1].clientX) / 2, cy: (e.touches[0].clientY + e.touches[1].clientY) / 2 }; } }, { passive: false });
-    cv.addEventListener('touchmove', function (e) { e.preventDefault(); var m = currentBigMap(); var cell = getTerrain(m, true).cell; if (pinch && e.touches.length === 2) { var r = cv.getBoundingClientRect(); var f = dist(e.touches) / pinch.d; var z1 = Math.max(0.3, Math.min(6, pinch.z * f)); var cx = pinch.cx - r.left, cy = pinch.cy - r.top; Minimap.pan.x = cx - (cx - Minimap.pan.x) * (z1 / Minimap.zoom); Minimap.pan.y = cy - (cy - Minimap.pan.y) * (z1 / Minimap.zoom); Minimap.zoom = z1; Minimap.clampPan(m, cell); } else if (drag && e.touches.length === 1) { var t = e.touches[0]; var dx = t.clientX - drag.x, dy = t.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true; Minimap.pan.x = drag.px + dx; Minimap.pan.y = drag.py + dy; Minimap.clampPan(m, cell); } }, { passive: false });
+    cv.addEventListener('touchmove', function (e) { e.preventDefault(); var m = currentBigMap(); var cell = getTerrain(m, true).cell; if (pinch && e.touches.length === 2) { var r = cv.getBoundingClientRect(); var f = dist(e.touches) / pinch.d; var z1 = Math.max(0.3, Math.min(24 / Math.max(1, cell), pinch.z * f)); var cx = pinch.cx - r.left, cy = pinch.cy - r.top; Minimap.pan.x = cx - (cx - Minimap.pan.x) * (z1 / Minimap.zoom); Minimap.pan.y = cy - (cy - Minimap.pan.y) * (z1 / Minimap.zoom); Minimap.zoom = z1; Minimap.clampPan(m, cell); } else if (drag && e.touches.length === 1) { var t = e.touches[0]; var dx = t.clientX - drag.x, dy = t.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true; Minimap.pan.x = drag.px + dx; Minimap.pan.y = drag.py + dy; Minimap.clampPan(m, cell); } }, { passive: false });
     cv.addEventListener('touchend', function (e) { if (drag && !drag.moved && e.changedTouches.length) Minimap.clickAt(e.changedTouches[0].clientX, e.changedTouches[0].clientY); if (e.touches.length === 0) { drag = null; pinch = null; } });
     function dist(t) { var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY; return Math.sqrt(dx * dx + dy * dy); }
   }
@@ -388,7 +476,8 @@
     ctx.restore();
     var hot = [];
     function toScreen(tx, ty) { return { x: Minimap.pan.x + (tx + 0.5) * cell * z, y: Minimap.pan.y + (ty + 0.5) * cell * z }; }
-    if (Minimap.mode === 'world') {
+    if (Minimap.mode === 'world' && m.join76) { hot = drawJoinedWorld(ctx, m, cell, toScreen, z, hot); }
+    else if (Minimap.mode === 'world') {
       title.textContent = m.name;
       regionLocations().filter(function (L) { return L.region === m.id; }).forEach(function (L) {
         var visited = !!d.visited[L.to]; var s = toScreen(L.x, L.y);
@@ -416,7 +505,7 @@
       // 出入口の名前（建物ドア以外）
       m.warps.forEach(function (w) { if (hasFog(m) && !isDiscovered(m, w.x, w.y)) return; var tn = m.tiles[w.y][w.x]; if (tn === 'bld_door') return; var s = toScreen(w.x, w.y); var to = root.MAP_DEFS[w.to] || (w.to === 'world' ? root.WORLD_DEF : null); hot.push({ x: s.x, y: s.y, text: (tn === 'stairs_down' || tn === 'stairs_up' ? '階段：' : '出入口：') + (to ? to.name : w.to) }); });
       // 宝箱（発見済み）
-      m.chests.forEach(function (c) { if (hasFog(m) && !isDiscovered(m, c.x, c.y)) return; var s = toScreen(c.x, c.y); hot.push({ x: s.x, y: s.y, text: d.chests[m.id + ':' + c.id] ? '宝箱（開封済み）' : '宝箱' }); });
+      if (showChests()) m.chests.forEach(function (c) { if (hasFog(m) && !isDiscovered(m, c.x, c.y)) return; var s = toScreen(c.x, c.y); hot.push({ x: s.x, y: s.y, text: d.chests[m.id + ':' + c.id] ? '宝箱（開封済み）' : '宝箱' }); });
       // v6.2 航路・桟橋・次の目的地
       try { hot = hot.concat(drawNav(ctx, m, cell, function (x, y) { return toScreen(x, y); }, Math.max(2.5, cell * z * 0.9))); } catch (e) { console.error('nav', e); }
       // 自分
@@ -426,13 +515,42 @@
       var fl = document.getElementById('bm-floors');
       var html = floors.length > 1 ? floors.map(function (id) { var vis = !!d.visited[id]; var nm = root.MAP_DEFS[id].name; return '<button data-floor="' + id + '" class="' + (id === m.id ? 'on' : '') + '" ' + (vis ? '' : 'disabled') + '>' + root.Win.esc(vis ? nm : '？？？') + '</button>'; }).join('') : '';
       if (fl.getAttribute('data-html') !== html) { fl.innerHTML = html; fl.setAttribute('data-html', html); fl.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { Minimap._floor = b.getAttribute('data-floor'); Minimap.clearTip(); Minimap.home(); }); }); }
-      Minimap.renderLegend(m.kind === 'dungeon' ? [['nav', '次の目的地'], ['arrow', '現在地'], ['floor', '通路（探索済み）'], ['wall', '壁'], ['fog', '未探索'], ['stairs', '階段・出入口'], ['chest', '宝箱'], ['lock', '鍵の扉'], ['gate', '試練の扉'], ['boss', '強敵の気配']] :
-        m.kind === 'field' ? [['nav', '次の目的地'], ['anchor', '桟橋'], ['arrow', '現在地'], ['grass', '草原'], ['forest', '森'], ['mtn', '山'], ['road', '道'], ['water', '海・川'], ['town', '町・ダンジョン']] :
+      Minimap.renderLegend(m.kind === 'dungeon' ? [['nav', '次の目的地'], ['arrow', '現在地'], ['floor', '通路（探索済み）'], ['wall', '壁'], ['fog', '未探索'], ['stairs', '階段・出入口']].concat(showChests() ? [['chest', '宝箱（測量士）']] : []).concat([['lock', '鍵の扉'], ['gate', '試練の扉'], ['boss', '強敵の気配']]) :
+        m.kind === 'field' ? [['nav', '次の目的地'], ['anchor', '桟橋'], ['arrow', '現在地'], ['grass', '草原'], ['forest', '森'], ['mtn', '山'], ['road', '道'], ((root.Space76 && root.Space76.on(m)) ? ['void76', '異空間'] : ['water', '海・川']), ['town', '町・ダンジョン']] :
         [['nav', '次の目的地'], ['arrow', '現在地'], ['weapon', '武器屋'], ['armor', '防具屋'], ['item', '道具屋'], ['inn', '宿屋'], ['church', '教会'], ['tavern', '酒場'], ['bank', '銀行'], ['guild', 'ギルド'], ['dojo', '修行場'], ['house', '民家'], ['warp', '出入口']]);
     }
     Minimap._hot = hot;
     if (Minimap._tip) { ctx.strokeStyle = '#ffd24a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(Minimap._tip.x, Minimap._tip.y, 14, 0, Math.PI * 2); ctx.stroke(); }
   };
+  // v7.6 つながった世界の「地域の地図」：全地域の地名・乗り物・次の目的地・現在地、まだ行けない地域の印
+  function drawJoinedWorld(ctx, m, cell, toScreen, z, hot) {
+    var W76 = J76(), W = root.World, d = root.State.data; var title = document.getElementById('bm-title');
+    title.textContent = W76.earth ? '3121年の地球（地上の地域と海）' : 'つながった世界（地上の地域と海）';
+    if (W76.earth && root.Earth78 && root.Earth78.labels) root.Earth78.labels().forEach(function (lb) { var s = toScreen(lb.x, lb.y); ctx.font = (lb.sea ? 'italic ' : 'bold ') + (lb.big ? 15 : 12) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.fillStyle = lb.sea ? 'rgba(190,220,255,0.75)' : 'rgba(255,245,215,0.8)'; ctx.strokeText(lb.name, s.x, s.y); ctx.fillText(lb.name, s.x, s.y); });   // v7.8 大陸・海の名前
+    sites78().forEach(function (it) { var o = W76.origin(it.s.map); var sp = toScreen(o.x + it.s.x + 0.5, o.y + it.s.y + 0.5); drawSite(ctx, sp.x, sp.y, 7, it.done); hot.push({ x: sp.x, y: sp.y, text: '地球の記録「' + it.s.name + '」（' + it.s.area + '）' + (it.done ? '・調べた' : '・まだ') }); });   // v7.9 遺跡の印
+    lairs19().forEach(function (it) { var o = W76.origin(it.s.map); var sp = toScreen(o.x + it.s.x + 0.5, o.y + it.s.y + 0.5); drawLair(ctx, sp.x, sp.y, 7, it.done); var en = root.ENEMIES[it.L.boss]; var rc = it.L.rec(); hot.push({ x: sp.x, y: sp.y, text: '異界の門「' + it.s.name + '」' + (en ? en.name : '') + '（推奨Lv ' + rc[0] + '〜' + rc[1] + '）' + (it.done ? '・倒した' : '') }); });   // v8.0 異界の門
+    W76.REGIONS.forEach(function (id) { (function () { var o = W76.origin(id); var rm = regionMap(id); var off = function (x, y) { return toScreen(o.x + x, o.y + y); };
+      var c = toScreen(o.x + rm.w / 2, o.y); c = { x: c.x, y: c.y + 16 }; ctx.font = 'bold 13px sans-serif';   // 名前は区画の上から 16px（拡大率によらず、上の段でも欠けない）
+      ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.fillStyle = W76.unlocked(id) ? '#ffe9a8' : '#b8bcd0';
+      var nm = W76.regionName(id) + (W76.unlocked(id) ? '' : '（まだ行けない）'); ctx.strokeText(nm, c.x, c.y); ctx.fillText(nm, c.x, c.y);   // 訪れていない地域は「？？？」
+      if (!W76.unlocked(id)) return;
+      (rm.def.locations || []).forEach(function (L) { if (L.hidden && !d.flags[L.needFlag]) return; var visited = !!d.visited[L.to]; if (!visited) return; var s = off(L.x, L.y); drawSymbol(ctx, L.icon === 'village' ? 'town' : L.icon === 'castle_icon' ? 'castle' : 'cave', s.x, s.y, 6);
+        if (z * cell >= 2.4) { ctx.font = 'bold 11px sans-serif'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,0.8)'; ctx.fillStyle = '#fff'; ctx.strokeText(L.name, s.x, s.y + 17); ctx.fillText(L.name, s.x, s.y + 17); }
+        hot.push({ x: s.x, y: s.y, text: L.name + (L.icon === 'cave_icon' ? '（ダンジョン）' : '（町）') }); });
+      try { hot = hot.concat(drawNav(ctx, rm, cell, off, Math.max(2.5, cell * z * 0.9))); } catch (e) { /* 案内がなくても地図は描く */ }
+      if (root.Vehicle) root.Vehicle.onMap(id).forEach(function (v) { if (v.aboard) return; var sv = off(v.x, v.y); ctx.fillStyle = '#ffd24a'; ctx.beginPath(); ctx.moveTo(sv.x - 6, sv.y + 2); ctx.lineTo(sv.x + 6, sv.y + 2); ctx.lineTo(sv.x + 3, sv.y + 5); ctx.lineTo(sv.x - 3, sv.y + 5); ctx.closePath(); ctx.fill(); hot.push({ x: sv.x, y: sv.y, text: (root.VEHICLES[v.id] || {}).name || v.id }); });
+    })(); });
+    (W76.SEAS || []).forEach(function (id) { if (W76.earth && !W.maps[id] && !(root.Vehicle && root.Vehicle.onMap(id).length)) return; var o = W76.origin(id); var rm = regionMap(id); var off = function (x, y) { return toScreen(o.x + x, o.y + y); };   // 共通の海：案内の線と乗り物
+      try { hot = hot.concat(drawNav(ctx, rm, cell, off, Math.max(2.5, cell * z * 0.9))); } catch (e) { /* 案内がなくても地図は描く */ }
+      if (root.Vehicle) root.Vehicle.onMap(id).forEach(function (v) { if (v.aboard) return; var sv = off(v.x, v.y); ctx.fillStyle = '#ffd24a'; ctx.beginPath(); ctx.arc(sv.x, sv.y, 4, 0, Math.PI * 2); ctx.fill(); }); });
+    var rid = isRegion(W.map) ? W.map.id : (Minimap.worldPosOf(W.map.id) || {}).region;
+    if (rid && W76.inGrid(rid)) { var cur = isRegion(W.map) ? { x: W.player.px / root.Engine.TS, y: W.player.py / root.Engine.TS, dir: W.player.dir } : (function () { var wp = Minimap.worldPosOf(W.map.id); return { x: wp.x, y: wp.y, dir: 'down', inside: true }; })(); var g = W76.toGlobal(rid, cur.x, cur.y); var cs = toScreen(g.x, g.y);
+      if (cur.inside) { ctx.strokeStyle = '#ffd24a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cs.x, cs.y, 12 + Math.sin(Date.now() / 200) * 2, 0, Math.PI * 2); ctx.stroke(); } drawArrow(ctx, cs.x, cs.y, cur.dir, 9, '#ffd24a'); }
+    else title.textContent += '　—　いまは' + (W.map.def && W.map.def.name ? W.map.def.name : '別の場所') + '（つながった世界の外）';
+    Minimap.renderLegend([['nav', '次の目的地'], ['anchor', '桟橋・上陸地点'], ['town', '町（訪問済み）'], ['cave', 'ダンジョン（発見済み）'], ['arrow', '現在地'], ['fog', 'まだ行けない地域']].concat(sites78().length ? [['site78', '地球の記録の遺跡']] : []).concat(lairs19().length ? [['lair19', '異界の門（強いボス）']] : []));
+    Minimap.regionSelect('__join76');
+    return hot;
+  }
   // v5.9 「地域の地図」の左上：見る地域を選ぶ（全12地域。名前の後ろに 訪問済み／未踏／現在地）
   Minimap.regionSelect = function (shownId) {
     var d = root.State.data; var fl = document.getElementById('bm-floors'); if (!fl) return; var curId = Minimap.currentRegionId();
@@ -440,10 +558,11 @@
     var byId = {}; GLOBE.forEach(function (n) { byId[n.id] = n; });
     var list = ORDER.map(function (id) { return byId[id]; }).filter(Boolean).concat(GLOBE.filter(function (n) { return ORDER.indexOf(n.id) < 0; }));
     var opts = list.filter(function (n) { return root.MAP_DEFS[n.id]; }).map(function (n) { return '<option value="' + n.id + '"' + (n.id === shownId ? ' selected' : '') + '>' + root.Win.esc(n.name + (n.id === curId ? '（現在地）' : d.visited[n.id] ? '' : '（未踏）')) + '</option>'; }).join('');
+    if (J76()) { opts = '<option value="__join76"' + (shownId === '__join76' && !Minimap.viewRegion ? ' selected' : '') + '>つながった世界（全体）</option>' + (shownId === '__join76' && Minimap.viewRegion ? opts.replace('value="' + Minimap.viewRegion + '"', 'value="' + Minimap.viewRegion + '" selected') : opts); }   // v7.6
     var html = '<label class="bm-region">地域 <select id="bm-region-sel">' + opts + '</select></label>';
     if (fl.getAttribute('data-html') === html) return; fl.innerHTML = html; fl.setAttribute('data-html', html);
     var sel = document.getElementById('bm-region-sel');
-    sel.addEventListener('change', function () { Minimap.viewRegion = sel.value; Minimap.clearTip(); Minimap.home(); });
+    sel.addEventListener('change', function () { Minimap.viewRegion = sel.value === '__join76' ? null : sel.value; Minimap.clearTip(); Minimap.home(); });
     sel.addEventListener('keydown', function (e) { e.stopPropagation(); });
   };
   /* ---------- v5.5 「世界」タブ：全地域の模式図（位置関係・航路・必要な乗り物・訪問状況） ---------- */
@@ -466,6 +585,10 @@
     });
     var list = Object.keys(map).map(function (k) { var e = map[k]; var v = e.vehicles.indexOf('sailboat') >= 0 ? 'sailboat' : e.vehicles.indexOf('galleon') >= 0 ? 'galleon' : 'airship'; e.label = VNAME[v]; e.name = e.names[0].replace(/（.*$/, ''); return e; });
     GLOBE_LAND.forEach(function (L) { list.push({ a: L.a, b: L.b, label: L.label, name: L.name, open: L.open(d) }); });
+    // v7.6 つないだ世界の陸の橋：歩いて渡れる（乗り物がなくても、行き先の条件だけ）
+    var W76 = J76(); if (W76) (W76.BRIDGES || []).forEach(function (b) { if (!b.at) return; list.forEach(function (e) { if (!e.vehicles || !((e.a === b.a && e.b === b.b) || (e.a === b.b && e.b === b.a))) return;
+      e.label = '徒歩'; e.name = '陸の橋（' + ((root.MAP_DEFS[b.a] || {}).name || b.a) + '〜' + ((root.MAP_DEFS[b.b] || {}).name || b.b) + '）';
+      e.open = W76.unlocked(e.a) && W76.unlocked(e.b); }); });   // 両側の地域が行けるようになっていれば渡れる
     return list;
   };
   function drawGlobe(ctx, title) {
@@ -509,8 +632,8 @@
     if (el.getAttribute('data-key') === key) return; el.setAttribute('data-key', key);
     el.innerHTML = items.map(function (it) { return '<span class="lg"><canvas width="18" height="18" data-k="' + it[0] + '"></canvas>' + root.Win.esc(it[1]) + '</span>'; }).join('');
     el.querySelectorAll('canvas').forEach(function (cv) { var k = cv.getAttribute('data-k'); var ctx = cv.getContext('2d');
-      var colors = { mtn: '#8a7a6a', forest: '#1f5a2a', sand: '#d8c070', snow: '#e8f0ff', water: '#1f4f9a', grass: '#4f9a3f', road: '#b08a5a', floor: '#8a8a98', wall: '#2e2e3a', fog: '#0a0c18' };
-      if (k === 'arrow') drawArrow(ctx, 9, 9, 'up', 6, '#ffd24a'); else if (k === 'nav') drawNavRing(ctx, 9, 9, 6, true); else if (k === 'anchor') drawAnchor(ctx, 9, 9, 6); else if (colors[k]) { ctx.fillStyle = colors[k]; ctx.fillRect(2, 2, 14, 14); } else if (['stairs', 'chest', 'lock', 'gate', 'boss', 'town', 'cave', 'warp'].indexOf(k) >= 0) drawSymbol(ctx, k, 9, 9, 6); else drawIcon(ctx, k, 9, 9, 8); });
+      var colors = { mtn: '#8a7a6a', forest: '#1f5a2a', sand: '#d8c070', snow: '#e8f0ff', water: '#1f4f9a', grass: '#4f9a3f', road: '#b08a5a', floor: '#8a8a98', wall: '#2e2e3a', fog: '#0a0c18', void76: '#0a0a24' };
+      if (k === 'site78') drawSite(ctx, 9, 9, 6, false); else if (k === 'lair19') drawLair(ctx, 9, 9, 6, false); else if (k === 'arrow') drawArrow(ctx, 9, 9, 'up', 6, '#ffd24a'); else if (k === 'nav') drawNavRing(ctx, 9, 9, 6, true); else if (k === 'anchor') drawAnchor(ctx, 9, 9, 6); else if (colors[k]) { ctx.fillStyle = colors[k]; ctx.fillRect(2, 2, 14, 14); } else if (['stairs', 'chest', 'lock', 'gate', 'boss', 'town', 'cave', 'warp'].indexOf(k) >= 0) drawSymbol(ctx, k, 9, 9, 6); else drawIcon(ctx, k, 9, 9, 8); });
   };
 
   root.Minimap = Minimap;

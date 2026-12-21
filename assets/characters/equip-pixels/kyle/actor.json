@@ -1,0 +1,1733 @@
+{
+ "menuBase": "menu",
+ "materials": {
+  "shield": {
+   "z": 30,
+   "layers": [
+    {
+     "part": "shield_f"
+    },
+    {
+     "part": "shield_t",
+     "tint": "main",
+     "onlyColor": true
+    },
+    {
+     "part": "shield_e"
+    }
+   ]
+  },
+  "head_hat": {
+   "z": 20,
+   "base": "base_hat",
+   "layers": [
+    {
+     "part": "head_hat_t",
+     "tint": "main"
+    },
+    {
+     "part": "head_hat_f"
+    }
+   ],
+   "generated": true
+  },
+  "head_cap": {
+   "z": 20,
+   "base": "base_cap",
+   "layers": [
+    {
+     "part": "head_cap_t",
+     "tint": "main"
+    },
+    {
+     "part": "head_cap_f",
+     "optional": true
+    }
+   ],
+   "generated": true
+  },
+  "head_circlet": {
+   "z": 21,
+   "layers": [
+    {
+     "part": "head_circlet_t",
+     "tint": "main"
+    },
+    {
+     "part": "head_circlet_f"
+    }
+   ],
+   "generated": true
+  },
+  "armor_robe": {
+   "z": 10,
+   "covers": [
+    "body",
+    "sleeve"
+   ],
+   "generated": true,
+   "layers": [
+    {
+     "part": "jf_x",
+     "erase": true,
+     "optional": true
+    },
+    {
+     "part": "jf_capehem_f",
+     "optional": true
+    },
+    {
+     "part": "jf_cloth_t",
+     "tint": "main"
+    },
+    {
+     "part": "jf_skirt_t",
+     "tint": "main",
+     "optional": true
+    },
+    {
+     "part": "jf_skirt_f",
+     "optional": true
+    }
+   ],
+   "over": {
+    "z": 45,
+    "layers": [
+     {
+      "part": "jf_sleeve_t",
+      "tint": "main",
+      "optional": true
+     },
+     {
+      "part": "jf_sleeve_f",
+      "optional": true
+     }
+    ]
+   }
+  },
+  "item:knight_sword": {
+   "z": 40,
+   "art": "sword_knight",
+   "layers": [
+    {
+     "part": "art_sword_knight"
+    }
+   ],
+   "hand": true
+  },
+  "item:sage_staff": {
+   "z": 40,
+   "art": "staff_sage",
+   "layers": [
+    {
+     "part": "art_staff_sage"
+    }
+   ],
+   "hand": true
+  },
+  "item:crater_axe": {
+   "z": 40,
+   "art": "axe_battle",
+   "layers": [
+    {
+     "part": "art_axe_battle"
+    }
+   ],
+   "hand": true
+  },
+  "item:crash_axe": {
+   "z": 40,
+   "art": "axe_battle",
+   "layers": [
+    {
+     "part": "art_axe_battle"
+    }
+   ],
+   "hand": true
+  },
+  "item:t68_dark_axe": {
+   "z": 40,
+   "art": "axe_battle",
+   "layers": [
+    {
+     "part": "art_axe_battle"
+    }
+   ],
+   "hand": true
+  },
+  "item:bu_garon_axe": {
+   "z": 40,
+   "art": "axe_battle",
+   "layers": [
+    {
+     "part": "art_axe_battle"
+    }
+   ],
+   "hand": true
+  },
+  "item:bu_zarg_chainbreaker": {
+   "z": 40,
+   "art": "axe_battle",
+   "layers": [
+    {
+     "part": "art_axe_battle"
+    }
+   ],
+   "hand": true
+  },
+  "item:knight_shield": {
+   "z": 30,
+   "art": "shield_knight",
+   "layers": [
+    {
+     "part": "art_shield_knight"
+    }
+   ]
+  },
+  "item:knight_helm": {
+   "z": 20,
+   "art": "helm_knight",
+   "layers": [
+    {
+     "part": "art_helm_knight"
+    }
+   ],
+   "base": "base_helm"
+  }
+ },
+ "views": {
+  "menu": {
+   "src": "assets/characters/companions/kyle.png",
+   "w": 218,
+   "h": 265,
+   "dir": "front",
+   "pivot": [
+    109,
+    263
+   ],
+   "body": {
+    "x0": 0,
+    "y0": 2,
+    "x1": 218,
+    "y1": 263
+   },
+   "frame": {
+    "x0": -2,
+    "y0": -7,
+    "x1": 220,
+    "y1": 265
+   },
+   "grip": {
+    "x": 35,
+    "y": 160,
+    "order": "剣：拳の下に鍔（剣を後に描く）／槍：柄の上に拳を描き直す"
+   },
+   "offhand": {
+    "x": 170,
+    "y": 160,
+    "order": "盾：左の拳と前腕の上（体・鎧の後に描く）"
+   },
+   "parts": {
+    "base_plain": {
+     "url": "assets/characters/equip-pixels/kyle/menu/base_plain.png?v=352183a6",
+     "x": 0,
+     "y": 2,
+     "w": 218,
+     "h": 261
+    },
+    "armor_shape_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/armor_shape_f.png?v=8d8827c3",
+     "x": 17,
+     "y": 84,
+     "w": 167,
+     "h": 179
+    },
+    "armor_heavy_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/armor_heavy_t.png?v=4347e8e7",
+     "x": 17,
+     "y": 84,
+     "w": 167,
+     "h": 179
+    },
+    "armor_light_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/armor_light_t.png?v=baa66a4a",
+     "x": 17,
+     "y": 84,
+     "w": 167,
+     "h": 179
+    },
+    "shield_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/shield_f.png?v=9c46634a",
+     "x": 132,
+     "y": 104,
+     "w": 74,
+     "h": 116
+    },
+    "shield_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/shield_t.png?v=74a1940e",
+     "x": 133,
+     "y": 105,
+     "w": 72,
+     "h": 115
+    },
+    "shield_e": {
+     "url": "assets/characters/equip-pixels/kyle/menu/shield_e.png?v=4cead30a",
+     "x": 132,
+     "y": 104,
+     "w": 74,
+     "h": 116
+    },
+    "weapon_sword": {
+     "url": "assets/characters/equip-pixels/kyle/menu/weapon_sword.png?v=c66cbfe7",
+     "x": 10,
+     "y": 143,
+     "w": 129,
+     "h": 101
+    },
+    "hand": {
+     "url": "assets/characters/equip-pixels/kyle/menu/hand.png?v=43db1c0f",
+     "x": 19,
+     "y": 146,
+     "w": 34,
+     "h": 28
+    },
+    "base_helm": {
+     "url": "assets/characters/equip-pixels/kyle/menu/base_helm.png?v=aeb8e128",
+     "x": 0,
+     "y": 11,
+     "w": 218,
+     "h": 252
+    },
+    "head_helm_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/head_helm_t.png?v=f92b6282",
+     "x": 65,
+     "y": 12,
+     "w": 73,
+     "h": 73
+    },
+    "head_helm_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/head_helm_f.png?v=b13c13e8",
+     "x": 64,
+     "y": 11,
+     "w": 75,
+     "h": 75
+    },
+    "weapon_spear": {
+     "url": "assets/characters/equip-pixels/kyle/menu/weapon_spear.png?v=2e7ee827",
+     "x": 20,
+     "y": 8,
+     "w": 25,
+     "h": 253
+    },
+    "weapon_dagger": {
+     "url": "assets/characters/equip-pixels/kyle/menu/weapon_dagger.png?v=363c65b2",
+     "x": 23,
+     "y": 103,
+     "w": 22,
+     "h": 75
+    },
+    "weapon_axe": {
+     "url": "assets/characters/equip-pixels/kyle/menu/weapon_axe.png?v=c1b9e578",
+     "x": 20,
+     "y": 65,
+     "w": 41,
+     "h": 126
+    },
+    "weapon_bow": {
+     "url": "assets/characters/equip-pixels/kyle/menu/weapon_bow.png?v=5be6e78f",
+     "x": 31,
+     "y": 89,
+     "w": 29,
+     "h": 140
+    },
+    "weapon_staff_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/weapon_staff_t.png?v=5f234771",
+     "x": 26,
+     "y": 3,
+     "w": 19,
+     "h": 19
+    },
+    "weapon_staff_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/weapon_staff_f.png?v=87482e95",
+     "x": 22,
+     "y": 0,
+     "w": 27,
+     "h": 262
+    },
+    "jf_cloth_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_cloth_t.png?v=550c1809",
+     "x": 26,
+     "y": 84,
+     "w": 158,
+     "h": 138
+    },
+    "jf_cape_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_cape_t.png?v=5889c500",
+     "x": 0,
+     "y": 140,
+     "w": 218,
+     "h": 121
+    },
+    "jf_capeup_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_capeup_t.png?v=5889c500",
+     "x": 0,
+     "y": 140,
+     "w": 218,
+     "h": 121
+    },
+    "jf_skirt_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_skirt_t.png?v=676432ee",
+     "x": 41,
+     "y": 152,
+     "w": 121,
+     "h": 97
+    },
+    "jf_skirt_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_skirt_f.png?v=b3ac2517",
+     "x": 38,
+     "y": 154,
+     "w": 126,
+     "h": 99
+    },
+    "jf_sleeve_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_sleeve_t.png?v=e1ba4eb3",
+     "x": 18,
+     "y": 92,
+     "w": 167,
+     "h": 61
+    },
+    "jf_sleeve_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_sleeve_f.png?v=fcd2e257",
+     "x": 15,
+     "y": 91,
+     "w": 173,
+     "h": 67
+    },
+    "base_cap": {
+     "url": "assets/characters/equip-pixels/kyle/menu/base_cap.png?v=21689cfb",
+     "x": 0,
+     "y": 10,
+     "w": 218,
+     "h": 253
+    },
+    "head_cap_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/head_cap_t.png?v=114179cf",
+     "x": 67,
+     "y": 10,
+     "w": 69,
+     "h": 48
+    },
+    "head_cap_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/head_cap_f.png?v=5263c9d9",
+     "x": 66,
+     "y": 9,
+     "w": 71,
+     "h": 50
+    },
+    "head_circlet_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/head_circlet_t.png?v=3b95a037",
+     "x": 66,
+     "y": 46,
+     "w": 71,
+     "h": 12
+    },
+    "head_circlet_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/head_circlet_f.png?v=8a22fddf",
+     "x": 65,
+     "y": 45,
+     "w": 73,
+     "h": 14
+    },
+    "base_hat": {
+     "url": "assets/characters/equip-pixels/kyle/menu/base_hat.png?v=19a4574c",
+     "x": 0,
+     "y": 4,
+     "w": 218,
+     "h": 259
+    },
+    "jf_pl_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_pl_t.png?v=36d4156d",
+     "x": 48,
+     "y": 91,
+     "w": 106,
+     "h": 18
+    },
+    "jf_pl_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_pl_f.png?v=be1a23db",
+     "x": 47,
+     "y": 90,
+     "w": 108,
+     "h": 20
+    },
+    "jf_mt_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_mt_t.png?v=2f29b52f",
+     "x": 33,
+     "y": 89,
+     "w": 136,
+     "h": 39
+    },
+    "jf_mt_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_mt_f.png?v=f8b85ac4",
+     "x": 32,
+     "y": 90,
+     "w": 138,
+     "h": 39
+    },
+    "head_hat_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/head_hat_t.png?v=33b38dae",
+     "x": 52,
+     "y": -4,
+     "w": 99,
+     "h": 66
+    },
+    "head_hat_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/head_hat_f.png?v=fecab34e",
+     "x": 51,
+     "y": -5,
+     "w": 101,
+     "h": 68
+    },
+    "art_sword_knight": {
+     "url": "assets/characters/equip-pixels/kyle/menu/art_sword_knight__menu.png?v=801a1c5e",
+     "x": 7,
+     "y": 143,
+     "w": 133,
+     "h": 100
+    },
+    "art_staff_sage": {
+     "url": "assets/characters/equip-pixels/kyle/menu/art_staff_sage__menu.png?v=43fca2da",
+     "x": 0,
+     "y": 0,
+     "w": 75,
+     "h": 263
+    },
+    "art_axe_battle": {
+     "url": "assets/characters/equip-pixels/kyle/menu/art_axe_battle__menu.png?v=21ef41f8",
+     "x": 5,
+     "y": 62,
+     "w": 75,
+     "h": 130
+    },
+    "art_shield_knight": {
+     "url": "assets/characters/equip-pixels/kyle/menu/art_shield_knight__menu.png?v=dc5a166b",
+     "x": 127,
+     "y": 103,
+     "w": 85,
+     "h": 119
+    },
+    "art_helm_knight": {
+     "url": "assets/characters/equip-pixels/kyle/menu/art_helm_knight__menu.png?v=88a54fff",
+     "x": 61,
+     "y": 8,
+     "w": 82,
+     "h": 94
+    }
+   }
+  },
+  "front": {
+   "src": "assets/characters/party-directions-v3/sprites/kyle/front.png",
+   "w": 320,
+   "h": 320,
+   "dir": "front",
+   "pivot": [
+    160,
+    304
+   ],
+   "body": {
+    "x0": 51,
+    "y0": 41,
+    "x1": 269,
+    "y1": 302
+   },
+   "grip": {
+    "x": 86,
+    "y": 199,
+    "order": "剣：拳の下に鍔（剣を後に描く）／槍：柄の上に拳を描き直す"
+   },
+   "offhand": {
+    "x": 221,
+    "y": 199,
+    "order": "盾：左の拳と前腕の上（体・鎧の後に描く）"
+   },
+   "from": "menu",
+   "parts": {
+    "base_plain": {
+     "url": "assets/characters/equip-pixels/kyle/menu/base_plain.png?v=352183a6",
+     "x": 51,
+     "y": 41,
+     "w": 218,
+     "h": 261
+    },
+    "armor_shape_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/armor_shape_f.png?v=8d8827c3",
+     "x": 68,
+     "y": 123,
+     "w": 167,
+     "h": 179
+    },
+    "armor_heavy_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/armor_heavy_t.png?v=4347e8e7",
+     "x": 68,
+     "y": 123,
+     "w": 167,
+     "h": 179
+    },
+    "armor_light_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/armor_light_t.png?v=baa66a4a",
+     "x": 68,
+     "y": 123,
+     "w": 167,
+     "h": 179
+    },
+    "shield_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/shield_f.png?v=9c46634a",
+     "x": 183,
+     "y": 143,
+     "w": 74,
+     "h": 116
+    },
+    "shield_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/shield_t.png?v=74a1940e",
+     "x": 184,
+     "y": 144,
+     "w": 72,
+     "h": 115
+    },
+    "shield_e": {
+     "url": "assets/characters/equip-pixels/kyle/menu/shield_e.png?v=4cead30a",
+     "x": 183,
+     "y": 143,
+     "w": 74,
+     "h": 116
+    },
+    "weapon_sword": {
+     "url": "assets/characters/equip-pixels/kyle/menu/weapon_sword.png?v=c66cbfe7",
+     "x": 61,
+     "y": 182,
+     "w": 129,
+     "h": 101
+    },
+    "hand": {
+     "url": "assets/characters/equip-pixels/kyle/menu/hand.png?v=43db1c0f",
+     "x": 70,
+     "y": 185,
+     "w": 34,
+     "h": 28
+    },
+    "base_helm": {
+     "url": "assets/characters/equip-pixels/kyle/menu/base_helm.png?v=aeb8e128",
+     "x": 51,
+     "y": 50,
+     "w": 218,
+     "h": 252
+    },
+    "head_helm_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/head_helm_t.png?v=f92b6282",
+     "x": 116,
+     "y": 51,
+     "w": 73,
+     "h": 73
+    },
+    "head_helm_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/head_helm_f.png?v=b13c13e8",
+     "x": 115,
+     "y": 50,
+     "w": 75,
+     "h": 75
+    },
+    "weapon_spear": {
+     "url": "assets/characters/equip-pixels/kyle/menu/weapon_spear.png?v=2e7ee827",
+     "x": 71,
+     "y": 47,
+     "w": 25,
+     "h": 253
+    },
+    "weapon_dagger": {
+     "url": "assets/characters/equip-pixels/kyle/menu/weapon_dagger.png?v=363c65b2",
+     "x": 74,
+     "y": 142,
+     "w": 22,
+     "h": 75
+    },
+    "weapon_axe": {
+     "url": "assets/characters/equip-pixels/kyle/menu/weapon_axe.png?v=c1b9e578",
+     "x": 71,
+     "y": 104,
+     "w": 41,
+     "h": 126
+    },
+    "weapon_bow": {
+     "url": "assets/characters/equip-pixels/kyle/menu/weapon_bow.png?v=5be6e78f",
+     "x": 82,
+     "y": 128,
+     "w": 29,
+     "h": 140
+    },
+    "weapon_staff_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/weapon_staff_t.png?v=5f234771",
+     "x": 77,
+     "y": 42,
+     "w": 19,
+     "h": 19
+    },
+    "weapon_staff_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/weapon_staff_f.png?v=87482e95",
+     "x": 73,
+     "y": 39,
+     "w": 27,
+     "h": 262
+    },
+    "jf_cloth_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_cloth_t.png?v=550c1809",
+     "x": 77,
+     "y": 123,
+     "w": 158,
+     "h": 138
+    },
+    "jf_cape_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_cape_t.png?v=5889c500",
+     "x": 51,
+     "y": 179,
+     "w": 218,
+     "h": 121
+    },
+    "jf_capeup_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_capeup_t.png?v=5889c500",
+     "x": 51,
+     "y": 179,
+     "w": 218,
+     "h": 121
+    },
+    "jf_skirt_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_skirt_t.png?v=676432ee",
+     "x": 92,
+     "y": 191,
+     "w": 121,
+     "h": 97
+    },
+    "jf_skirt_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_skirt_f.png?v=b3ac2517",
+     "x": 89,
+     "y": 193,
+     "w": 126,
+     "h": 99
+    },
+    "jf_sleeve_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_sleeve_t.png?v=e1ba4eb3",
+     "x": 69,
+     "y": 131,
+     "w": 167,
+     "h": 61
+    },
+    "jf_sleeve_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_sleeve_f.png?v=fcd2e257",
+     "x": 66,
+     "y": 130,
+     "w": 173,
+     "h": 67
+    },
+    "base_cap": {
+     "url": "assets/characters/equip-pixels/kyle/menu/base_cap.png?v=21689cfb",
+     "x": 51,
+     "y": 49,
+     "w": 218,
+     "h": 253
+    },
+    "head_cap_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/head_cap_t.png?v=114179cf",
+     "x": 118,
+     "y": 49,
+     "w": 69,
+     "h": 48
+    },
+    "head_cap_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/head_cap_f.png?v=5263c9d9",
+     "x": 117,
+     "y": 48,
+     "w": 71,
+     "h": 50
+    },
+    "head_circlet_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/head_circlet_t.png?v=3b95a037",
+     "x": 117,
+     "y": 85,
+     "w": 71,
+     "h": 12
+    },
+    "head_circlet_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/head_circlet_f.png?v=8a22fddf",
+     "x": 116,
+     "y": 84,
+     "w": 73,
+     "h": 14
+    },
+    "base_hat": {
+     "url": "assets/characters/equip-pixels/kyle/menu/base_hat.png?v=19a4574c",
+     "x": 51,
+     "y": 43,
+     "w": 218,
+     "h": 259
+    },
+    "jf_pl_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_pl_t.png?v=36d4156d",
+     "x": 99,
+     "y": 130,
+     "w": 106,
+     "h": 18
+    },
+    "jf_pl_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_pl_f.png?v=be1a23db",
+     "x": 98,
+     "y": 129,
+     "w": 108,
+     "h": 20
+    },
+    "jf_mt_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_mt_t.png?v=2f29b52f",
+     "x": 84,
+     "y": 128,
+     "w": 136,
+     "h": 39
+    },
+    "jf_mt_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/jf_mt_f.png?v=f8b85ac4",
+     "x": 83,
+     "y": 129,
+     "w": 138,
+     "h": 39
+    },
+    "head_hat_t": {
+     "url": "assets/characters/equip-pixels/kyle/menu/head_hat_t.png?v=33b38dae",
+     "x": 103,
+     "y": 35,
+     "w": 99,
+     "h": 66
+    },
+    "head_hat_f": {
+     "url": "assets/characters/equip-pixels/kyle/menu/head_hat_f.png?v=fecab34e",
+     "x": 102,
+     "y": 34,
+     "w": 101,
+     "h": 68
+    },
+    "art_sword_knight": {
+     "url": "assets/characters/equip-pixels/kyle/menu/art_sword_knight__menu.png?v=801a1c5e",
+     "x": 58,
+     "y": 182,
+     "w": 133,
+     "h": 100
+    },
+    "art_staff_sage": {
+     "url": "assets/characters/equip-pixels/kyle/menu/art_staff_sage__menu.png?v=43fca2da",
+     "x": 51,
+     "y": 39,
+     "w": 75,
+     "h": 263
+    },
+    "art_axe_battle": {
+     "url": "assets/characters/equip-pixels/kyle/menu/art_axe_battle__menu.png?v=21ef41f8",
+     "x": 56,
+     "y": 101,
+     "w": 75,
+     "h": 130
+    },
+    "art_shield_knight": {
+     "url": "assets/characters/equip-pixels/kyle/menu/art_shield_knight__menu.png?v=dc5a166b",
+     "x": 178,
+     "y": 142,
+     "w": 85,
+     "h": 119
+    },
+    "art_helm_knight": {
+     "url": "assets/characters/equip-pixels/kyle/menu/art_helm_knight__menu.png?v=88a54fff",
+     "x": 112,
+     "y": 47,
+     "w": 82,
+     "h": 94
+    }
+   }
+  },
+  "back": {
+   "src": "assets/characters/party-directions-v3/sprites/kyle/back.png",
+   "w": 320,
+   "h": 320,
+   "dir": "back",
+   "pivot": [
+    160,
+    304
+   ],
+   "body": {
+    "x0": 43,
+    "y0": 34,
+    "x1": 252,
+    "y1": 304
+   },
+   "frame": {
+    "x0": -2,
+    "y0": -2,
+    "x1": 322,
+    "y1": 320
+   },
+   "grip": {
+    "x": 232,
+    "y": 203,
+    "order": "剣：拳の下に鍔／槍：柄の上に拳を描き直す"
+   },
+   "offhand": {
+    "x": 64,
+    "y": 195,
+    "order": "盾：左腕の外側（腕の後ろ）"
+   },
+   "parts": {
+    "base_plain": {
+     "url": "assets/characters/equip-pixels/kyle/back/base_plain.png?v=e299038c",
+     "x": 39,
+     "y": 30,
+     "w": 252,
+     "h": 276
+    },
+    "armor_shape_f": {
+     "url": "assets/characters/equip-pixels/kyle/back/armor_shape_f.png?v=980c1c6a",
+     "x": 82,
+     "y": 121,
+     "w": 162,
+     "h": 181
+    },
+    "armor_heavy_t": {
+     "url": "assets/characters/equip-pixels/kyle/back/armor_heavy_t.png?v=67f2ec60",
+     "x": 82,
+     "y": 121,
+     "w": 161,
+     "h": 178
+    },
+    "armor_light_t": {
+     "url": "assets/characters/equip-pixels/kyle/back/armor_light_t.png?v=aea8d53c",
+     "x": 82,
+     "y": 121,
+     "w": 161,
+     "h": 178
+    },
+    "shield_f": {
+     "url": "assets/characters/equip-pixels/kyle/back/shield_f.png?v=eec706ea",
+     "x": 49,
+     "y": 145,
+     "w": 39,
+     "h": 104
+    },
+    "shield_t": {
+     "url": "assets/characters/equip-pixels/kyle/back/shield_t.png?v=5a126716",
+     "x": 49,
+     "y": 145,
+     "w": 39,
+     "h": 104
+    },
+    "shield_e": {
+     "url": "assets/characters/equip-pixels/kyle/back/shield_e.png?v=db4bc946",
+     "x": 51,
+     "y": 146,
+     "w": 36,
+     "h": 94
+    },
+    "weapon_sword": {
+     "url": "assets/characters/equip-pixels/kyle/back/weapon_sword.png?v=b01ad597",
+     "x": 215,
+     "y": 184,
+     "w": 72,
+     "h": 98
+    },
+    "hand": {
+     "url": "assets/characters/equip-pixels/kyle/back/hand.png?v=8d1550b2",
+     "x": 217,
+     "y": 190,
+     "w": 30,
+     "h": 26
+    },
+    "base_helm": {
+     "url": "assets/characters/equip-pixels/kyle/back/base_helm.png?v=7901c15a",
+     "x": 39,
+     "y": 33,
+     "w": 252,
+     "h": 273
+    },
+    "head_helm_t": {
+     "url": "assets/characters/equip-pixels/kyle/back/head_helm_t.png?v=085d2c6e",
+     "x": 118,
+     "y": 54,
+     "w": 84,
+     "h": 65
+    },
+    "head_helm_f": {
+     "url": "assets/characters/equip-pixels/kyle/back/head_helm_f.png?v=8de673af",
+     "x": 117,
+     "y": 53,
+     "w": 86,
+     "h": 67
+    },
+    "weapon_spear": {
+     "url": "assets/characters/equip-pixels/kyle/back/weapon_spear.png?v=fcda7ca3",
+     "x": 223,
+     "y": 51,
+     "w": 25,
+     "h": 250
+    },
+    "weapon_dagger": {
+     "url": "assets/characters/equip-pixels/kyle/back/weapon_dagger.png?v=655b5107",
+     "x": 222,
+     "y": 145,
+     "w": 23,
+     "h": 76
+    },
+    "weapon_axe": {
+     "url": "assets/characters/equip-pixels/kyle/back/weapon_axe.png?v=d5c70f1d",
+     "x": 206,
+     "y": 105,
+     "w": 41,
+     "h": 130
+    },
+    "weapon_bow": {
+     "url": "assets/characters/equip-pixels/kyle/back/weapon_bow.png?v=158ce237",
+     "x": 208,
+     "y": 130,
+     "w": 29,
+     "h": 145
+    },
+    "weapon_staff_t": {
+     "url": "assets/characters/equip-pixels/kyle/back/weapon_staff_t.png?v=5f234771",
+     "x": 223,
+     "y": 26,
+     "w": 19,
+     "h": 19
+    },
+    "weapon_staff_f": {
+     "url": "assets/characters/equip-pixels/kyle/back/weapon_staff_f.png?v=b701d3b7",
+     "x": 219,
+     "y": 19,
+     "w": 27,
+     "h": 284
+    },
+    "jf_cloth_t": {
+     "url": "assets/characters/equip-pixels/kyle/back/jf_cloth_t.png?v=0c2538d5",
+     "x": 82,
+     "y": 122,
+     "w": 162,
+     "h": 140
+    },
+    "jf_cape_t": {
+     "url": "assets/characters/equip-pixels/kyle/back/jf_cape_t.png?v=7038a133",
+     "x": 43,
+     "y": 150,
+     "w": 209,
+     "h": 149
+    },
+    "jf_x": {
+     "url": "assets/characters/equip-pixels/kyle/back/jf_x.png?v=51ab070c",
+     "x": 40,
+     "y": 223,
+     "w": 215,
+     "h": 79
+    },
+    "jf_capeup_t": {
+     "url": "assets/characters/equip-pixels/kyle/back/jf_capeup_t.png?v=84d5fa66",
+     "x": 80,
+     "y": 150,
+     "w": 162,
+     "h": 73
+    },
+    "jf_capehem_t": {
+     "url": "assets/characters/equip-pixels/kyle/back/jf_capehem_t.png?v=e51a6465",
+     "x": 80,
+     "y": 223,
+     "w": 146,
+     "h": 9
+    },
+    "jf_capehem_f": {
+     "url": "assets/characters/equip-pixels/kyle/back/jf_capehem_f.png?v=363be953",
+     "x": 80,
+     "y": 223,
+     "w": 146,
+     "h": 9
+    },
+    "jf_skirt_t": {
+     "url": "assets/characters/equip-pixels/kyle/back/jf_skirt_t.png?v=7a14dc4e",
+     "x": 90,
+     "y": 205,
+     "w": 142,
+     "h": 86
+    },
+    "jf_skirt_f": {
+     "url": "assets/characters/equip-pixels/kyle/back/jf_skirt_f.png?v=b425d976",
+     "x": 88,
+     "y": 207,
+     "w": 146,
+     "h": 88
+    },
+    "jf_sleeve_t": {
+     "url": "assets/characters/equip-pixels/kyle/back/jf_sleeve_t.png?v=dd0f6321",
+     "x": 76,
+     "y": 128,
+     "w": 169,
+     "h": 66
+    },
+    "jf_sleeve_f": {
+     "url": "assets/characters/equip-pixels/kyle/back/jf_sleeve_f.png?v=40361a20",
+     "x": 75,
+     "y": 127,
+     "w": 171,
+     "h": 77
+    },
+    "base_cap": {
+     "url": "assets/characters/equip-pixels/kyle/back/base_cap.png?v=d9469c75",
+     "x": 39,
+     "y": 30,
+     "w": 252,
+     "h": 276
+    },
+    "head_cap_t": {
+     "url": "assets/characters/equip-pixels/kyle/back/head_cap_t.png?v=dfbb40e6",
+     "x": 122,
+     "y": 52,
+     "w": 77,
+     "h": 50
+    },
+    "head_cap_f": {
+     "url": "assets/characters/equip-pixels/kyle/back/head_cap_f.png?v=2b0f8f2e",
+     "x": 121,
+     "y": 51,
+     "w": 79,
+     "h": 52
+    },
+    "head_circlet_t": {
+     "url": "assets/characters/equip-pixels/kyle/back/head_circlet_t.png?v=b8094167",
+     "x": 121,
+     "y": 93,
+     "w": 79,
+     "h": 12
+    },
+    "head_circlet_f": {
+     "url": "assets/characters/equip-pixels/kyle/back/head_circlet_f.png?v=f197ec09",
+     "x": 120,
+     "y": 92,
+     "w": 81,
+     "h": 14
+    },
+    "base_hat": {
+     "url": "assets/characters/equip-pixels/kyle/back/base_hat.png?v=22f4c3d0",
+     "x": 39,
+     "y": 30,
+     "w": 252,
+     "h": 276
+    },
+    "jf_pl_t": {
+     "url": "assets/characters/equip-pixels/kyle/back/jf_pl_t.png?v=79d5495d",
+     "x": 101,
+     "y": 118,
+     "w": 119,
+     "h": 20
+    },
+    "jf_pl_f": {
+     "url": "assets/characters/equip-pixels/kyle/back/jf_pl_f.png?v=f6808444",
+     "x": 100,
+     "y": 117,
+     "w": 121,
+     "h": 22
+    },
+    "jf_mt_t": {
+     "url": "assets/characters/equip-pixels/kyle/back/jf_mt_t.png?v=3fdbcf76",
+     "x": 86,
+     "y": 115,
+     "w": 149,
+     "h": 43
+    },
+    "jf_mt_f": {
+     "url": "assets/characters/equip-pixels/kyle/back/jf_mt_f.png?v=154f8d94",
+     "x": 85,
+     "y": 117,
+     "w": 151,
+     "h": 42
+    },
+    "head_hat_t": {
+     "url": "assets/characters/equip-pixels/kyle/back/head_hat_t.png?v=9eae6ca7",
+     "x": 105,
+     "y": 43,
+     "w": 111,
+     "h": 67
+    },
+    "head_hat_f": {
+     "url": "assets/characters/equip-pixels/kyle/back/head_hat_f.png?v=a628347b",
+     "x": 104,
+     "y": 42,
+     "w": 113,
+     "h": 69
+    },
+    "art_sword_knight": {
+     "url": "assets/characters/equip-pixels/kyle/back/art_sword_knight__back.png?v=eca9dcf1",
+     "x": 222,
+     "y": 189,
+     "w": 62,
+     "h": 95
+    },
+    "art_staff_sage": {
+     "url": "assets/characters/equip-pixels/kyle/back/art_staff_sage__back.png?v=f57b49e0",
+     "x": 188,
+     "y": 18,
+     "w": 87,
+     "h": 286
+    },
+    "art_axe_battle": {
+     "url": "assets/characters/equip-pixels/kyle/back/art_axe_battle__back.png?v=c8fbde78",
+     "x": 186,
+     "y": 102,
+     "w": 76,
+     "h": 134
+    },
+    "art_shield_knight": {
+     "url": "assets/characters/equip-pixels/kyle/back/art_shield_knight__back.png?v=aa7c5191",
+     "x": 45,
+     "y": 144,
+     "w": 48,
+     "h": 107
+    },
+    "art_helm_knight": {
+     "url": "assets/characters/equip-pixels/kyle/back/art_helm_knight__back.png?v=f8f798f7",
+     "x": 116,
+     "y": 50,
+     "w": 89,
+     "h": 85
+    }
+   }
+  }
+ },
+ "jobs": {
+  "_robe": {
+   "z": 5,
+   "layers": [
+    {
+     "part": "jf_x",
+     "erase": true,
+     "optional": true
+    },
+    {
+     "part": "jf_capeup_t",
+     "tint": "pal2",
+     "optional": true,
+     "region": "cape"
+    },
+    {
+     "part": "jf_cloth_t",
+     "tint": "main",
+     "region": "body"
+    },
+    {
+     "part": "jf_skirt_t",
+     "tint": "main",
+     "optional": true,
+     "region": "body"
+    },
+    {
+     "part": "jf_skirt_f",
+     "optional": true,
+     "region": "body"
+    }
+   ],
+   "over": {
+    "z": 45,
+    "layers": [
+     {
+      "part": "jf_sleeve_t",
+      "tint": "main",
+      "optional": true,
+      "region": "sleeve"
+     },
+     {
+      "part": "jf_sleeve_f",
+      "optional": true,
+      "region": "sleeve"
+     },
+     {
+      "part": "jf_capehem_t",
+      "tint": "pal2",
+      "optional": true,
+      "region": "cape"
+     }
+    ]
+   }
+  },
+  "_coat": {
+   "z": 5,
+   "layers": [
+    {
+     "part": "jf_x",
+     "erase": true,
+     "optional": true
+    },
+    {
+     "part": "jf_capeup_t",
+     "tint": "pal2",
+     "optional": true,
+     "region": "cape"
+    },
+    {
+     "part": "jf_cloth_t",
+     "tint": "main",
+     "region": "body"
+    },
+    {
+     "part": "jf_skirt_t",
+     "tint": "main",
+     "optional": true,
+     "region": "body"
+    },
+    {
+     "part": "jf_skirt_f",
+     "optional": true,
+     "region": "body"
+    }
+   ],
+   "over": {
+    "z": 45,
+    "layers": [
+     {
+      "part": "jf_capehem_t",
+      "tint": "pal2",
+      "optional": true,
+      "region": "cape"
+     }
+    ]
+   }
+  },
+  "_cape": {
+   "z": 5,
+   "layers": [
+    {
+     "part": "jf_cape_t",
+     "tint": "pal2",
+     "optional": true,
+     "region": "cape"
+    },
+    {
+     "part": "jf_cloth_t",
+     "tint": "main",
+     "region": "body"
+    }
+   ]
+  },
+  "_knight": {
+   "z": 5,
+   "layers": [
+    {
+     "part": "jf_cape_t",
+     "tint": "pal2",
+     "optional": true,
+     "region": "cape"
+    },
+    {
+     "part": "jf_cloth_t",
+     "tint": "main",
+     "region": "body"
+    },
+    {
+     "part": "jf_pl_t",
+     "tint": "pal2",
+     "optional": true,
+     "region": "shoulder"
+    },
+    {
+     "part": "jf_pl_f",
+     "optional": true,
+     "region": "shoulder"
+    }
+   ]
+  },
+  "_mantle": {
+   "z": 5,
+   "layers": [
+    {
+     "part": "jf_cape_t",
+     "tint": "pal2",
+     "optional": true,
+     "region": "cape"
+    },
+    {
+     "part": "jf_cloth_t",
+     "tint": "main",
+     "region": "body"
+    },
+    {
+     "part": "jf_mt_t",
+     "tint": "pal2",
+     "optional": true,
+     "region": "shoulder"
+    },
+    {
+     "part": "jf_mt_f",
+     "optional": true,
+     "region": "shoulder"
+    }
+   ]
+  },
+  "mage": {
+   "like": "_robe",
+   "pal": {
+    "main": "#4f2a78",
+    "dark": "#2a1545",
+    "light": "#a283cf",
+    "trim": "#a283cf",
+    "acc": "#a283cf"
+   },
+   "pal2": {
+    "main": "#5c3468",
+    "dark": "#28122e",
+    "light": "#7e5290",
+    "trim": "#7e5290",
+    "acc": "#7e5290"
+   }
+  },
+  "priest": {
+   "like": "_robe",
+   "pal": {
+    "main": "#e6e0cc",
+    "dark": "#9a927c",
+    "light": "#fffbea",
+    "trim": "#fffbea",
+    "acc": "#fffbea"
+   },
+   "pal2": {
+    "main": "#34509a",
+    "dark": "#18244a",
+    "light": "#6a8ad0",
+    "trim": "#6a8ad0",
+    "acc": "#6a8ad0"
+   }
+  },
+  "sage": {
+   "like": "_robe",
+   "pal": {
+    "main": "#2f6e4a",
+    "dark": "#16382a",
+    "light": "#76b48a",
+    "trim": "#76b48a",
+    "acc": "#76b48a"
+   },
+   "pal2": {
+    "main": "#b88a2a",
+    "dark": "#5a3c10",
+    "light": "#ecc66a",
+    "trim": "#ecc66a",
+    "acc": "#ecc66a"
+   }
+  },
+  "chronomancer": {
+   "like": "_robe",
+   "pal": {
+    "main": "#cbb68a",
+    "dark": "#7a6440",
+    "light": "#f2e6c2",
+    "trim": "#f2e6c2",
+    "acc": "#f2e6c2"
+   },
+   "pal2": {
+    "main": "#5a3a6e",
+    "dark": "#2a1838",
+    "light": "#9472aa",
+    "trim": "#9472aa",
+    "acc": "#9472aa"
+   }
+  },
+  "spirit_warden": {
+   "like": "_robe",
+   "pal": {
+    "main": "#5f7d34",
+    "dark": "#2e3e16",
+    "light": "#a4c070",
+    "trim": "#a4c070",
+    "acc": "#a4c070"
+   },
+   "pal2": {
+    "main": "#7a5a32",
+    "dark": "#3a2814",
+    "light": "#b48c5a",
+    "trim": "#b48c5a",
+    "acc": "#b48c5a"
+   }
+  },
+  "master": {
+   "like": "_robe",
+   "pal": {
+    "main": "#24345a",
+    "dark": "#10182e",
+    "light": "#5a72a8",
+    "trim": "#5a72a8",
+    "acc": "#5a72a8"
+   },
+   "pal2": {
+    "main": "#b8902a",
+    "dark": "#5a420e",
+    "light": "#ead07a",
+    "trim": "#ead07a",
+    "acc": "#ead07a"
+   }
+  },
+  "merchant": {
+   "like": "_coat",
+   "pal": {
+    "main": "#8a5a2a",
+    "dark": "#44280e",
+    "light": "#c8965a",
+    "trim": "#c8965a",
+    "acc": "#c8965a"
+   },
+   "pal2": {
+    "main": "#2f6a5a",
+    "dark": "#143028",
+    "light": "#64a090",
+    "trim": "#64a090",
+    "acc": "#64a090"
+   }
+  },
+  "auditor": {
+   "like": "_coat",
+   "pal": {
+    "main": "#34343e",
+    "dark": "#16161c",
+    "light": "#70707e",
+    "trim": "#70707e",
+    "acc": "#70707e"
+   },
+   "pal2": {
+    "main": "#7a1f2a",
+    "dark": "#3a0c12",
+    "light": "#b04a56",
+    "trim": "#b04a56",
+    "acc": "#b04a56"
+   }
+  },
+  "artisan": {
+   "like": "_coat",
+   "pal": {
+    "main": "#6a4a2a",
+    "dark": "#30200e",
+    "light": "#a47c52",
+    "trim": "#a47c52",
+    "acc": "#a47c52"
+   },
+   "pal2": {
+    "main": "#4a4a50",
+    "dark": "#222226",
+    "light": "#86868e",
+    "trim": "#86868e",
+    "acc": "#86868e"
+   }
+  },
+  "mechanist": {
+   "like": "_coat",
+   "pal": {
+    "main": "#2f6474",
+    "dark": "#122e36",
+    "light": "#6aa4b4",
+    "trim": "#6aa4b4",
+    "acc": "#6aa4b4"
+   },
+   "pal2": {
+    "main": "#b88a3a",
+    "dark": "#5a3e12",
+    "light": "#e8c070",
+    "trim": "#e8c070",
+    "acc": "#e8c070"
+   }
+  },
+  "loop_trader": {
+   "like": "_coat",
+   "pal": {
+    "main": "#1f5a3a",
+    "dark": "#0c2a1a",
+    "light": "#5a9a72",
+    "trim": "#5a9a72",
+    "acc": "#5a9a72"
+   },
+   "pal2": {
+    "main": "#c8a050",
+    "dark": "#6a4a18",
+    "light": "#f2d488",
+    "trim": "#f2d488",
+    "acc": "#f2d488"
+   }
+  },
+  "oath_knight": {
+   "like": "_knight",
+   "pal": {
+    "main": "#8a8070",
+    "dark": "#3e382e",
+    "light": "#c8bea8",
+    "trim": "#c8bea8",
+    "acc": "#c8bea8"
+   },
+   "pal2": {
+    "main": "#3a2a5a",
+    "dark": "#1a1230",
+    "light": "#6e5a96",
+    "trim": "#6e5a96",
+    "acc": "#6e5a96"
+   }
+  },
+  "magicknight": {
+   "like": "_knight",
+   "pal": {
+    "main": "#3a3a6a",
+    "dark": "#1a1a34",
+    "light": "#7a7ab0",
+    "trim": "#7a7ab0",
+    "acc": "#7a7ab0"
+   },
+   "pal2": {
+    "main": "#6a2a8a",
+    "dark": "#300e40",
+    "light": "#a466c4",
+    "trim": "#a466c4",
+    "acc": "#a466c4"
+   }
+  },
+  "waveblade": {
+   "like": "_mantle",
+   "pal": {
+    "main": "#2a6a8a",
+    "dark": "#103244",
+    "light": "#6aaccc",
+    "trim": "#6aaccc",
+    "acc": "#6aaccc"
+   },
+   "pal2": {
+    "main": "#1f8a96",
+    "dark": "#0a3c42",
+    "light": "#5ac4cc",
+    "trim": "#5ac4cc",
+    "acc": "#5ac4cc"
+   }
+  },
+  "monk": {
+   "like": "_mantle",
+   "pal": {
+    "main": "#c87a2a",
+    "dark": "#6a3a0e",
+    "light": "#f0b46a",
+    "trim": "#f0b46a",
+    "acc": "#f0b46a"
+   },
+   "pal2": {
+    "main": "#8a3a1a",
+    "dark": "#401608",
+    "light": "#c46a42",
+    "trim": "#c46a42",
+    "acc": "#c46a42"
+   }
+  },
+  "navigator": {
+   "like": "_mantle",
+   "pal": {
+    "main": "#2a3a6a",
+    "dark": "#121a34",
+    "light": "#6a7ab0",
+    "trim": "#6a7ab0",
+    "acc": "#6a7ab0"
+   },
+   "pal2": {
+    "main": "#d8d2bc",
+    "dark": "#7a7462",
+    "light": "#fffbec",
+    "trim": "#fffbec",
+    "acc": "#fffbec"
+   }
+  },
+  "surveyor": {
+   "like": "_mantle",
+   "pal": {
+    "main": "#8a6a3a",
+    "dark": "#42301a",
+    "light": "#c4a46e",
+    "trim": "#c4a46e",
+    "acc": "#c4a46e"
+   },
+   "pal2": {
+    "main": "#4a6a3a",
+    "dark": "#20301a",
+    "light": "#84a46e",
+    "trim": "#84a46e",
+    "acc": "#84a46e"
+   }
+  },
+  "warrior": {
+   "like": "_cape",
+   "pal": {
+    "main": "#b8a582",
+    "dark": "#5a4a36",
+    "light": "#f3ecd6",
+    "trim": "#f3ecd6",
+    "acc": "#f3ecd6"
+   },
+   "pal2": {
+    "main": "#b02424",
+    "dark": "#4a0c0c",
+    "light": "#e86a5a",
+    "trim": "#e86a5a",
+    "acc": "#e86a5a"
+   }
+  },
+  "hunter": {
+   "like": "_mantle",
+   "pal": {
+    "main": "#55502a",
+    "dark": "#2c2a16",
+    "light": "#b0a862",
+    "trim": "#b0a862",
+    "acc": "#b0a862"
+   },
+   "pal2": {
+    "main": "#2f6e2a",
+    "dark": "#10240f",
+    "light": "#78bf62",
+    "trim": "#78bf62",
+    "acc": "#78bf62"
+   }
+  },
+  "thief": {
+   "like": "_cape",
+   "pal": {
+    "main": "#3c3c48",
+    "dark": "#131317",
+    "light": "#7c7c90",
+    "trim": "#7c7c90",
+    "acc": "#7c7c90"
+   },
+   "pal2": {
+    "main": "#2e2a54",
+    "dark": "#0e0c1c",
+    "light": "#6a62a0",
+    "trim": "#6a62a0",
+    "acc": "#6a62a0"
+   }
+  }
+ },
+ "generated": [
+  "jf_cloth_t",
+  "jf_cape_t",
+  "jf_capeup_t",
+  "jf_skirt_t",
+  "jf_skirt_f",
+  "jf_sleeve_t",
+  "jf_sleeve_f",
+  "jf_x",
+  "jf_capehem_t",
+  "jf_capehem_f",
+  "base_cap",
+  "head_cap_t",
+  "head_cap_f",
+  "head_circlet_t",
+  "head_circlet_f",
+  "base_hat",
+  "jf_pl_t",
+  "jf_pl_f",
+  "jf_mt_t",
+  "jf_mt_f",
+  "head_hat_t",
+  "head_hat_f"
+ ]
+}

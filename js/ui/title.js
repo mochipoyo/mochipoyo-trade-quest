@@ -41,7 +41,9 @@
       var opts = [{ label: 'はじめから' }, { label: 'つづきから', disabled: !hasAny }, { label: 'データ管理' }];
       if (legacy) opts.push({ label: '旧バージョンのデータを確認' });
       var cloudOn = root.Cloud && root.Cloud.configured(); if (cloudOn) opts.push({ label: 'クラウドセーブ（PC・スマホで共有）', sub: root.Cloud.status === 'signedin' ? 'ログイン中' : 'ログインすると、ほかの端末のセーブを読み込めます' });   // v6.5
-      var i = await Win.list(opts, { title: 'タイトル', cancel: false, cls: 'title-menu' });
+      var snd = root.Audio && root.Audio.titleSound ? root.Audio.titleSound() : false;
+      var i = await Win.list(opts, { title: 'タイトル', cancel: false, cls: 'title-menu', tools: root.Audio && root.Audio.setTitleSound && !State.data ? [{ id: 'sound', label: '♪ 音：' + (snd ? 'ON' : 'OFF'), on: snd }] : null });   // v9.3 タイトルで音の ON／OFF（BGM を聞いてから始められる）
+      if (i && typeof i === 'object') { if (i.tool === 'sound') { root.Audio.unlock && root.Audio.unlock(); root.Audio.setTitleSound(!snd); } continue; }
       if (cloudOn && i === opts.length - 1) { await root.SaveUI.cloud(); continue; }
       if (i === 0) { var ok = await Title.newGame(); if (ok) return; }
       if (i === 1) { var ld = await Title.load(); if (ld) return; }
@@ -50,15 +52,19 @@
     }
   };
   Title.newGame = async function () {
-    var name = await Win.prompt('主人公の名前（8文字まで）', '勇者', 8); if (!name) name = '勇者';
+    var name = await Win.prompt('主人公の名前（8文字まで。空のまま決定で「勇者」）', '勇者', 8); if (name === null) return false; if (!name) name = '勇者';   // v8.8 やめる／Esc はタイトルへ戻る（勝手に「勇者」で始めない）
     var jobs = root.STARTER_JOBS;
-    var ji = await Win.list(jobs.map(function (j) { var J = JOBS[j]; return { label: J.name, right: J.role, sub: J.desc }; }), { title: name + 'の職業を選ぶ（あとで転職できる）', info: function (k) { var J = JOBS[jobs[k]]; return (root.Assets ? root.Assets.portraitTag('hero_' + jobs[k], 'portrait info-portrait', 120) : '') + '<div class="muted small">固有：' + esc(J.trait) + '　武器：' + J.weapons.join('/') + '</div><div class="muted small">HP' + J.stats.hp + ' MP' + J.stats.mp + ' 攻' + J.stats.atk + ' 防' + J.stats.def + ' 速' + J.stats.agi + ' 魔' + J.stats.mag + '</div>'; } });
+    var ji = await Win.list(jobs.map(function (j) { var J = JOBS[j]; return { label: J.name, right: J.role, sub: J.desc }; }), { title: name + 'の職業を選ぶ（あとで転職できる）', okLabel: 'この職業にする', info: function (k) { var J = JOBS[jobs[k]]; return (root.Assets ? root.Assets.portraitTag('hero_' + jobs[k], 'portrait info-portrait', 120) : '') + '<div class="muted small">固有：' + esc(J.trait) + '　武器：' + J.weapons.join('/') + '</div><div class="muted small">HP' + J.stats.hp + ' MP' + J.stats.mp + ' 攻' + J.stats.atk + ' 防' + J.stats.def + ' 速' + J.stats.agi + ' 魔' + J.stats.mag + '</div>'; } });
     if (ji < 0) return false;
     var c = await Win.choice(name + '（' + JOBS[jobs[ji]].name + '）で冒険を始める？', ['始める', 'やり直す']);
     if (c !== 0) return false;
     State.newGame(name, jobs[ji]);
+    State.data.settings.battleTrial = 'quick'; State.data.settings.enemyHpBar = 'on';   // v8.8 新しく始めたときは敵のHPバーも表示（設定で消せる。前からのセーブは今の設定のまま）   // v8.8 新しく始めたときは、通常戦闘の相場の試練を簡易に（設定で詳細に戻せる。前からのセーブは未設定＝詳細のまま）
     var legacy = State.legacyInfo();
     if (legacy) { var li = await Win.choice('旧バージョンのデータが見つかった。トレード学習の成績と修了した講義を引き継ぐ？（旧データは消えない）', ['引き継ぐ', '引き継がない']); if (li === 0) { var r = State.importLegacy(); await Win.message(['引き継いだ：' + r.migrated.join('／'), '引き継げない：' + r.skipped.join('／')]); } }
+    // v6.9 西暦3121年の新しいプロローグ（アサナ村）。選ばなかった場合・Story3121 がない場合は、これまでの序章のままポヨ村から
+    var s31 = root.Story3121 && root.Story3121.beginNewGame ? await root.Story3121.beginNewGame() : null;
+    if (s31) { World.start(); if (s31.after) await s31.after(); return true; }
     await Win.message(['——プロローグ：失われた天秤——', '数百年前、世界を豊かにするため、魔導士たちは「均衡のクリスタル」を完成させた。人々の約束と資源の分配を記録し、争いを減らすための結晶だった。', 'だが大災害が起こり、世界の一部は海に沈み、多くの記録が失われた。災害の最後に、一人の魔導士が結晶へ願いを封じ込めた。', '「もう二度と、誰にも大切なものを失わせないでほしい」', 'その願いが、やがて世界を変える。']);
     await Win.message(['……冷たい風が頬を撫でる。', '遠くで誰かが呼んでいる。「波を読む者よ、目を覚ませ」', 'ここは——アルカディア相場大陸。']);
     World.start();
@@ -70,7 +76,14 @@
     var i = await Win.list(slots, { title: 'つづきから' });
     if (i < 0) return false;
     var d = State.load(i); if (!d) { await Win.message(['読み込めなかった。']); return false; }
-    State.data = d; World.start(); return true;
+    State.data = d; await Title.soundAsk93(); World.start(); return true;
+  };
+  // v9.3 BGM（フリー音源の曲）を足した版で、音を消しているセーブを初めて読んだとき：1 回だけ「音を出すか」を聞く（答えはセーブの設定に覚える。あとで 設定 → 音 でも変えられる）
+  Title.soundAsk93 = async function () {
+    var st = State.data && State.data.settings; if (!st || !st.mute || st.soundAsk93) return;
+    st.soundAsk93 = true;
+    var c = await Win.choice('このセーブは音を消している（音：OFF）。BGM（新しく足した曲）と効果音を出す？（あとで 設定 → 音 でも変えられる）', ['音を出す', '音なしのまま']);
+    if (c === 0) { st.mute = false; if (root.Audio) { if (root.Audio.unlock) root.Audio.unlock(); root.Audio.apply(); } }
   };
   Title.data = async function () {
     var i = await Win.choice('データ管理', ['JSONを読み込んで再開', 'スロットを削除', 'やめる', 'クラウドセーブ（PC・スマホで共有）', 'バックアップ・ファイル']);

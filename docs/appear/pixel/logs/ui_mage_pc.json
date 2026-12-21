@@ -1,0 +1,1462 @@
+{
+ "VIEW": "pc",
+ "isPhone": false,
+ "ok": 44,
+ "ng": 0,
+ "steps": [
+  {
+   "ok": true,
+   "m": "準備：主人公（戦士）。職業のデータ：魔法使い 武器 staff・dagger・防具 robe・hat・acc（はじめの武器 oak_staff）／戦士 sword・axe・spear／狩人 bow・dagger・spear／盗賊 dagger・sword・bow。狩人・盗賊・魔法使いへ転職できる"
+  },
+  {
+   "ok": true,
+   "m": "［戦士：鉄の鎧＋鋼の剣］［そうび］で weapon:steel_sword・armor:iron_armor → なかまの画面の立ち絵 base_plain armor_shape_f weapon_sword（そうびの画面の絵 base_plain armor_shape_f weapon_sword・装備 {\"weapon\":\"steel_sword\",\"armor\":\"iron_armor\",\"shield\":null,\"head\":null,\"acc\":null}）"
+  },
+  {
+   "ok": true,
+   "m": "［戦士：鉄の鎧＋鋼の剣］そのまま戦闘 → 背面に合成（pixel:dir:back）。戦闘の絵と同じ合成の印の部品 base_plain armor_shape_f weapon_sword"
+  },
+  {
+   "ok": true,
+   "m": "［戦士：鉄の鎧＋鋼の剣］勝利の振り向き → 正面にも同じ装備を合成（pixel:dir:front・部品 base_plain armor_shape_f weapon_sword）"
+  },
+  {
+   "ok": true,
+   "m": "［戦士：鉄の鎧＋鋼の剣］勝利の結果の窓を出したまま → 人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・杖の先まで 0%）"
+  },
+  {
+   "ok": true,
+   "m": "［戦士：鉄の鎧＋鋼の剣］戦闘のあとフィールドへ戻り、なかまの画面も戦闘の前と同じ（base_plain armor_shape_f weapon_sword）。戦闘の大きさ：背面 99×121.2・勝利の正面 87.3×121.2（CSS の画素）"
+  },
+  {
+   "ok": true,
+   "m": "戦士 → 魔法使いのプレビュー：主人公本人の魔法使いの姿（base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f jf_sleeve_t jf_sleeve_f）。鉄の鎧・鋼の剣は外れ、名前が出る（「転職すると外れる装備：鋼の剣・鉄の鎧（持ち物に戻る）」）。絵は一覧の中に収まる（高さ 140px）"
+  },
+  {
+   "ok": true,
+   "m": "候補を切り替えても（魔法使い → 狩人 → 盗賊 → 魔法使い）、同じ候補は同じプレビュー。職業・装備・所持数・所持金・セーブの中身は変わらない"
+  },
+  {
+   "ok": true,
+   "m": "一覧をキャンセル（Esc）してギルドを出ても、職業・装備・所持数・所持金・セーブの中身は変わらない"
+  },
+  {
+   "ok": true,
+   "m": "魔法使いを選んで、確かめの選択肢で「やめる」→ 何も変わらない"
+  },
+  {
+   "ok": true,
+   "m": "ギルドで戦士 → 狩人に転職（費用 100G・Lv1）。装備できない品は外れて持ち物に戻る：steel_sword・iron_armor（のこりの装備 {\"weapon\":null,\"armor\":null,\"shield\":null,\"head\":null,\"acc\":null}）「もちは狩人になった！▼履歴」"
+  },
+  {
+   "ok": true,
+   "m": "［狩人：短弓］［そうび］で weapon:short_bow → なかまの画面の立ち絵 base_plain outfit_hunter weapon_bow hand（そうびの画面の絵 base_plain outfit_hunter weapon_bow hand・装備 {\"weapon\":\"short_bow\",\"armor\":null,\"shield\":null,\"head\":null,\"acc\":null}）"
+  },
+  {
+   "ok": true,
+   "m": "［狩人：短弓］そのまま戦闘 → 背面に合成（pixel:dir:back）。戦闘の絵と同じ合成の印の部品 base_plain outfit_hunter weapon_bow hand"
+  },
+  {
+   "ok": true,
+   "m": "［狩人：短弓］勝利の振り向き → 正面にも同じ装備を合成（pixel:dir:front・部品 base_plain outfit_hunter weapon_bow hand）"
+  },
+  {
+   "ok": true,
+   "m": "［狩人：短弓］勝利の結果の窓を出したまま → 人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・杖の先まで 0%）"
+  },
+  {
+   "ok": true,
+   "m": "［狩人：短弓］戦闘のあとフィールドへ戻り、なかまの画面も戦闘の前と同じ（base_plain outfit_hunter weapon_bow hand）。戦闘の大きさ：背面 99×121.2・勝利の正面 88.6×121.2（CSS の画素）"
+  },
+  {
+   "ok": true,
+   "m": "狩人（短弓）→ 魔法使いのプレビュー：弓は魔法使いが装備できないので外れる（base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f jf_sleeve_t jf_sleeve_f・「転職すると外れる装備：短弓（持ち物に戻る）」）。見ただけでは何も変わらない"
+  },
+  {
+   "ok": true,
+   "m": "ギルドで狩人 → 盗賊に転職（費用 100G・Lv1）。装備できない品は外れて持ち物に戻る：なし（のこりの装備 {\"weapon\":\"short_bow\",\"armor\":null,\"shield\":null,\"head\":null,\"acc\":null}）「もちは盗賊になった！▼履歴」"
+  },
+  {
+   "ok": true,
+   "m": "［盗賊：短剣＋革の鎧］［そうび］で weapon:dagger・armor:leather_armor → なかまの画面の立ち絵 base_plain outfit_thief armor_shape_f armor_light_t weapon_dagger hand（そうびの画面の絵 base_plain outfit_thief armor_shape_f armor_light_t weapon_dagger hand・装備 {\"weapon\":\"dagger\",\"armor\":\"leather_armor\",\"shield\":null,\"head\":null,\"acc\":null}）"
+  },
+  {
+   "ok": true,
+   "m": "［盗賊：短剣＋革の鎧］そのまま戦闘 → 背面に合成（pixel:dir:back）。戦闘の絵と同じ合成の印の部品 base_plain outfit_thief armor_shape_f armor_light_t weapon_dagger hand"
+  },
+  {
+   "ok": true,
+   "m": "［盗賊：短剣＋革の鎧］勝利の振り向き → 正面にも同じ装備を合成（pixel:dir:front・部品 base_plain outfit_thief armor_shape_f armor_light_t weapon_dagger hand）"
+  },
+  {
+   "ok": true,
+   "m": "［盗賊：短剣＋革の鎧］勝利の結果の窓を出したまま → 人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・杖の先まで 0%）"
+  },
+  {
+   "ok": true,
+   "m": "［盗賊：短剣＋革の鎧］戦闘のあとフィールドへ戻り、なかまの画面も戦闘の前と同じ（base_plain outfit_thief armor_shape_f armor_light_t weapon_dagger hand）。戦闘の大きさ：背面 99×121.2・勝利の正面 88.6×121.2（CSS の画素）"
+  },
+  {
+   "ok": true,
+   "m": "盗賊（短剣＋革の鎧）→ 魔法使いのプレビュー：短剣は持ち越し（base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f weapon_dagger hand jf_sleeve_t jf_sleeve_f）、革の鎧は外れる（「転職すると外れる装備：革の鎧（持ち物に戻る）」「そのまま使える装備：短剣」）"
+  },
+  {
+   "ok": true,
+   "m": "確定：革の鎧だけ外れて持ち物に戻り（所持数 +1）、短剣は装備したまま（所持数そのまま）。「なかま」の画面の外見（base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f weapon_dagger hand jf_sleeve_t jf_sleeve_f）＝直前のプレビュー（base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f weapon_dagger hand jf_sleeve_t jf_sleeve_f）"
+  },
+  {
+   "ok": true,
+   "m": "［魔法使い：樫の杖］［そうび］で weapon:oak_staff → なかまの画面の立ち絵 base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f weapon_staff_t weapon_staff_f hand jf_sleeve_t jf_sleeve_f（そうびの画面の絵 base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f weapon_staff_t weapon_staff_f hand jf_sleeve_t jf_sleeve_f・装備 {\"weapon\":\"oak_staff\",\"armor\":null,\"shield\":null,\"head\":null,\"acc\":null}）"
+  },
+  {
+   "ok": true,
+   "m": "［魔法使い：樫の杖］キャンセル（［そうび］→ 武器 → 品の一覧で Esc）→ 装備・所持数・絵が変わらない（{\"weapon\":\"oak_staff\",\"armor\":null,\"shield\":null,\"head\":null,\"acc\":null}・そうびの画面の絵 base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f weapon_staff_t weapon_staff_f hand jf_sleeve_t jf_sleeve_f）"
+  },
+  {
+   "ok": true,
+   "m": "［魔法使い：樫の杖］そのまま戦闘 → 背面に合成（pixel:dir:back）。戦闘の絵と同じ合成の印の部品 base_plain armor_robe_x jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f weapon_staff_t weapon_staff_f hand jf_sleeve_t jf_sleeve_f jf_capehem_t"
+  },
+  {
+   "ok": true,
+   "m": "［魔法使い：樫の杖］勝利の振り向き → 正面にも同じ装備を合成（pixel:dir:front・部品 base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f weapon_staff_t weapon_staff_f hand jf_sleeve_t jf_sleeve_f）"
+  },
+  {
+   "ok": true,
+   "m": "［魔法使い：樫の杖］勝利の結果の窓を出したまま → 人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・杖の先まで 0%）"
+  },
+  {
+   "ok": true,
+   "m": "［魔法使い：樫の杖］戦闘のあとフィールドへ戻り、なかまの画面も戦闘の前と同じ（base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f weapon_staff_t weapon_staff_f hand jf_sleeve_t jf_sleeve_f）。戦闘の大きさ：背面 99×121.2・勝利の正面 87.3×119.9（CSS の画素）"
+  },
+  {
+   "ok": true,
+   "m": "杖に持ち替え：樫の杖の所持数 1 → 0・短剣 0 → 1（持ち替えた短剣は持ち物に戻る）"
+  },
+  {
+   "ok": true,
+   "m": "［魔法使い：杖をはずす（装備なし）］［そうび］で weapon:はずす → なかまの画面の立ち絵 base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f jf_sleeve_t jf_sleeve_f（そうびの画面の絵 base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f jf_sleeve_t jf_sleeve_f・装備 {\"weapon\":null,\"armor\":null,\"shield\":null,\"head\":null,\"acc\":null}）"
+  },
+  {
+   "ok": true,
+   "m": "［魔法使い：杖をはずす（装備なし）］そのまま戦闘 → 背面に合成（pixel:dir:back）。戦闘の絵と同じ合成の印の部品 base_plain armor_robe_x jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f jf_sleeve_t jf_sleeve_f jf_capehem_t"
+  },
+  {
+   "ok": true,
+   "m": "［魔法使い：杖をはずす（装備なし）］勝利の振り向き → 正面にも同じ装備を合成（pixel:dir:front・部品 base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f jf_sleeve_t jf_sleeve_f）"
+  },
+  {
+   "ok": true,
+   "m": "［魔法使い：杖をはずす（装備なし）］勝利の結果の窓を出したまま → 人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・杖の先まで 0%）"
+  },
+  {
+   "ok": true,
+   "m": "［魔法使い：杖をはずす（装備なし）］戦闘のあとフィールドへ戻り、なかまの画面も戦闘の前と同じ（base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f jf_sleeve_t jf_sleeve_f）。戦闘の大きさ：背面 99×121.2・勝利の正面 87.3×121.2（CSS の画素）"
+  },
+  {
+   "ok": true,
+   "m": "杖をはずす：樫の杖は持ち物に戻る（所持数 0 → 1）"
+  },
+  {
+   "ok": true,
+   "m": "杖は 3 つの向き（メニュー正面・戦闘背面・勝利正面）に出て、はずすと 3 つの向きとそうびの画面の絵から消える（袖・ローブはそのまま）"
+  },
+  {
+   "ok": true,
+   "m": "重なりの順：袖（jf_sleeve。v9.8.8 は outfit_mage_o）は杖・握りの拳より手前に描く（正面・背面とも）"
+  },
+  {
+   "ok": true,
+   "m": "戦闘の背面・勝利の正面の範囲が職業・装備で同じ（背面 0.84×1.17 0.84×1.17 0.84×1.17 0.84×1.17 0.84×1.17／正面 0.75×1.15 0.75×1.15 0.75×1.15 0.75×1.15 0.75×1.15）"
+  },
+  {
+   "ok": true,
+   "m": "メニューの足もと・左右の中心・1 ドットの大きさが職業で同じ（下辺 335.3・1 ドット 1.3274px）。杖の先まで見切れない"
+  },
+  {
+   "ok": true,
+   "m": "ページのエラーなし"
+  },
+  {
+   "ok": true,
+   "m": "読み込みの失敗なし"
+  }
+ ],
+ "rec": {
+  "w0": {
+   "name": "戦士：鉄の鎧＋鋼の剣",
+   "ui": {
+    "done": [
+     "weapon:steel_sword",
+     "armor:iron_armor"
+    ],
+    "head": "base_plain armor_shape_f weapon_sword"
+   },
+   "menu": {
+    "hero": {
+     "actor": "hero",
+     "st": "ok",
+     "parts": "base_plain armor_shape_f weapon_sword",
+     "skipped": null,
+     "view": "job:warrior",
+     "job": "warrior",
+     "rect": {
+      "top": 35.3,
+      "bottom": 335.3,
+      "left": 371.5,
+      "right": 549.3,
+      "w": 177.9,
+      "h": 300,
+      "cx": 460.4
+     },
+     "px": 1.3274,
+     "pxw": 1.3274,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": "steel_sword",
+      "armor": "iron_armor",
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 34,
+      "maxMp": 10,
+      "atk": 31,
+      "def": 26,
+      "agi": 3,
+      "mag": 2,
+      "mdef": 1,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   },
+   "cancel": null,
+   "battle": {
+    "hero": {
+     "id": "hero",
+     "model": "pixel:dir:back",
+     "ready": true,
+     "anim": "Idle",
+     "dead": false,
+     "status": "2D",
+     "job": "warrior",
+     "sprite": "hero_warrior",
+     "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/back.png?v=d12d883c98",
+     "pd": "ok",
+     "ea": "[\"hero\",\"warrior\",\"\",\"px:v9.9.1\",\"back\",[\"steel_sword\",\"iron_armor\"]]",
+     "eaWait": false,
+     "eaModel": null,
+     "vis": true,
+     "size": {
+      "w": 0.84,
+      "h": 1.17
+     }
+    },
+    "equip": {
+     "hero": {
+      "weapon": "steel_sword",
+      "armor": "iron_armor",
+      "shield": null,
+      "head": null,
+      "acc": null
+     }
+    },
+    "px": {
+     "sig": "[\"hero\",\"warrior\",\"\",\"px:v9.9.1\",\"back\",[\"steel_sword\",\"iron_armor\"]]",
+     "parts": "base_plain armor_shape_f weapon_sword",
+     "st": "ok"
+    },
+    "fell": [],
+    "rects": {
+     "hero": {
+      "x": 442.5,
+      "y": 348.1,
+      "w": 99,
+      "h": 121.2
+     }
+    },
+    "victory": {
+     "hero": {
+      "id": "hero",
+      "model": "pixel:dir:front",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "warrior",
+      "sprite": "hero_warrior",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/front.png?v=67103f3a18",
+      "pd": "ok",
+      "ea": "[\"hero\",\"warrior\",\"\",\"px:v9.9.1\",\"front\",[\"steel_sword\",\"iron_armor\"]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.75,
+       "h": 1.15
+      }
+     }
+    },
+    "vrects": {
+     "hero": {
+      "x": 434.7,
+      "y": 335,
+      "w": 87.3,
+      "h": 121.2
+     }
+    },
+    "vpx": {
+     "sig": "[\"hero\",\"warrior\",\"\",\"px:v9.9.1\",\"front\",[\"steel_sword\",\"iron_armor\"]]",
+     "parts": "base_plain armor_shape_f weapon_sword",
+     "st": "ok"
+    },
+    "cover": {
+     "wins": [
+      {
+       "cls": "rw-panel result-victory result-simple rs",
+       "x": 209,
+       "y": 12,
+       "w": 600,
+       "h": 178
+      }
+     ],
+     "hero": {
+      "covered": 0,
+      "headCovered": 0,
+      "fullCovered": 0,
+      "fullTop": 336,
+      "rect": {
+       "x": 435,
+       "y": 336,
+       "w": 87,
+       "h": 121
+      }
+     }
+    },
+    "panel": {
+     "cls": "rw-panel result-victory result-simple rs-top",
+     "top": 12,
+     "bottom": 190,
+     "h": 178,
+     "scroll": null,
+     "close": {
+      "top": 150,
+      "bottom": 181,
+      "in": true
+     },
+     "more": false
+    },
+    "vrects2": {
+     "hero": {
+      "x": 451.7,
+      "y": 340.2,
+      "w": 87.3,
+      "h": 119.9
+     }
+    },
+    "ended": true
+   },
+   "after": {
+    "hero": {
+     "actor": "hero",
+     "st": "ok",
+     "parts": "base_plain armor_shape_f weapon_sword",
+     "skipped": null,
+     "view": "job:warrior",
+     "job": "warrior",
+     "rect": {
+      "top": 35.3,
+      "bottom": 335.3,
+      "left": 371.5,
+      "right": 549.3,
+      "w": 177.9,
+      "h": 300,
+      "cx": 460.4
+     },
+     "px": 1.3274,
+     "pxw": 1.3274,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": "steel_sword",
+      "armor": "iron_armor",
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 34,
+      "maxMp": 10,
+      "atk": 31,
+      "def": 26,
+      "agi": 3,
+      "mag": 2,
+      "mdef": 1,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   }
+  },
+  "prevWarrior": {
+   "pM": {
+    "cur": "魔法使いLv1魔",
+    "has": true,
+    "job": "mage",
+    "st": "ok",
+    "parts": "base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f jf_sleeve_t jf_sleeve_f",
+    "sig": "[\"hero\",\"mage\",\"\",\"px:v9.9.1\",\"job:warrior\",[]]",
+    "offIds": "steel_sword,iron_armor",
+    "keepIds": "",
+    "offText": "転職すると外れる装備：鋼の剣・鉄の鎧（持ち物に戻る）",
+    "keepText": "",
+    "oldPortrait": false,
+    "inView": true,
+    "h": 140
+   },
+   "pH": {
+    "cur": "狩人Lv1範囲ア",
+    "has": true,
+    "job": "hunter",
+    "st": "ok",
+    "parts": "base_plain outfit_hunter",
+    "sig": "[\"hero\",\"hunter\",\"\",\"px:v9.9.1\",\"job:warrior\",[]]",
+    "offIds": "steel_sword,iron_armor",
+    "keepIds": "",
+    "offText": "転職すると外れる装備：鋼の剣・鉄の鎧（持ち物に戻る）",
+    "keepText": "",
+    "oldPortrait": false,
+    "inView": true,
+    "h": 140
+   },
+   "pT": {
+    "cur": "盗賊Lv1速攻・",
+    "has": true,
+    "job": "thief",
+    "st": "ok",
+    "parts": "base_plain outfit_thief weapon_sword",
+    "sig": "[\"hero\",\"thief\",\"\",\"px:v9.9.1\",\"job:warrior\",[\"steel_sword\"]]",
+    "offIds": "iron_armor",
+    "keepIds": "steel_sword",
+    "offText": "転職すると外れる装備：鉄の鎧（持ち物に戻る）",
+    "keepText": "そのまま使える装備：鋼の剣",
+    "oldPortrait": false,
+    "inView": true,
+    "h": 140
+   },
+   "pM2": {
+    "cur": "魔法使いLv1魔",
+    "has": true,
+    "job": "mage",
+    "st": "ok",
+    "parts": "base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f jf_sleeve_t jf_sleeve_f",
+    "sig": "[\"hero\",\"mage\",\"\",\"px:v9.9.1\",\"job:warrior\",[]]",
+    "offIds": "steel_sword,iron_armor",
+    "keepIds": "",
+    "offText": "転職すると外れる装備：鋼の剣・鉄の鎧（持ち物に戻る）",
+    "keepText": "",
+    "oldPortrait": false,
+    "inView": true,
+    "h": 140
+   }
+  },
+  "h1": {
+   "name": "狩人：短弓",
+   "ui": {
+    "done": [
+     "weapon:short_bow"
+    ],
+    "head": "base_plain outfit_hunter weapon_bow hand"
+   },
+   "menu": {
+    "hero": {
+     "actor": "hero",
+     "st": "ok",
+     "parts": "base_plain outfit_hunter weapon_bow hand",
+     "skipped": null,
+     "view": "job:warrior",
+     "job": "hunter",
+     "rect": {
+      "top": 35.3,
+      "bottom": 335.3,
+      "left": 371.5,
+      "right": 549.3,
+      "w": 177.9,
+      "h": 300,
+      "cx": 460.4
+     },
+     "px": 1.3274,
+     "pxw": 1.3274,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": "short_bow",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 27,
+      "maxMp": 15,
+      "atk": 15,
+      "def": 5,
+      "agi": 9,
+      "mag": 4,
+      "mdef": 1,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   },
+   "cancel": null,
+   "battle": {
+    "hero": {
+     "id": "hero",
+     "model": "pixel:dir:back",
+     "ready": true,
+     "anim": "Idle",
+     "dead": false,
+     "status": "2D",
+     "job": "hunter",
+     "sprite": "hero_hunter",
+     "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/back.png?v=d12d883c98",
+     "pd": "ok",
+     "ea": "[\"hero\",\"hunter\",\"\",\"px:v9.9.1\",\"back\",[\"short_bow\"]]",
+     "eaWait": false,
+     "eaModel": null,
+     "vis": true,
+     "size": {
+      "w": 0.84,
+      "h": 1.17
+     }
+    },
+    "equip": {
+     "hero": {
+      "weapon": "short_bow",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     }
+    },
+    "px": {
+     "sig": "[\"hero\",\"hunter\",\"\",\"px:v9.9.1\",\"back\",[\"short_bow\"]]",
+     "parts": "base_plain outfit_hunter weapon_bow hand",
+     "st": "ok"
+    },
+    "fell": [],
+    "rects": {
+     "hero": {
+      "x": 441.2,
+      "y": 348.1,
+      "w": 99,
+      "h": 121.2
+     }
+    },
+    "victory": {
+     "hero": {
+      "id": "hero",
+      "model": "pixel:dir:front",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "hunter",
+      "sprite": "hero_hunter",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/front.png?v=67103f3a18",
+      "pd": "ok",
+      "ea": "[\"hero\",\"hunter\",\"\",\"px:v9.9.1\",\"front\",[\"short_bow\"]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.75,
+       "h": 1.15
+      }
+     }
+    },
+    "vrects": {
+     "hero": {
+      "x": 433.4,
+      "y": 332.4,
+      "w": 88.6,
+      "h": 121.2
+     }
+    },
+    "vpx": {
+     "sig": "[\"hero\",\"hunter\",\"\",\"px:v9.9.1\",\"front\",[\"short_bow\"]]",
+     "parts": "base_plain outfit_hunter weapon_bow hand",
+     "st": "ok"
+    },
+    "cover": {
+     "wins": [
+      {
+       "cls": "rw-panel result-victory result-simple rs",
+       "x": 209,
+       "y": 12,
+       "w": 600,
+       "h": 178
+      }
+     ],
+     "hero": {
+      "covered": 0,
+      "headCovered": 0,
+      "fullCovered": 0,
+      "fullTop": 340,
+      "rect": {
+       "x": 433,
+       "y": 340,
+       "w": 87,
+       "h": 121
+      }
+     }
+    },
+    "panel": {
+     "cls": "rw-panel result-victory result-simple rs-top",
+     "top": 12,
+     "bottom": 190,
+     "h": 178,
+     "scroll": null,
+     "close": {
+      "top": 150,
+      "bottom": 181,
+      "in": true
+     },
+     "more": false
+    },
+    "vrects2": {
+     "hero": {
+      "x": 446.5,
+      "y": 341.5,
+      "w": 87.3,
+      "h": 119.9
+     }
+    },
+    "ended": true
+   },
+   "after": {
+    "hero": {
+     "actor": "hero",
+     "st": "ok",
+     "parts": "base_plain outfit_hunter weapon_bow hand",
+     "skipped": null,
+     "view": "job:warrior",
+     "job": "hunter",
+     "rect": {
+      "top": 35.3,
+      "bottom": 335.3,
+      "left": 371.5,
+      "right": 549.3,
+      "w": 177.9,
+      "h": 300,
+      "cx": 460.4
+     },
+     "px": 1.3274,
+     "pxw": 1.3274,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": "short_bow",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 27,
+      "maxMp": 15,
+      "atk": 15,
+      "def": 5,
+      "agi": 9,
+      "mag": 4,
+      "mdef": 1,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   }
+  },
+  "t1": {
+   "name": "盗賊：短剣＋革の鎧",
+   "ui": {
+    "done": [
+     "weapon:dagger",
+     "armor:leather_armor"
+    ],
+    "head": "base_plain outfit_thief armor_shape_f armor_light_t weapon_dagger hand"
+   },
+   "menu": {
+    "hero": {
+     "actor": "hero",
+     "st": "ok",
+     "parts": "base_plain outfit_thief armor_shape_f armor_light_t weapon_dagger hand",
+     "skipped": null,
+     "view": "job:warrior",
+     "job": "thief",
+     "rect": {
+      "top": 35.3,
+      "bottom": 335.3,
+      "left": 371.5,
+      "right": 549.3,
+      "w": 177.9,
+      "h": 300,
+      "cx": 460.4
+     },
+     "px": 1.3274,
+     "pxw": 1.3274,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": "dagger",
+      "armor": "leather_armor",
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 26,
+      "maxMp": 12,
+      "atk": 12,
+      "def": 10,
+      "agi": 13,
+      "mag": 4,
+      "mdef": 1,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   },
+   "cancel": null,
+   "battle": {
+    "hero": {
+     "id": "hero",
+     "model": "pixel:dir:back",
+     "ready": true,
+     "anim": "Idle",
+     "dead": false,
+     "status": "2D",
+     "job": "thief",
+     "sprite": "hero_thief",
+     "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/back.png?v=d12d883c98",
+     "pd": "ok",
+     "ea": "[\"hero\",\"thief\",\"\",\"px:v9.9.1\",\"back\",[\"dagger\",\"leather_armor\"]]",
+     "eaWait": false,
+     "eaModel": null,
+     "vis": true,
+     "size": {
+      "w": 0.84,
+      "h": 1.17
+     }
+    },
+    "equip": {
+     "hero": {
+      "weapon": "dagger",
+      "armor": "leather_armor",
+      "shield": null,
+      "head": null,
+      "acc": null
+     }
+    },
+    "px": {
+     "sig": "[\"hero\",\"thief\",\"\",\"px:v9.9.1\",\"back\",[\"dagger\",\"leather_armor\"]]",
+     "parts": "base_plain outfit_thief armor_shape_f armor_light_t weapon_dagger hand",
+     "st": "ok"
+    },
+    "fell": [],
+    "rects": {
+     "hero": {
+      "x": 439.9,
+      "y": 348.1,
+      "w": 99,
+      "h": 121.2
+     }
+    },
+    "victory": {
+     "hero": {
+      "id": "hero",
+      "model": "pixel:dir:front",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "thief",
+      "sprite": "hero_thief",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/front.png?v=67103f3a18",
+      "pd": "ok",
+      "ea": "[\"hero\",\"thief\",\"\",\"px:v9.9.1\",\"front\",[\"dagger\",\"leather_armor\"]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.75,
+       "h": 1.15
+      }
+     }
+    },
+    "vrects": {
+     "hero": {
+      "x": 432.1,
+      "y": 329.8,
+      "w": 88.6,
+      "h": 121.2
+     }
+    },
+    "vpx": {
+     "sig": "[\"hero\",\"thief\",\"\",\"px:v9.9.1\",\"front\",[\"dagger\",\"leather_armor\"]]",
+     "parts": "base_plain outfit_thief armor_shape_f armor_light_t weapon_dagger hand",
+     "st": "ok"
+    },
+    "cover": {
+     "wins": [
+      {
+       "cls": "rw-panel result-victory result-simple rs",
+       "x": 209,
+       "y": 12,
+       "w": 600,
+       "h": 178
+      }
+     ],
+     "hero": {
+      "covered": 0,
+      "headCovered": 0,
+      "fullCovered": 0,
+      "fullTop": 347,
+      "rect": {
+       "x": 433,
+       "y": 347,
+       "w": 87,
+       "h": 120
+      }
+     }
+    },
+    "panel": {
+     "cls": "rw-panel result-victory result-simple rs-top",
+     "top": 12,
+     "bottom": 190,
+     "h": 178,
+     "scroll": null,
+     "close": {
+      "top": 150,
+      "bottom": 181,
+      "in": true
+     },
+     "more": false
+    },
+    "vrects2": {
+     "hero": {
+      "x": 445.1,
+      "y": 341.5,
+      "w": 87.3,
+      "h": 119.9
+     }
+    },
+    "ended": true
+   },
+   "after": {
+    "hero": {
+     "actor": "hero",
+     "st": "ok",
+     "parts": "base_plain outfit_thief armor_shape_f armor_light_t weapon_dagger hand",
+     "skipped": null,
+     "view": "job:warrior",
+     "job": "thief",
+     "rect": {
+      "top": 35.3,
+      "bottom": 335.3,
+      "left": 371.5,
+      "right": 549.3,
+      "w": 177.9,
+      "h": 300,
+      "cx": 460.4
+     },
+     "px": 1.3274,
+     "pxw": 1.3274,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": "dagger",
+      "armor": "leather_armor",
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 26,
+      "maxMp": 12,
+      "atk": 12,
+      "def": 10,
+      "agi": 13,
+      "mag": 4,
+      "mdef": 1,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   }
+  },
+  "confirm": {
+   "c1": {
+    "pv": {
+     "cur": "魔法使いLv1魔",
+     "has": true,
+     "job": "mage",
+     "st": "ok",
+     "parts": "base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f weapon_dagger hand jf_sleeve_t jf_sleeve_f",
+     "sig": "[\"hero\",\"mage\",\"\",\"px:v9.9.1\",\"job:warrior\",[\"dagger\"]]",
+     "offIds": "leather_armor",
+     "keepIds": "dagger",
+     "offText": "転職すると外れる装備：革の鎧（持ち物に戻る）",
+     "keepText": "そのまま使える装備：短剣",
+     "oldPortrait": false,
+     "inView": true,
+     "h": 140
+    },
+    "m": "base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f weapon_dagger hand jf_sleeve_t jf_sleeve_f",
+    "off": [
+     "leather_armor"
+    ],
+    "keep": [
+     "dagger"
+    ],
+    "e0": {
+     "weapon": "dagger",
+     "armor": "leather_armor",
+     "shield": null,
+     "head": null,
+     "acc": null
+    },
+    "e1": {
+     "weapon": "dagger",
+     "armor": null,
+     "shield": null,
+     "head": null,
+     "acc": null
+    }
+   },
+   "jh": [
+    "steel_sword",
+    "iron_armor"
+   ],
+   "jt": [],
+   "pHM": {
+    "cur": "魔法使いLv1魔",
+    "has": true,
+    "job": "mage",
+    "st": "ok",
+    "parts": "base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f jf_sleeve_t jf_sleeve_f",
+    "sig": "[\"hero\",\"mage\",\"\",\"px:v9.9.1\",\"job:warrior\",[]]",
+    "offIds": "short_bow",
+    "keepIds": "",
+    "offText": "転職すると外れる装備：短弓（持ち物に戻る）",
+    "keepText": "",
+    "oldPortrait": false,
+    "inView": true,
+    "h": 140
+   }
+  },
+  "m1": {
+   "name": "魔法使い：樫の杖",
+   "ui": {
+    "done": [
+     "weapon:oak_staff"
+    ],
+    "head": "base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f weapon_staff_t weapon_staff_f hand jf_sleeve_t jf_sleeve_f"
+   },
+   "menu": {
+    "hero": {
+     "actor": "hero",
+     "st": "ok",
+     "parts": "base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f weapon_staff_t weapon_staff_f hand jf_sleeve_t jf_sleeve_f",
+     "skipped": null,
+     "view": "job:warrior",
+     "job": "mage",
+     "rect": {
+      "top": 35.3,
+      "bottom": 335.3,
+      "left": 371.5,
+      "right": 549.3,
+      "w": 177.9,
+      "h": 300,
+      "cx": 460.4
+     },
+     "px": 1.3274,
+     "pxw": 1.3274,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": "oak_staff",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 24,
+      "maxMp": 26,
+      "atk": 6,
+      "def": 4,
+      "agi": 6,
+      "mag": 12,
+      "mdef": 4,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   },
+   "cancel": {
+    "same": true,
+    "back": true,
+    "head0": "base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f weapon_staff_t weapon_staff_f hand jf_sleeve_t jf_sleeve_f",
+    "head1": "base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f weapon_staff_t weapon_staff_f hand jf_sleeve_t jf_sleeve_f",
+    "before": "{\"weapon\":\"oak_staff\",\"armor\":null,\"shield\":null,\"head\":null,\"acc\":null}",
+    "invSame": true
+   },
+   "battle": {
+    "hero": {
+     "id": "hero",
+     "model": "pixel:dir:back",
+     "ready": true,
+     "anim": "Idle",
+     "dead": false,
+     "status": "2D",
+     "job": "mage",
+     "sprite": "hero_mage",
+     "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/back.png?v=d12d883c98",
+     "pd": "ok",
+     "ea": "[\"hero\",\"mage\",\"\",\"px:v9.9.1\",\"back\",[\"oak_staff\"]]",
+     "eaWait": false,
+     "eaModel": null,
+     "vis": true,
+     "size": {
+      "w": 0.84,
+      "h": 1.17
+     }
+    },
+    "equip": {
+     "hero": {
+      "weapon": "oak_staff",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     }
+    },
+    "px": {
+     "sig": "[\"hero\",\"mage\",\"\",\"px:v9.9.1\",\"back\",[\"oak_staff\"]]",
+     "parts": "base_plain armor_robe_x jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f weapon_staff_t weapon_staff_f hand jf_sleeve_t jf_sleeve_f jf_capehem_t",
+     "st": "ok"
+    },
+    "fell": [],
+    "rects": {
+     "hero": {
+      "x": 439.9,
+      "y": 348.1,
+      "w": 99,
+      "h": 121.2
+     }
+    },
+    "victory": {
+     "hero": {
+      "id": "hero",
+      "model": "pixel:dir:front",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "mage",
+      "sprite": "hero_mage",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/front.png?v=67103f3a18",
+      "pd": "ok",
+      "ea": "[\"hero\",\"mage\",\"\",\"px:v9.9.1\",\"front\",[\"oak_staff\"]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.75,
+       "h": 1.15
+      }
+     }
+    },
+    "vrects": {
+     "hero": {
+      "x": 434.7,
+      "y": 341.5,
+      "w": 87.3,
+      "h": 119.9
+     }
+    },
+    "vpx": {
+     "sig": "[\"hero\",\"mage\",\"\",\"px:v9.9.1\",\"front\",[\"oak_staff\"]]",
+     "parts": "base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f weapon_staff_t weapon_staff_f hand jf_sleeve_t jf_sleeve_f",
+     "st": "ok"
+    },
+    "cover": {
+     "wins": [
+      {
+       "cls": "rw-panel result-victory result-simple rs",
+       "x": 209,
+       "y": 12,
+       "w": 600,
+       "h": 178
+      }
+     ],
+     "hero": {
+      "covered": 0,
+      "headCovered": 0,
+      "fullCovered": 0,
+      "fullTop": 335,
+      "rect": {
+       "x": 435,
+       "y": 335,
+       "w": 87,
+       "h": 121
+      }
+     }
+    },
+    "panel": {
+     "cls": "rw-panel result-victory result-simple rs-top",
+     "top": 12,
+     "bottom": 190,
+     "h": 178,
+     "scroll": null,
+     "close": {
+      "top": 150,
+      "bottom": 181,
+      "in": true
+     },
+     "more": false
+    },
+    "vrects2": {
+     "hero": {
+      "x": 450.4,
+      "y": 340.2,
+      "w": 87.3,
+      "h": 119.9
+     }
+    },
+    "ended": true
+   },
+   "after": {
+    "hero": {
+     "actor": "hero",
+     "st": "ok",
+     "parts": "base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f weapon_staff_t weapon_staff_f hand jf_sleeve_t jf_sleeve_f",
+     "skipped": null,
+     "view": "job:warrior",
+     "job": "mage",
+     "rect": {
+      "top": 35.3,
+      "bottom": 335.3,
+      "left": 371.5,
+      "right": 549.3,
+      "w": 177.9,
+      "h": 300,
+      "cx": 460.4
+     },
+     "px": 1.3274,
+     "pxw": 1.3274,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": "oak_staff",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 24,
+      "maxMp": 26,
+      "atk": 6,
+      "def": 4,
+      "agi": 6,
+      "mag": 12,
+      "mdef": 4,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   }
+  },
+  "m2": {
+   "name": "魔法使い：杖をはずす（装備なし）",
+   "ui": {
+    "done": [
+     "weapon:はずす"
+    ],
+    "head": "base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f jf_sleeve_t jf_sleeve_f"
+   },
+   "menu": {
+    "hero": {
+     "actor": "hero",
+     "st": "ok",
+     "parts": "base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f jf_sleeve_t jf_sleeve_f",
+     "skipped": null,
+     "view": "job:warrior",
+     "job": "mage",
+     "rect": {
+      "top": 35.3,
+      "bottom": 335.3,
+      "left": 371.5,
+      "right": 549.3,
+      "w": 177.9,
+      "h": 300,
+      "cx": 460.4
+     },
+     "px": 1.3274,
+     "pxw": 1.3274,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": null,
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 24,
+      "maxMp": 26,
+      "atk": 3,
+      "def": 4,
+      "agi": 6,
+      "mag": 10,
+      "mdef": 3,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   },
+   "cancel": null,
+   "battle": {
+    "hero": {
+     "id": "hero",
+     "model": "pixel:dir:back",
+     "ready": true,
+     "anim": "Idle",
+     "dead": false,
+     "status": "2D",
+     "job": "mage",
+     "sprite": "hero_mage",
+     "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/back.png?v=d12d883c98",
+     "pd": "ok",
+     "ea": "[\"hero\",\"mage\",\"\",\"px:v9.9.1\",\"back\",[]]",
+     "eaWait": false,
+     "eaModel": null,
+     "vis": true,
+     "size": {
+      "w": 0.84,
+      "h": 1.17
+     }
+    },
+    "equip": {
+     "hero": {
+      "weapon": null,
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     }
+    },
+    "px": {
+     "sig": "[\"hero\",\"mage\",\"\",\"px:v9.9.1\",\"back\",[]]",
+     "parts": "base_plain armor_robe_x jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f jf_sleeve_t jf_sleeve_f jf_capehem_t",
+     "st": "ok"
+    },
+    "fell": [],
+    "rects": {
+     "hero": {
+      "x": 438.6,
+      "y": 348.1,
+      "w": 99,
+      "h": 121.2
+     }
+    },
+    "victory": {
+     "hero": {
+      "id": "hero",
+      "model": "pixel:dir:front",
+      "ready": true,
+      "anim": "Idle",
+      "dead": false,
+      "status": "2D",
+      "job": "mage",
+      "sprite": "hero_mage",
+      "url": "http://localhost:8894/assets/characters/party-directions-v3/sprites/hero/front.png?v=67103f3a18",
+      "pd": "ok",
+      "ea": "[\"hero\",\"mage\",\"\",\"px:v9.9.1\",\"front\",[]]",
+      "eaWait": false,
+      "eaModel": null,
+      "vis": true,
+      "size": {
+       "w": 0.75,
+       "h": 1.15
+      }
+     }
+    },
+    "vrects": {
+     "hero": {
+      "x": 433.4,
+      "y": 337.6,
+      "w": 87.3,
+      "h": 121.2
+     }
+    },
+    "vpx": {
+     "sig": "[\"hero\",\"mage\",\"\",\"px:v9.9.1\",\"front\",[]]",
+     "parts": "base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f jf_sleeve_t jf_sleeve_f",
+     "st": "ok"
+    },
+    "cover": {
+     "wins": [
+      {
+       "cls": "rw-panel result-victory result-simple rs",
+       "x": 209,
+       "y": 12,
+       "w": 600,
+       "h": 178
+      }
+     ],
+     "hero": {
+      "covered": 0,
+      "headCovered": 0,
+      "fullCovered": 0,
+      "fullTop": 338,
+      "rect": {
+       "x": 435,
+       "y": 338,
+       "w": 87,
+       "h": 121
+      }
+     }
+    },
+    "panel": {
+     "cls": "rw-panel result-victory result-simple rs-top",
+     "top": 12,
+     "bottom": 190,
+     "h": 178,
+     "scroll": null,
+     "close": {
+      "top": 150,
+      "bottom": 181,
+      "in": true
+     },
+     "more": false
+    },
+    "vrects2": {
+     "hero": {
+      "x": 450.4,
+      "y": 340.2,
+      "w": 87.3,
+      "h": 119.9
+     }
+    },
+    "ended": true
+   },
+   "after": {
+    "hero": {
+     "actor": "hero",
+     "st": "ok",
+     "parts": "base_plain jf_capeup_t jf_cloth_t armor_robe_t armor_robe_f jf_sleeve_t jf_sleeve_f",
+     "skipped": null,
+     "view": "job:warrior",
+     "job": "mage",
+     "rect": {
+      "top": 35.3,
+      "bottom": 335.3,
+      "left": 371.5,
+      "right": 549.3,
+      "w": 177.9,
+      "h": 300,
+      "cx": 460.4
+     },
+     "px": 1.3274,
+     "pxw": 1.3274,
+     "clip": {
+      "top": false,
+      "bottom": false,
+      "left": false,
+      "right": false,
+      "screen": false
+     },
+     "ov": null,
+     "equip": {
+      "weapon": null,
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "stats": {
+      "maxHp": 24,
+      "maxMp": 26,
+      "atk": 3,
+      "def": 4,
+      "agi": 6,
+      "mag": 10,
+      "mdef": 3,
+      "immune": [],
+      "element": "none"
+     }
+    }
+   }
+  }
+ }
+}

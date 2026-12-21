@@ -8,6 +8,7 @@
   'use strict';
 
   var CONFIG = root.CONFIG || require('./config.js');
+  var TC = root.TradeCore || (typeof require === 'function' ? require('./tradecore.js') : null);   // 注文の検証・ロット計算の共通部品（js/tradecore.js）
 
   var TradeEval = {};
 
@@ -36,12 +37,12 @@
   function r(v) { return Math.round(v * 1000) / 1000; }
 
   /* ---------- ロット計算 ---------- */
-  // 1pip = 0.01、1万通貨あたり 1pip = 100円 と仮定（学習用の簡略化）
+  // 1pip = 0.01、1万通貨あたり 1pip = 100円 と仮定（学習用の簡略化。架空ペア POYO/MOCHI の仕様＝TradeCore.INSTRUMENTS.POYO_MOCHI）
+  // v9.0 トレード学習：最小ロット（0.01）を強制しない。必要なロットが最小ロットに届かない（＝最小でも許容損失を超える）・入力が正しくないときは 0 を返す
+  //   ロットは 0.01 刻みへ切り下げる（切り上げると許容損失を超えるため）。理由まで知りたいときは TradeEval.sizeFor
+  TradeEval.sizeFor = function (capital, riskPercent, riskPips) { return TC.sizePosition({ capital: capital, riskPercent: riskPercent, riskPips: riskPips }); };
   TradeEval.lotFor = function (capital, riskPercent, riskPips) {
-    if (!riskPips || riskPips <= 0) return 0;
-    var riskYen = capital * riskPercent / 100;
-    var units10k = riskYen / (riskPips * 100);
-    return Math.max(0.01, Math.round(units10k * 100) / 100); // 万通貨単位（小数2桁）
+    var s = TradeEval.sizeFor(capital, riskPercent, riskPips); return s.ok ? s.lots : 0;   // 万通貨単位（小数2桁）
   };
 
   /* ---------- 判断プロセスの評価 ---------- */
@@ -164,34 +165,44 @@
 
   /* ---------- エントリー後の値動き再生（未来の足を1本ずつ進める） ---------- */
   // 同一足で利確と損切りの両方に到達した場合は、約定順序が確定できないため「損切り扱い（保守的）」にする
+  // v9.0：関数だけでも不正な注文を受け付けない（損切り・利確が逆側・同値・数値でない → outcome 'invalid'、損益 0）。損切りなし（sl が null）は学習用の「損切りなし」として扱い、含み損の最大（worstPips）を必ず記録
+  //   MAE／MFE（保有中の最大逆行・最大順行。pips）も返す。OHLC だけなので、決済した足の中の順序は分からない：損切りで終わった足の不利な値は損切りの価格まで、利確の足は利確の価格までで数える
   TradeEval.simulate = function (scn, trade, maxBars) {
     var fut = scn.states[scn.def.focusTF].future;
     maxBars = maxBars || fut.length;
     var pip = CONFIG.market.pip;
     var path = [];
-    var result = { outcome: 'open', bars: 0, pips: 0, exitPrice: null, ambiguous: false };
+    var result = { outcome: 'open', bars: 0, pips: 0, exitPrice: null, ambiguous: false, mae: 0, mfe: 0 };
+    var side = trade && (trade.action === 'buy' || trade.action === 'sell') ? trade.action : null; var entry = trade ? +trade.entry : NaN;
+    var sl = trade && trade.sl !== null && trade.sl !== undefined ? +trade.sl : null, tp = trade && trade.tp !== null && trade.tp !== undefined ? +trade.tp : null;
+    var sg = side === 'buy' ? 1 : -1;
+    if (!side || !isFinite(entry) || (sl !== null && (!isFinite(sl) || sg * (entry - sl) <= 0)) || (tp !== null && (!isFinite(tp) || sg * (tp - entry) <= 0))) {
+      return { outcome: 'invalid', invalid: true, bars: 0, pips: 0, exitPrice: null, ambiguous: false, mae: 0, mfe: 0, path: [], note: '注文の値が正しくない（損切り・利確の向き・数値）ため、取引として扱わない' };
+    }
+    var mae = 0, mfe = 0;
     for (var i = 0; i < Math.min(maxBars, fut.length); i++) {
       var c = fut[i];
       path.push(c);
       var hitTp = false, hitSl = false;
-      if (trade.action === 'buy') { hitTp = trade.tp !== null && c.h >= trade.tp; hitSl = trade.sl !== null && c.l <= trade.sl; }
-      else { hitTp = trade.tp !== null && c.l <= trade.tp; hitSl = trade.sl !== null && c.h >= trade.sl; }
-      if (hitTp && hitSl) { result.outcome = 'sl'; result.ambiguous = true; result.exitPrice = trade.sl; result.bars = i + 1; break; }
-      if (hitSl) { result.outcome = 'sl'; result.exitPrice = trade.sl; result.bars = i + 1; break; }
-      if (hitTp) { result.outcome = 'tp'; result.exitPrice = trade.tp; result.bars = i + 1; break; }
+      if (side === 'buy') { hitTp = tp !== null && c.h >= tp; hitSl = sl !== null && c.l <= sl; }
+      else { hitTp = tp !== null && c.l <= tp; hitSl = sl !== null && c.h >= sl; }
+      var adv = side === 'buy' ? c.l : c.h, fav = side === 'buy' ? c.h : c.l;
+      if (hitSl) adv = sl; if (hitTp && !hitSl) fav = tp; if (hitTp && hitSl) fav = tp;
+      mae = Math.min(mae, sg * (adv - entry)); mfe = Math.max(mfe, sg * (fav - entry));
+      if (hitTp && hitSl) { result.outcome = 'sl'; result.ambiguous = true; result.exitPrice = sl; result.bars = i + 1; break; }
+      if (hitSl) { result.outcome = 'sl'; result.exitPrice = sl; result.bars = i + 1; break; }
+      if (hitTp) { result.outcome = 'tp'; result.exitPrice = tp; result.bars = i + 1; break; }
     }
     if (result.outcome === 'open') {
       // 期間内に決着しなかった場合は最終足の終値で決済
       var last = path[path.length - 1];
       result.exitPrice = last.c; result.bars = path.length; result.outcome = 'time';
     }
-    if (trade.sl === null && result.outcome === 'time') {
-      // 損切りなしの場合、含み損の最大値も記録（教育用）
-      var worst = 0;
-      path.forEach(function (c) { var d = trade.action === 'buy' ? (c.l - trade.entry) : (trade.entry - c.h); if (d < worst) worst = d; });
-      result.worstPips = worst / pip;
-    }
-    result.pips = (trade.action === 'buy' ? result.exitPrice - trade.entry : trade.entry - result.exitPrice) / pip;
+    result.mae = mae / pip; result.mfe = mfe / pip;
+    if (sl === null) result.worstPips = mae / pip;   // 損切りなし：含み損の最大（教育用）
+    if (result.ambiguous) result.assumption = '同じ足で利確と損切りの両方に触れた（OHLC だけでは順序が分からない）。損切りが先とみなした（保守的な仮定）';
+    result.pips = (side === 'buy' ? result.exitPrice - entry : entry - result.exitPrice) / pip;
+    result.riskR = trade.riskPips > 0 ? result.pips / trade.riskPips : null;   // 初期リスクに対する R（損切りなしは null）
     result.path = path;
     return result;
   };
@@ -199,11 +210,13 @@
   /* ---------- 成績の集計 ---------- */
   TradeEval.emptyStats = function () {
     return { trades: 0, wins: 0, losses: 0, grossProfit: 0, grossLoss: 0, rrSum: 0, skips: 0, correctSkips: 0, violations: 0,
-      scoreSum: 0, scoreCount: 0, peakCapital: CONFIG.risk.capital, maxDrawdown: 0, byScenario: {} };
+      scoreSum: 0, scoreCount: 0, peakCapital: CONFIG.risk.capital, maxDrawdown: 0, byScenario: {}, noStopTrades: 0 };   // v9.0 noStopTrades：損切りなしの取引の数（旧セーブは State.migrate が 0 で補う）
   };
 
   // 戦闘1ラウンドの結果を成績に反映し、資金を更新する
+  // v9.0：不正な注文（evalRes.invalid・sim.invalid）は成績・資金・取引回数に入れない。損益は必ず有限の数（NaN にしない）
   TradeEval.applyResult = function (stats, state, evalRes, sim) {
+    if (!evalRes || evalRes.invalid || (evalRes.trade && (!sim || sim.invalid))) return { pnl: 0, invalid: true };
     stats.scoreSum += evalRes.score; stats.scoreCount += 1;
     stats.violations += evalRes.violations.length;
     var sc = evalRes.scenarioId;
@@ -215,11 +228,12 @@
     var t = evalRes.trade;
     stats.trades += 1;
     if (t.rr > 0) stats.rrSum += t.rr;
-    var riskYen = state.capital * t.riskPercent / 100;
+    var cap = isFinite(state.capital) && state.capital > 0 ? state.capital : 0;
+    var riskYen = cap * t.riskPercent / 100;
     var pnl = 0;
     if (t.riskPips > 0) pnl = riskYen * (sim.pips / t.riskPips);
-    else pnl = sim.pips * 100 * 0.5; // 損切りなし：0.5万通貨固定扱い（学習用の簡略化）
-    pnl = Math.round(pnl);
+    else { pnl = cap > 0 ? sim.pips * 100 * 0.5 : 0; stats.noStopTrades = (stats.noStopTrades || 0) + 1; }   // 損切りなし：0.5万通貨固定扱い（学習用の簡略化。資金 0 なら損益 0）
+    pnl = isFinite(pnl) ? Math.round(pnl) : 0;
     if (pnl >= 0) { stats.wins += 1; stats.grossProfit += pnl; } else { stats.losses += 1; stats.grossLoss += -pnl; }
     state.capital = Math.max(0, state.capital + pnl);
     if (state.capital > stats.peakCapital) stats.peakCapital = state.capital;
@@ -261,14 +275,17 @@
   TradeEval.truth = function (scn) {
     var def = scn.def; var h4 = scn.states['4h'], d1 = scn.states['1d'], f = scn.states[def.focusTF];
     function dir(a) { if (a.emaOrder === 'up' || a.emaOrder === 'down') return a.emaOrder; if (a.dow.trend === 'up' || a.dow.trend === 'down') return a.dow.trend; return 'range'; }
-    // ダイバージェンスが複数検出される場合は、その場面のテーマ（def.id）に合うものを優先し、なければ検出順
+    // v9.0 ダイバージェンス：見えているチャートの事実だけで決める（以前はシナリオ ID の名前で優先順を決めていた）。
+    //   安値側・高値側の両方に出ているときは、2つ目の山谷が新しい（右にある）ほうを代表の答えにし、どちらを答えても正解（macdAll）
     var flags = { hidden_bull: f.div.hiddenBull, hidden_bear: f.div.hiddenBear, regular_bull: f.div.regularBull, regular_bear: f.div.regularBear };
-    var order = (def.id.indexOf('regular') === 0 ? ['regular_bull', 'regular_bear', 'hidden_bull', 'hidden_bear'] : ['hidden_bull', 'hidden_bear', 'regular_bull', 'regular_bear']);
-    var div = 'none'; for (var i = 0; i < order.length; i++) if (flags[order[i]]) { div = order[i]; break; }
-    // 上位足の方向：4時間足が明確ならそれ、不明瞭なら日足
-    var htf = dir(h4) !== 'range' ? dir(h4) : dir(d1);
+    var all = ['regular_bull', 'regular_bear', 'hidden_bull', 'hidden_bear'].filter(function (k) { return flags[k]; });
+    var dt = f.div.detail || {}; var recent = function (k) { var x = /bull/.test(k) ? dt.lows : dt.highs; return x ? x.i2 : -1; };
+    var div = all.length ? all.slice().sort(function (a, b) { return recent(b) - recent(a); })[0] : 'none';
+    // 上位足の方向：4時間足が明確ならそれ、不明瞭なら日足（設問の文にもこの決まりを書く。どちらで決めたかは htfBasis）
+    var h4d = dir(h4), d1d = dir(d1);
+    var htf = h4d !== 'range' ? h4d : d1d; var htfBasis = h4d !== 'range' ? '4h' : d1d !== 'range' ? '1d' : 'both_unclear';
     var swing = TradeEval.swingTruth(f);
-    return { swing: swing, htf: htf, d1: dir(d1), trend: (f.dow.trend === 'up' || f.dow.trend === 'down') ? f.dow.trend : 'range', ema: f.emaOrder, rci: f.rciState, macd: div, macdSide: f.macdState, action: def.correct, reason: REASON_OF[def.id] || 'align' };
+    return { swing: swing, htf: htf, htfBasis: htfBasis, h4: h4d, d1: d1d, trend: (f.dow.trend === 'up' || f.dow.trend === 'down') ? f.dow.trend : 'range', ema: f.emaOrder, rci: f.rciState, rciInfo: f.rciInfo || null, macd: div, macdAll: all, macdSide: f.macdState, action: def.correct, reason: REASON_OF[def.id] || 'align' };
   };
   // 直近の「確定した」高値・安値（ZigZag の未確定ピボットは採点根拠にしない）
   TradeEval.swingTruth = function (f) { var hi = null, lo = null; for (var q = f.pivots.length - 1; q >= 0; q--) { var p = f.pivots[q]; if (!p.confirmed) continue; if (!hi && p.type === 'high') hi = p; if (!lo && p.type === 'low') lo = p; if (hi && lo) break; } return { high: hi ? { index: hi.index, price: hi.price } : null, low: lo ? { index: lo.index, price: lo.price } : null }; };
@@ -276,12 +293,14 @@
   TradeEval.swingCheck = function (truthSwing, picked) { var r = {}; ['high', 'low'].forEach(function (k) { var t = truthSwing && truthSwing[k], p = picked && picked[k]; r[k] = !!(t && p && Math.abs(p.index - t.index) <= TradeEval.SWING_TOL); }); r.ok = r.high && r.low; r.count = (r.high ? 1 : 0) + (r.low ? 1 : 0); return r; };
   // 分析の設問（答えは truth のキーと一致）
   TradeEval.ANALYSIS = [
-    { key: 'htf', topic: 'mtf', title: '上位足（4時間足）の方向は？', points: 9, options: [['up', '上昇'], ['down', '下降'], ['range', 'レンジ・不明瞭']], hint: '4時間足に切り替えて、高値・安値の切り上げ／切り下げと、EMAの並びを見よう。' },
+    { key: 'htf', topic: 'mtf', title: '上位足の方向は？（4時間足。はっきりしないときは日足）', points: 9, options: [['up', '上昇'], ['down', '下降'], ['range', 'レンジ・不明瞭']], hint: '4時間足に切り替えて、高値・安値の切り上げ／切り下げと、EMAの並びを見よう。4時間足がレンジ・不明瞭なら、日足の向きで答える（この試練の決まり）。' },
     { key: 'trend', topic: 'dow', title: '{tf}の波形（ダウ理論）は？', points: 6, options: [['up', '高値・安値の切り上げ（上昇）'], ['down', '高値・安値の切り下げ（下降）'], ['range', '揃っていない（レンジ）']], hint: '直近の確定した高値と安値が、前の高値・安値より上か下かを比べよう。ZigZagの最後の未確定の波は根拠にしない。' },
     { key: 'ema', topic: 'ema', title: 'EMA20/30/40の並びは？', points: 6, options: [['up', '20＞30＞40（上昇配列）'], ['down', '20＜30＜40（下降配列）'], ['mixed', '絡み合っている']], hint: '3本の線が上から20・30・40の順なら上昇配列、逆なら下降配列。交差して絡んでいれば方向感なし。' },
-    { key: 'rci', topic: 'rci', title: 'RCI(9)の状態は？', points: 7, options: [['overbought', '+70以上（買われすぎ圏）'], ['oversold', '−70以下（売られすぎ圏）'], ['overbought_reversal', '+70圏から反転して下がり始めた'], ['oversold_reversal', '−70圏から反転して上がり始めた'], ['neutral', '中立（±70に達していない）']], hint: 'RCIは±70到達「だけ」では根拠にならない。到達後に反転したか、トレンド方向と合っているかを見る。' },
+    { key: 'rci', topic: 'rci', title: 'RCI(9)の状態は？', points: 7, options: [['overbought', '+70以上（買われすぎ圏）'], ['oversold', '−70以下（売られすぎ圏）'], ['overbought_reversal', '+70圏から反転して下がり始めた'], ['oversold_reversal', '−70圏から反転して上がり始めた'], ['neutral', '中立（±70圏の外で、いま有効な反転もない）']], hint: 'RCIは±70到達「だけ」では根拠にならない。到達後に反転したか、トレンド方向と合っているかを見る。' },
     { key: 'macd', topic: 'macd', title: 'MACD(6,13,4)のダイバージェンスは？', points: 7, options: [['none', 'なし'], ['regular_bull', '通常ダイバージェンス（強気：安値切り下げ／MACD切り上げ）'], ['regular_bear', '通常ダイバージェンス（弱気：高値切り上げ／MACD切り下げ）'], ['hidden_bull', 'ヒドゥン（強気：安値切り上げ／MACD切り下げ）'], ['hidden_bear', 'ヒドゥン（弱気：高値切り下げ／MACD切り上げ）']], hint: '確定した直近2つの安値（または高値）とMACDラインの山谷を比べる。価格とMACDの向きが逆ならダイバージェンス。' }
   ];
+  // 設問の正誤：ダイバージェンスは見えている種類のどれでも正解（macdAll）。ほかは truth と同じ値
+  TradeEval.answerOk = function (key, ans, truth) { if (!ans) return false; if (key === 'macd' && truth.macdAll && truth.macdAll.length) return truth.macdAll.indexOf(ans) >= 0; return ans === truth[key]; };
   TradeEval.qTitle = function (q, scn) { var tf = CONFIG.timeframes.filter(function (t) { return t.id === scn.def.focusTF; })[0]; return q.title.replace('{tf}', tf ? tf.label : '15分足'); };
   TradeEval.ANALYSIS_LABEL = {};
   TradeEval.ANALYSIS.forEach(function (q) { q.options.forEach(function (o) { TradeEval.ANALYSIS_LABEL[q.key + ':' + o[0]] = o[1]; }); });
@@ -315,8 +334,10 @@
     var an = decision.analysis || {};
     // 1. 分析プロセス（40点）
     TradeEval.ANALYSIS.forEach(function (q) {
-      var ans = an[q.key]; var t = truth[q.key]; var ok = ans === t;
+      var ans = an[q.key]; var t = truth[q.key]; var ok = TradeEval.answerOk(q.key, ans, truth); if (ok) t = ans;
       var note = ok ? '正解：' + TradeEval.ANALYSIS_LABEL[q.key + ':' + t] : (ans ? 'あなた：' + TradeEval.ANALYSIS_LABEL[q.key + ':' + ans] + ' → 実際：' + TradeEval.ANALYSIS_LABEL[q.key + ':' + t] : '未判断 → 実際：' + TradeEval.ANALYSIS_LABEL[q.key + ':' + t]);
+      if (q.key === 'macd' && truth.macdAll && truth.macdAll.length > 1) note += '（安値側・高値側の両方に出ている：' + truth.macdAll.map(function (k) { return TradeEval.ANALYSIS_LABEL['macd:' + k]; }).join('／') + '。どちらも正解）';
+      if (q.key === 'htf' && truth.htfBasis === '1d') note += '（4時間足はレンジ・不明瞭なので、日足の向きで判定）';
       item(TradeEval.qTitle(q, scn).replace('は？', ''), ok, note, q.points, q.topic);
     });
     // 1b. 重要な高値・安値の指定（5点。片方だけ正解は2点）
@@ -344,7 +365,14 @@
     // 4. 損切り・リスクリワード・資金管理（20点）／見送り判断（20点）
     var trade = null, entry = st.close;
     if (action === 'buy' || action === 'sell') {
-      var sl = decision.sl, tp = decision.tp; var riskPct = decision.riskPercent === undefined ? CONFIG.risk.defaultRiskPercent : decision.riskPercent; var riskPips = 0, rewardPips = 0;
+      // v9.0 注文の検証（比べる基準：判断した足の終値＝この試練のエントリー価格。スプレッドは含めない簡易の計算）。
+      //   損切り・利確が逆側・同値・数値でない・異常な値、許容損失%が正しくない → 取引にしない（不正注文の解説だけを返す。成績・資金・報酬に入れない）
+      //   損切りなし（sl が null）は、この試練では「損切りなしの危険を学ぶ」選択として今までどおり受け付ける（採点で0点・違反）
+      var vo = TC.validateOrder({ side: action, entry: entry, sl: decision.sl, tp: decision.tp, requireSL: false, requireTP: false, basis: '判断した足の終値' });
+      var rp0 = decision.riskPercent === undefined ? CONFIG.risk.defaultRiskPercent : +decision.riskPercent;
+      if (!(isFinite(rp0) && rp0 > 0 && rp0 <= 100)) vo = Object.assign({}, vo, { ok: false, errors: vo.errors.concat([{ code: 'risk', field: 'risk', msg: '許容損失（資金の%）が正しくない（' + decision.riskPercent + '）' }]) });
+      if (!vo.ok) return TradeEval.invalidResult(scn, decision, vo, truth);
+      var sl = vo.sl, tp = vo.tp; var riskPct = rp0; var riskPips = 0, rewardPips = 0;
       if (sl === null || sl === undefined || isNaN(sl)) { item('損切り位置', false, '損切りが設定されていない。損切りなしは致命傷につながる最も危険な行動', 10, 'risk'); violations.push('損切りなし'); }
       else {
         riskPips = (action === 'buy' ? entry - sl : sl - entry) / pip;
@@ -362,7 +390,7 @@
         else { item('リスクリワード', false, '1 : ' + rr.toFixed(2) + '。利益より損失の方が大きい設定', 6, 'risk'); violations.push('リスクリワードの悪いトレード'); } }
       if (riskPct <= CONFIG.risk.maxSafeRiskPercent) item('資金管理（リスク%）', true, '1トレードのリスクを資金の' + riskPct + '%に抑えた', 4, 'risk');
       else { item('資金管理（リスク%）', false, '1トレードのリスクが資金の' + riskPct + '%。連敗で致命傷になるロット過大', 4, 'risk'); violations.push('ロット過大'); }
-      trade = { action: action, entry: entry, sl: sl, tp: tp, riskPips: riskPips, rewardPips: rewardPips, riskPercent: riskPct, rr: riskPips > 0 ? rewardPips / riskPips : 0 };
+      trade = { action: action, entry: entry, sl: sl, tp: tp, riskPips: riskPips, rewardPips: rewardPips, riskPercent: riskPct, rr: riskPips > 0 ? rewardPips / riskPips : 0, noStop: sl === null, noTarget: tp === null };
       if (!actionOk) { var mgmt = items.filter(function (it) { return it.topic === 'risk' && it.ok; }).reduce(function (a, it) { return a + it.points; }, 0); score -= Math.round(mgmt / 2); }   // 方向が誤りのトレードは、注文管理の点を半分に
     } else {
       if (correct === 'skip') item('見送り判断', true, '優位性が不十分な場面で無理にトレードしなかった', 20, 'skip');
@@ -370,14 +398,22 @@
     }
     score = Math.max(0, Math.min(100, Math.round(score)));
     var summary = TradeEval.explainTruth(scn, truth, an);
-    return { score: score, items: items, violations: violations, actionOk: actionOk, trade: trade, skill: pickSkill(def, action, actionOk, trade), correct: correct, correctLabel: ACTION_LABEL[correct], chosenLabel: ACTION_LABEL[action], summary: summary, truth: truth, topics: topics, hintLevel: decision.hintLevel || 0, reasonOk: reasonOk, swingOk: sw.ok, analysisOk: TradeEval.ANALYSIS.filter(function (q) { return an[q.key] === truth[q.key]; }).length, analysisTotal: TradeEval.ANALYSIS.length, full: true };
+    return { score: score, items: items, violations: violations, actionOk: actionOk, trade: trade, skill: pickSkill(def, action, actionOk, trade), correct: correct, correctLabel: ACTION_LABEL[correct], chosenLabel: ACTION_LABEL[action], summary: summary, truth: truth, topics: topics, hintLevel: decision.hintLevel || 0, reasonOk: reasonOk, swingOk: sw.ok, analysisOk: TradeEval.ANALYSIS.filter(function (q) { return TradeEval.answerOk(q.key, an[q.key], truth); }).length, analysisTotal: TradeEval.ANALYSIS.length, full: true };
+  };
+  // v9.0 不正な注文の結果：取引にしない・点にしない（学習用の解説だけ）。呼ぶ側は applyResult・報酬・記録に回さない（回しても applyResult が無視する）
+  TradeEval.invalidResult = function (scn, decision, vo, truth) {
+    var def = scn.def; var msgs = vo.errors.map(function (e) { return e.msg; });
+    return { invalid: true, learningOnly: true, invalidOrder: { errors: vo.errors, warnings: vo.warnings }, score: 0, items: [{ name: '注文の検証', ok: false, note: msgs.join('／'), points: 0, topic: null }], violations: [], actionOk: false, trade: null,
+      skill: { name: '注文の確認', effect: 'none' }, correct: def.correct, correctLabel: ACTION_LABEL[def.correct], chosenLabel: ACTION_LABEL[decision.action], summary: '注文の値が正しくないため、取引として扱わない（不正注文の解説）：' + msgs.join('／'),
+      truth: truth || TradeEval.truth(scn), topics: {}, hintLevel: decision.hintLevel || 0, reasonOk: false, swingOk: false, analysisOk: 0, analysisTotal: TradeEval.ANALYSIS.length, full: true };
   };
   // 解説文（実際のチャート状態から組み立て、間違えた項目を指摘）
   TradeEval.explainTruth = function (scn, truth, an) {
     var tfL = { '15m': '15分足', '5m': '5分足', '1h': '1時間足' }[scn.def.focusTF] || scn.def.focusTF;
     var D = { up: '上昇', down: '下降', range: 'レンジ', mixed: '絡み合い' };
-    var s = '4時間足は' + D[truth.htf] + '方向（日足は' + D[truth.d1] + '）。' + tfL + 'の波形は' + D[truth.trend] + '、EMAは' + (truth.ema === 'mixed' ? '絡み合い' : D[truth.ema] + '配列') + '。RCIは' + TradeEval.ANALYSIS_LABEL['rci:' + truth.rci] + '、MACDは' + (truth.macd === 'none' ? 'ダイバージェンスなし' : TradeEval.ANALYSIS_LABEL['macd:' + truth.macd]) + '。';
-    var miss = TradeEval.ANALYSIS.filter(function (q) { return an[q.key] !== truth[q.key]; }).map(function (q) { return TradeEval.qTitle(q, scn).replace('は？', ''); });
+    var h4w = truth.h4 || truth.htf;   // v9.0：4時間足の向きそのもの（以前は「上位足の答え」を4時間足の向きとして書いていた）
+    var s = '4時間足は' + D[h4w] + (h4w === 'range' ? '・不明瞭' : '方向') + '（日足は' + D[truth.d1] + '）。' + (truth.htfBasis === '1d' ? '4時間足がはっきりしないので、上位足の方向は日足の' + D[truth.d1] + 'で判断。' : '') + tfL + 'の波形は' + D[truth.trend] + '、EMAは' + (truth.ema === 'mixed' ? '絡み合い' : D[truth.ema] + '配列') + '。RCIは' + TradeEval.ANALYSIS_LABEL['rci:' + truth.rci] + '、MACDは' + (truth.macd === 'none' ? 'ダイバージェンスなし' : TradeEval.ANALYSIS_LABEL['macd:' + truth.macd]) + '。';
+    var miss = TradeEval.ANALYSIS.filter(function (q) { return !TradeEval.answerOk(q.key, an[q.key], truth); }).map(function (q) { return TradeEval.qTitle(q, scn).replace('は？', ''); });
     s += miss.length ? '確認が不足していた項目：' + miss.join('・') + '。' : '分析はすべて正確でした。';
     s += ' ' + (scn.def.explain[truth.action] || '');
     return s;

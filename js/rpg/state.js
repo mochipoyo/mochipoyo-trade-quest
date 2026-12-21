@@ -24,7 +24,7 @@
       gold: 0, bank: 0, inventory: {}, flags: {}, counters: {}, quests: {}, chests: {},
       pos: { map: 'poyo_village', x: 24, y: 32, dir: 'up' }, lastInn: { map: 'poyo_village', x: 24, y: 32 }, visited: { poyo_village: true },
       steps: 0, timeOfDay: 0.3, bestiary: {}, trade: { stats: TradeEval.emptyStats(), capital: CONFIG.risk.capital, lectures: {}, topics: {}, tutorialDone: false, abilities: {}, learnFails: {}, learnSeen: {}, rankBest: 0, achievements: {}, mistakes: {}, reviewLog: [], wasWeak: {} },
-      settings: { bgm: 0.5, se: 0.5, mute: true, textSpeed: 'normal', battleSpeed: 'normal', walkSpeed: 'fast', riskPercent: CONFIG.risk.defaultRiskPercent, showZigzag: true, minimap: 'on', minimapSize: 'normal', pad: 'stick', nav: 'on', navHint: 'low', followers: 'on', ultTime: 12, ultChart: 'normal', ultFx: 'normal' },   // v6.2 目的地ナビ（on/off）・ヒント表示（low＝控えめ / detail＝詳細）
+      settings: { bgm: 0.5, se: 0.5, mute: !(root.Audio && root.Audio.titleSound && root.Audio.titleSound()), textSpeed: 'normal', battleSpeed: 'normal', walkSpeed: 'fast', riskPercent: CONFIG.risk.defaultRiskPercent, showZigzag: true, minimap: 'on', minimapSize: 'normal', pad: 'stick', nav: 'on', navHint: 'low', followers: 'on', ultTime: 12, ultChart: 'normal', ultFx: 'normal' },   // v6.2 目的地ナビ（on/off）・ヒント表示（low＝控えめ / detail＝詳細）   // v9.3 新しいゲームの音：タイトルの［♪ 音］で選んだもの（はじめは OFF のまま）
       mapDiscovery: {},   // ミニマップの探索状況（マップID → 行ごとのビット列）。visited とは別
       vehicles: {}, aboard: null,   // v5.0: 乗り物（js/rpg/vehicle.js）
       // v6.1 追加（旧セーブは State.migrate がこの初期値で補う）：探索ポイントの取得記録、ファストトラベル、オーパーツ、カジノ、学院
@@ -34,8 +34,15 @@
       // 必殺技・トレーダー師匠（js/rpg/ultimates.js の Ultimates.defaults と同じ形。旧セーブは State.migrate がこの初期値で補い、Ultimates.ensure が壊れた値を直す）
       ultimate: { v: 1, learned: {}, uses: {}, seen: {}, masters: {}, stats: { trades: 0, wins: 0, losses: 0, flats: 0, skips: 0, autoSkips: 0, tp: 0, sl: 0, timeExit: 0, pips: 0, sumR: 0, bestR: null, worstR: null, byMode: {}, byCat: {}, bySchool: {} }, recent: [], notice: [], reviews: [] },
       // トレードクイズモンスター（js/rpg/quiz.js の Quiz.defaults と同じ形。旧セーブは State.migrate がこの初期値で補い、Quiz.ensure が5体分の記録をそろえる）
-      quizMon: { v: 1, mon: {}, asked: {}, history: {}, titles: [], tokens: [], log: [], pending: {} }
+      quizMon: { v: 1, mon: {}, asked: {}, history: {}, titles: [], tokens: [], log: [], pending: {} },
+      // v8.8 画面の使い勝手の記録（旧セーブは State.migrate がこの初期値で補う。なくても動く）：最近使った道具・お気に入りの道具／呪文・特技・戦闘の前回の行動
+      ui: { recentItems: [], favItems: {}, favSkills: {}, lastCmd: {} },
+      // v9.0 もちぽよ実践トレード道場（js/ui/practiceui.js の PracticeUI.defaults と同じ形。旧セーブは State.migrate がこの初期値で補い、PracticeUI.ensure が壊れた値を直す）
+      practice: { v: 1, capital: CONFIG.risk.capital, history: [], profile: 'mochipoyo', overrides: {}, hints: true, level: 1, recent: [], series: null, last: null, psych: { answers: {}, log: [] }, seen: false },
+      // v9.4 仲間の絆（js/rpg/bonds94.js の Bonds.defaults と同じ形。旧セーブは State.migrate がこの初期値で補い、Bonds.ensure が壊れた値を直す）
+      bonds: { v: 1, seen: {}, later: {}, mem: {}, last: {}, hist: {}, keep: {}, chat: {}, heard: {}, post: {}, camp: null }
     };
+    if (root.Skills76) root.Skills76.sync(d);   // v7.6 職業・キャラの全体攻撃の技：いまのレベルまでに覚える技だけを足す（ほかの技は変えない）
     if (root.Quiz) root.Quiz.ensure(d);   // 5体分の記録（新しいゲームでも、読み込んだセーブと同じ形にする）
     State.data = d;
     return d;
@@ -99,7 +106,10 @@
     if (root.DUNGEON_RETURN_LEARN) [d.hero].concat(Object.keys(d.companions).map(function (k) { return d.companions[k]; })).forEach(function (a) { var lv = root.DUNGEON_RETURN_LEARN[a.job]; if (lv && a.level >= lv && a.skills && a.skills.indexOf('dungeon_return') < 0) a.skills.push('dungeon_return'); });
     if (root.Nav && root.Nav.repairFlags) root.Nav.repairFlags(d);   // v6.2 到着フラグ（zeromea_arrived・sky_arrived）の補正
     if (root.Quiz) root.Quiz.ensure(d);   // トレードクイズモンスター：5体分の記録をそろえ、壊れた値を直す（ほかの項目は変えない）
-    if (root.Ultimates) { root.Ultimates.ensure(d); root.Ultimates.sync(d); }   // 必殺技：壊れた値を直し、いまのレベルまでに覚える技をそろえる（主人公だけ。ほかの項目は変えない）
+    if (root.Ultimates) { root.Ultimates.ensure(d); root.Ultimates.sync(d); }
+    if (root.Bonds) root.Bonds.ensure(d);   // v9.4 仲間の絆：壊れた値を直す（ほかの項目は変えない）   // 必殺技：壊れた値を直し、いまのレベルまでに覚える技をそろえる（主人公だけ。ほかの項目は変えない）
+    // v7.0 仲間の表示名の変更（もちぽよ → 謎のタイムトラベラーM）：旧セーブに残っている古い名前だけを今の名前に置きかえる（ID・ほかの項目は変えない。名前を変えていた場合はそのまま）
+    var RN = root.COMPANION_RENAMES || {}; Object.keys(RN).forEach(function (id) { var a = d.companions && d.companions[id]; var cp = root.COMPANIONS && root.COMPANIONS[id]; if (a && cp && RN[id].indexOf(a.name) >= 0) a.name = cp.name; });
     d.version = SAVE_VERSION;
     return d;
   };

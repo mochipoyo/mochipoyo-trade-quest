@@ -1,0 +1,32 @@
+=== gesture93 2d pc（3D の描画は止めない）
+  OK  操作の前は鳴らない（ブラウザの決まり）（{"ctx":"none","mute":false,"cur":null,"playing":false,"t":0,"level":0}）
+  OK  鳴らし方は自動で「読み込んでから鳴らす」（PC もスマホも。v9.3 修正：iPhone で「流しながら」は音が届かなかった）（buffer）
+  OK  最初のクリックでタイトルの曲が鳴る（{"ctx":"running","engine":"buffer","mute":false,"cur":"calm_before_the_storm","playing":true,"t":2.7,"level":0.0288}）
+  OK  音を消していたセーブで「音を出す」→ 町の曲が鳴る（{"ctx":"running","engine":"buffer","mute":false,"cur":"the_fledgling_kingdom","playing":true,"t":2.88,"level":0.0074}）
+  OK  ページのエラーなし
+結果 2d pc：OK 5 / NG 0
+rc=0
+=== gesture93 3d pc（3D の描画は止めない）
+  OK  操作の前は鳴らない（ブラウザの決まり）（{"ctx":"none","mute":false,"cur":null,"playing":false,"t":0,"level":0}）
+  OK  鳴らし方は自動で「読み込んでから鳴らす」（PC もスマホも。v9.3 修正：iPhone で「流しながら」は音が届かなかった）（buffer）
+  OK  最初のクリックでタイトルの曲が鳴る（{"ctx":"running","engine":"buffer","mute":false,"cur":"calm_before_the_storm","playing":true,"t":2.7,"level":0.0288}）
+  OK  音を消していたセーブで「音を出す」→ 町の曲が鳴る（{"ctx":"running","engine":"buffer","mute":false,"cur":"the_fledgling_kingdom","playing":true,"t":55.87,"level":0.0296}）
+  OK  ページのエラーなし
+結果 3d pc：OK 5 / NG 0
+rc=0
+=== gesture93 2d m390（3D の描画は止めない）
+  OK  操作の前は鳴らない（ブラウザの決まり）（{"ctx":"none","mute":false,"cur":null,"playing":false,"t":0,"level":0}）
+  OK  鳴らし方は自動で「読み込んでから鳴らす」（PC もスマホも。v9.3 修正：iPhone で「流しながら」は音が届かなかった）（buffer）
+  OK  最初のタップでタイトルの曲が鳴る（{"ctx":"running","engine":"buffer","mute":false,"cur":"calm_before_the_storm","playing":true,"t":2.74,"level":0.039}）
+  OK  音を消していたセーブで「音を出す」→ 町の曲が鳴る（{"ctx":"running","engine":"buffer","mute":false,"cur":"the_fledgling_kingdom","playing":true,"t":2.89,"level":0.007}）
+  OK  ページのエラーなし
+結果 2d m390：OK 5 / NG 0
+rc=0
+=== gesture93 3d m390（3D の描画は止めない）
+  OK  操作の前は鳴らない（ブラウザの決まり）（{"ctx":"none","mute":false,"cur":null,"playing":false,"t":0,"level":0}）
+  OK  鳴らし方は自動で「読み込んでから鳴らす」（PC もスマホも。v9.3 修正：iPhone で「流しながら」は音が届かなかった）（buffer）
+  OK  最初のタップでタイトルの曲が鳴る（{"ctx":"running","engine":"buffer","mute":false,"cur":"calm_before_the_storm","playing":true,"t":2.68,"level":0.0274}）
+  OK  音を消していたセーブで「音を出す」→ 町の曲が鳴る（{"ctx":"running","engine":"buffer","mute":false,"cur":"the_fledgling_kingdom","playing":true,"t":11.09,"level":0.017}）
+  OK  ページのエラーなし
+結果 3d m390：OK 5 / NG 0
+rc=0

@@ -34,7 +34,7 @@
       if (e.tile && root.Tiles && root.Tiles.has(e.tile)) m.setTile(e.x, e.y, (e.doneTile && d.flags[e.tileFlag || e.doneFlag]) ? e.doneTile : e.tile);   // v5.6 調べる物の見た目（灯籠・レバー・記憶の核など）
       if (e.type === 'boss' && e.optional) m.setTile(e.x, e.y, (e.doneFlag && d.flags[e.doneFlag]) ? ({ cave_floor: 'cave_floor', ash: 'ash', snow: 'snow', sand: 'sand', grass: 'grass', darkland: 'darkland', floor_wood: 'floor_wood' }[m.def.fallback] || 'floor_stone') : 'boss_mark');
     });
-    m.npcs.forEach(function (n) { if (n.showIf) n.hidden = !d.flags[n.showIf]; if (n.hideIf && d.flags[n.hideIf]) n.hidden = true; if (root.COMPANIONS && root.COMPANIONS[n.id] && d.companions[n.id]) n.hidden = true; });
+    m.npcs.forEach(function (n) { if (n.showIf) n.hidden = !d.flags[n.showIf]; if (n.hideIf && d.flags[n.hideIf]) n.hidden = true; if (n.showWhen) { try { n.hidden = !n.showWhen(d); } catch (e) { n.hidden = true; } } if (root.COMPANIONS && root.COMPANIONS[n.id] && d.companions[n.id]) n.hidden = true; });   // v6.9 showWhen：物語の段階で出し入れする人（js/data/story3121.js）
   };
 
   /* ---------- プレイヤー ---------- */
@@ -51,8 +51,9 @@
   World.syncPos = function () { var p = World.player; State.data.pos = { map: World.map.id, x: p.x, y: p.y, dir: p.dir }; };
 
   World.enterHooks = root.MAP_ENTER_HOOKS = root.MAP_ENTER_HOOKS || [];   // データ側（snow.js など）が先に読み込まれて登録する
-  World.enterMap = function (id, x, y, dir) {
-    World.map = World.getMap(id);
+  World.enterMap = function (id, x, y, dir, opt) {
+    if (root.MapRemake && !(opt && opt.raw)) { var rp = root.MapRemake.pos(id, x, y, dir); x = rp.x; y = rp.y; }   // v7.1 作り直したダンジョン：旧座標 → 新しい座標（js/rpg/mapremake.js）
+    World.map = World.getMap(id); World._lmAt = null; World._lmGrace = 2;   // v6.6 触れたら入る範囲：着いてから2歩は反応しない（入口のマスに乗ったときは従来どおり入る）。出口の先へ歩き続けて、すぐ入り直さないように
     World.enterHooks.forEach(function (fn) { try { fn(World.map); } catch (e) { console.error(e); } });   // v5.6 マップに入るときの処理（凍結時計塔の時限など）
     World.applyState(World.map);
     var p = World.player || World.makePlayer();
@@ -74,8 +75,10 @@
   function ExploreScene() { }
   ExploreScene.prototype.enter = function () { World.updateHud(); };
   ExploreScene.prototype.handleInput = function () {
-    if (World.busy) return;
+    if (World.busy) { Input.consume('carriage'); if (root.AirshipCall86) root.AirshipCall86.input(true); return; }   // v7.9 会話・戦闘中に押した C は捨てる（あとで勝手に乗り降りしない）。v8.6 F も
     var p = World.player;
+    if (Input.consume('carriage')) { if (root.Carriage) root.Carriage.toggle(); return; }   // v7.9 馬車の乗り降り
+    if (root.AirshipCall86 && root.AirshipCall86.input(false, p.moving)) return;   // v8.6 F＝飛空艇を呼ぶ（歩いている途中なら、その 1 歩のあと）
     if (Input.consume('cancel')) { root.Menu.open(); return; }
     if (Input.consume('ok')) { if (!World.justTalked()) World.interact(); return; }   // v6.2 会話を閉じた直後の連打で、同じ人との会話がすぐ始まらないように
     if (!p.moving) {
@@ -117,11 +120,13 @@
   ExploreScene.prototype.draw = function (ctx) {
     var m = World.map, p = World.player;
     var cam = World.camera();
-    p.vehicle = State.data.aboard || null;
+    p.vehicle = State.data.aboard || ((root.Carriage && root.Carriage.riding(m)) ? 'carriage' : null);   // v7.9 馬車に乗っているときは馬車の絵（仲間は中）
     p.followers = (root.Follow && !p.vehicle) ? root.Follow.drawList(TS, p) : null;   // v6.4 Phase F 仲間の隊列
     var extras = root.Vehicle ? root.Vehicle.onMap(m.id).filter(function (v) { return !v.aboard; }).map(function (v) { return { x: v.x, y: v.y, vehicle: v.id }; }) : [];
     if (root.Astra) extras = extras.concat(root.Astra.extras(m.id));   // v6.5 Phase E 止めてあるアストラ号
     m.draw(ctx, cam, p, World.tint(), extras);
+    if (root.WarpMark) { try { root.WarpMark.draw2D(ctx, m, cam, p, TS); } catch (e) { /* 目印が描けなくても探索は続ける */ } }   // v7.0 階段（下り・上り）とダンジョンの出入口の目印
+    if (root.SeaTreasure) { try { root.SeaTreasure.draw2D(ctx, m, cam, TS); } catch (e) { /* 描けなくても探索は続ける */ } }   // v7.0 海の底の拾い物のきらめき
     // v6.2 次の目的地：画面の中にあれば、控えめな赤い輪（地図の上の文字や人を隠さない細い線）
     if (root.Nav && root.Nav.enabled()) { try { var TSz = Engine.TS; root.Nav.markers(m.id).forEach(function (mk) { var sx = mk.x * TSz - cam.x + TSz / 2, sy = mk.y * TSz - cam.y + TSz / 2; if (sx < -TSz || sy < -TSz || sx > ctx.canvas.width + TSz || sy > ctx.canvas.height + TSz) return; var a = 0.4 + 0.35 * Math.sin(Date.now() / 420); ctx.save(); ctx.lineWidth = mk.primary ? 3 : 2; ctx.strokeStyle = 'rgba(0,0,0,' + (a * 0.5) + ')'; ctx.beginPath(); ctx.arc(sx, sy, TSz * 0.66 + 1.5, 0, Math.PI * 2); ctx.stroke(); ctx.strokeStyle = 'rgba(255,58,58,' + a + ')'; if (!mk.primary && ctx.setLineDash) ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.arc(sx, sy, TSz * 0.66, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }); } catch (e) { if (!World._navErr) { World._navErr = true; console.error('nav', e); } } }
     // v5.5 視界制限（砂嵐の回廊など）：map.def.vision タイル。上位足の眼鏡（sight）で広がる
@@ -137,6 +142,7 @@
   };
   // 昼夜（フィールドのみ）: timeOfDay 0..1
   World.tint = function () {
+    if (World.map.def && World.map.def.tint) return World.map.def.tint;   // v6.9 マップ固有の色（襲撃の夜のアサナ村：炎に照らされた赤）
     if (World.map.kind !== 'field' && World.map.kind !== 'town') return null;
     var t = State.data.timeOfDay; // 0=深夜 0.25=朝 0.5=昼 0.75=夕
     var night = Math.max(0, Math.cos(t * Math.PI * 2)); // 0付近で1
@@ -195,10 +201,10 @@
 
   // 1歩進んだとき：ワープ・落とし穴・エンカウント・時間経過
   World.onStep = function () {
-    var p = World.player, m = World.map, d = State.data;
+    var p = World.player, m = World.map, d = State.data; var landed = false;
     d.steps++; World.syncPos();
     if (root.Vehicle) {   // v5.0: 乗り物
-      var va = p.vehicleAction; p.vehicleAction = null;
+      var va = p.vehicleAction; p.vehicleAction = null; landed = !!(va && va.disembark);
       if (va && va.board) { root.Vehicle.board(va.board, m, p.x, p.y); Win.toast(root.VEHICLES[va.board].name + 'に乗った'); if (root.Audio) root.Audio.sfx('step'); }
       else if (va && va.disembark) { root.Vehicle.disembark(); Win.toast('上陸した：' + (root.Harbors ? root.Harbors.areaName(m, p.x, p.y) : m.name)); }   // v6.2 上陸したときに地名
       if (d.aboard) {
@@ -208,14 +214,30 @@
         if (root.Vehicle.flies()) { World.updatePlaceLabel(); if (root.Minimap) root.Minimap.onStep(m, p); return; }   // v5.4: 飛行中は町・洞窟・イベント・エンカウントなし
         var drift = root.Vehicle.drift(m, p.x, p.y);   // v5.2: 外海の海流・嵐
         if (drift) { p.x = drift.x; p.y = drift.y; p.px = p.x * 32; p.py = p.y * 32; root.Vehicle.syncToPlayer(m, p.x, p.y); Win.toast(drift.text); if (!d.flags.drift_seen) { d.flags.drift_seen = true; World.busy = true; Win.message(['外海の海流に船が流された。', '外海では海流に流されることがある。嵐に遭うと大きく流される。航海士がいれば海流を読んで避けやすい。']).then(function () { World.busy = false; }); return; } }
+        if (!World.busy && root.SeaTreasure && root.SeaTreasure.afterStep(m, p)) return;   // v7.0 海の底の拾い物（船で近くを通ったとき）
       }
       World.updatePlaceLabel();
     }
     if (root.Minimap) root.Minimap.onStep(m, p);
+    (root.STEP_HOOKS82 || []).forEach(function (f) { try { f(m, p.x, p.y); } catch (e) { /* 見せ場のカメラがなくても続ける */ } });   // v8.2 城下町の城門の前：初めてのときだけ城の上の方を見せる（js/data/castle82.js）
     if (root.BossSymbol) { root.BossSymbol.onStep(m, p); if (root.BossSymbol.stepOn(m, p)) return; }   // v6.5 ボスの気配・ふさがないシンボルは踏むと調べる
     if (root.QuizSymbol) { root.QuizSymbol.onStep(m, p); if (root.QuizSymbol.stepOn(m, p)) return; }   // クイズモンスターの気配・ふさがないシンボルは踏むと触れる
     if (m.kind === 'field') d.timeOfDay = (d.timeOfDay + 0.0025) % 1;
     var w = m.warpAt(p.x, p.y);
+    // v6.6 フィールドの町・城・洞窟・塔：入口のまわり（絵・3Dモデルが重なるマス）に外から触れたら、入口に乗ったのと同じ扱い
+    var lmHere = (!w && !d.aboard && m.kind === 'field') ? World.landmarkTouch(m, p.x, p.y) : null; var lmPrev = World._lmAt;
+    World._lmAt = { m: m, x: p.x, y: p.y, w: lmHere };
+    var lmGrace = World._lmGrace > 0; if (lmGrace) World._lmGrace--;
+    if (lmHere && !landed && !lmGrace) {   // 上陸した1歩・別の地図から着いた直後の2歩では入らない
+      var lmWas;
+      if (lmPrev && lmPrev.m === m && Math.max(Math.abs(lmPrev.x - p.x), Math.abs(lmPrev.y - p.y)) <= 1) lmWas = lmPrev.w;
+      else { var lmd = delta(p.dir) || [0, 0]; lmWas = World.landmarkTouch(m, p.x - lmd[0], p.y - lmd[1]); }   // 出てきた直後など：来た方向の1マス手前で判断
+      if (lmWas !== lmHere) w = lmHere;   // 範囲の中を歩いているだけ（出てきた所が範囲の中など）のときは入らない
+    }
+    if (w && m.kind === 'field' && root.Remake81 && root.MAP_DEFS[w.to] && root.MAP_DEFS[w.to].open81 && !d.aboard) {   // v8.1 開いた村：入った側・並びに着く（js/rpg/remake81.js）
+      var od = delta(p.dir) || [0, 0]; var pv = (lmPrev && lmPrev.m === m && !(lmPrev.x === p.x && lmPrev.y === p.y) && Math.max(Math.abs(lmPrev.x - p.x), Math.abs(lmPrev.y - p.y)) <= 1) ? lmPrev : { x: p.x - od[0], y: p.y - od[1] };
+      var ow = root.Remake81.fromField(m, w, pv.x, pv.y); if (ow) w = ow;
+    }
     if (w && (!w.needFlag || d.flags[w.needFlag])) { if (m.def.onStep) m.def.onStep(m, p, true); World.doWarp(w); return; }
     if (w && w.needFlag && !d.flags[w.needFlag] && !w.hidden) { World.lockedWarp(w); return; }   // v6.2 閉ざされた場所：理由を表示（フラグは変えない）
     if (m.def.onStep && m.def.onStep(m, p)) return;   // v5.6 マップごとの歩数処理（凍結時計塔の時限扉など）。true なら以降の処理をしない
@@ -235,10 +257,97 @@
       if (since > 8) {
         var rate = encDef.rate * Math.min(1.5, 0.5 + (since - 8) / 25); if (d.flags.repel) rate *= 0.3;
         if (!d.aboard && (d.counters.repel_steps || 0) > 0) rate *= 0.35;   // v6.4 危険察知の鐘
+        if (root.Carriage && root.Carriage.riding(m)) rate *= root.Carriage.ENC;   // v7.9 馬車：出会いにくい（v7.9.3 で ×0.35）
         if (Math.random() < rate) World.encounter(encDef);
       }
     }
     World.updateHud();
+  };
+  // v6.6 町・城・洞窟・塔の「触れたら入る」範囲：入口のまわり（地図の絵・3Dの建物が重なるマス。歩けるマスだけ）。マップごとに一度だけ計算して覚える
+  //   ・形：横5×奥行き4（四隅を除く。塔は横3×奥行き4）。出てくる側（＝近づく側）へ1マス、反対側へ2マス
+  //   ・ほかの出入口・イベント・宝箱のマスは含めない
+  //   ・道をふさぐ場合（範囲を通れないものとすると、まわりの歩けるマス同士がつながらなくなる）は、ふさがないマスだけ（なければ入口だけ＝従来どおり）
+  //   ・隠し場所（hidden）で未解放のものは反応しない
+  World.LM_TOUCH = { village: 1, castle_icon: 1, cave_icon: 1, tower_icon: 1 };
+  // 出てくる側（その場所から出たときに立つマスの向き）＝正面。[dx,dy] の単位ベクトル。わからなければ南
+  World.landmarkFace = function (m, w) {
+    if (!w) return [0, 1]; if (w._lmFace) return w._lmFace;
+    var defs = root.MAP_DEFS || {}; var dst = defs[w.to]; var cnt = {};
+    ((dst && dst.warps) || []).forEach(function (b) {
+      if (b.to !== m.id || b.tx === undefined) return; var dx = b.tx - w.x, dy = b.ty - w.y; if (Math.abs(dx) + Math.abs(dy) > 4 || (!dx && !dy)) return;
+      var k = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'E' : 'W') : (dy > 0 ? 'S' : 'N'); cnt[k] = (cnt[k] || 0) + 1;
+    });
+    var best = 'S', n = 0; ['S', 'N', 'E', 'W'].forEach(function (k) { if ((cnt[k] || 0) > n) { n = cnt[k]; best = k; } });
+    w._lmFace = { S: [0, 1], N: [0, -1], E: [1, 0], W: [-1, 0] }[best]; return w._lmFace;
+  };
+  World.landmarkFoot = function (m) {
+    if (!m || m.kind !== 'field' || !m.warps || !m.tiles) return null;
+    if (m._lmFoot) return m._lmFoot;
+    var foot = {}, stats = { full: 0, part: 0, none: 0 }, W = m.w, H = m.h;
+    var walk = function (x, y) { return x >= 0 && y >= 0 && x < W && y < H && !Tiles.isSolid(m.tiles[y][x]); };
+    // v8.9 出入口・出来事・宝箱のあるマス（m.warpAt / eventAt / chestAt と同じ判定）をマスの番号の表に。以前は 1 マス調べるたびに一覧をなめていて、
+    //   フィールドの最初の 1 歩でこの計算が走り、スマホでは歩き出しが一瞬止まっていた
+    var THING = new Set(); [m.warps, m.events, m.chests].forEach(function (L) { (L || []).forEach(function (o) { if (o && typeof o.x === 'number' && typeof o.y === 'number' && o.x >= 0 && o.y >= 0 && o.x < W && o.y < H) THING.add(o.y * W + o.x); }); });
+    var thingAt = function (x, y) { return x >= 0 && y >= 0 && x < W && y < H && THING.has(y * W + x); };
+    // 窓（入口から半径 R）の中で、block を通らずにつながる成分の番号
+    var R = 12;
+    // v8.9 窓の中のマスを番号（(y - w.y + R) * S + (x - w.x + R)）で扱う（以前は 'x,y' の文字列で、フィールドの最初の 1 歩で数十ミリ秒かかっていた）。結果は以前と同じ
+    var S = 2 * R + 1, WIN = new Map();
+    var winOf = function (w) {   // その入口の窓：歩けるマス・出入口などがあるマス
+      var v = WIN.get(w); if (v) return v; var ok = new Uint8Array(S * S), th = new Uint8Array(S * S);
+      for (var j = 0; j < S; j++) for (var i = 0; i < S; i++) { var x = w.x - R + i, y = w.y - R + j; if (walk(x, y)) ok[j * S + i] = 1; if (thingAt(x, y)) th[j * S + i] = 1; }
+      v = { ok: ok, th: th }; WIN.set(w, v); return v;
+    };
+    var label = function (w, block) {   // lab：マス→成分の番号（0＝なし）、info：成分ごとの広さ・窓の端に届くか・中に出入口などがあるか
+      var win = winOf(w), ok = win.ok, lab = new Int32Array(S * S), info = [null], id = 0, st = [];
+      for (var k0 = 0; k0 < S * S; k0++) {
+        if (lab[k0] || !ok[k0] || block[k0]) continue;
+        id++; lab[k0] = id; st.length = 0; st.push(k0); var inf = info[id] = { n: 0, open: false, thing: false };
+        while (st.length) { var c = st.pop(); var ci = c % S, cj = (c / S) | 0; inf.n++;
+          if (ci === 0 || cj === 0 || ci === S - 1 || cj === S - 1) inf.open = true;
+          if (win.th[c]) inf.thing = true;
+          var nk;
+          if (ci + 1 < S) { nk = c + 1; if (!lab[nk] && ok[nk] && !block[nk]) { lab[nk] = id; st.push(nk); } }
+          if (ci > 0) { nk = c - 1; if (!lab[nk] && ok[nk] && !block[nk]) { lab[nk] = id; st.push(nk); } }
+          if (cj + 1 < S) { nk = c + S; if (!lab[nk] && ok[nk] && !block[nk]) { lab[nk] = id; st.push(nk); } }
+          if (cj > 0) { nk = c - S; if (!lab[nk] && ok[nk] && !block[nk]) { lab[nk] = id; st.push(nk); } } }
+      }
+      return { lab: lab, info: info };
+    };
+    var cuts = function (w, cand) {   // true＝道をふさぐ（行き止まりの小さなすき間（10マス以下・何もない）が切り離されるだけなら気にしない）
+      var C = R * S + R; var b0 = new Uint8Array(S * S); b0[C] = 1; var b1 = new Uint8Array(S * S); b1[C] = 1; cand.forEach(function (c) { b1[(c[1] - w.y + R) * S + (c[0] - w.x + R)] = 1; });
+      var L0 = label(w, b0), L1 = label(w, b1), l0 = L0.lab, l1 = L1.lab, ok = winOf(w).ok; var edge = [];
+      var minor = function (k) { var f = L1.info[l1[k]]; return f && !f.open && !f.thing && f.n <= 10; };
+      for (var j = R - 3; j <= R + 3; j++) for (var i = R - 3; i <= R + 3; i++) { var k = j * S + i; if (b1[k] || !ok[k]) continue; var near = b1[k + 1] || b1[k - 1] || b1[k + S] || b1[k - S]; if (near && !minor(k)) edge.push(k); }
+      for (var a = 0; a < edge.length; a++) for (var b = a + 1; b < edge.length; b++) if (l0[edge[a]] === l0[edge[b]] && l1[edge[a]] !== l1[edge[b]]) return true;
+      return false;
+    };
+    m.warps.forEach(function (w) {
+      if (!World.LM_TOUCH[m.tile(w.x, w.y)]) return;
+      var cand = []; var f = World.landmarkFace(m, w); var half = m.tile(w.x, w.y) === 'tower_icon' ? 1 : 2;
+      var open81 = !!(root.MAP_DEFS[w.to] && root.MAP_DEFS[w.to].open81);   // v8.1 開いた村：四方とも同じ広さ（±2・四隅を除く）。どの側から近づいても入れる
+      for (var v = -2; v <= (open81 ? 2 : 1); v++) for (var u = -half; u <= half; u++) {   // u：横、v：正面方向（+1＝出てくる側）
+        if (!u && !v) continue; if (half === 2 && Math.abs(u) === 2 && (open81 ? Math.abs(v) === 2 : (v === -2 || v === 1))) continue;
+        var dx = f[0] * v - f[1] * u, dy = f[1] * v + f[0] * u; var x = w.x + dx, y = w.y + dy;
+        if (!walk(x, y) || thingAt(x, y) || foot[x + ',' + y]) continue;
+        cand.push([x, y]);
+      }
+      var use = cand, kind = 'full';
+      if (cuts(w, use)) {   // 1マスずつ、道をふさがないものだけ足す（入口の正面 → 横 → 奥の順）
+        use = []; kind = 'part';
+        var rank = function (c) { var vv = (c[0] - w.x) * f[0] + (c[1] - w.y) * f[1], uu = Math.abs((c[0] - w.x) * f[1] - (c[1] - w.y) * f[0]); return vv === 1 && !uu ? 0 : vv === 0 ? uu : vv === 1 ? 2 + uu : 4 + uu - vv; };
+        cand.slice().sort(function (a, b) { return rank(a) - rank(b); })
+          .forEach(function (c) { if (!cuts(w, use.concat([c]))) use.push(c); });
+        if (!use.length) kind = 'none';
+      }
+      stats[kind]++; w._lmFootKind = kind; use.forEach(function (c) { foot[c[0] + ',' + c[1]] = w; });
+    });
+    m._lmFoot = foot; m._lmFootStats = stats; return foot;
+  };
+  World.landmarkTouch = function (m, x, y) {
+    var f = World.landmarkFoot(m); var w = f && f[x + ',' + y]; if (!w) return null;
+    var d = State.data; if (w.hidden && w.needFlag && !(d && d.flags && d.flags[w.needFlag])) return null;
+    return w;
   };
   // v6.2 needFlag で閉ざされた場所に乗ったとき：理由（lockedText）と、ヒント設定が「詳細」なら次にすること
   World.lockedWarp = function (w) {
@@ -247,21 +356,31 @@
     World.busy = true; Win.message(lines, { name: w.name }).then(function () { World.busy = false; World.updateHud(); });
   };
   World.doWarp = function (w) {
+    if (typeof root.redirectWarp === 'function') { try { var w2 = root.redirectWarp(w, World.map, State.data); if (w2) w = w2; } catch (e) { } }   // v6.8 古いセーブのための行き先の読み替え（js/data/tweaks68.js）
     World.busy = true;
-    var fade = document.getElementById('fade'); if (fade) fade.classList.add('on');
-    setTimeout(function () {
-      var dir = World.player.dir;
-      World.enterMap(w.to, w.tx, w.ty, w.face || ((root.MAP_DEFS[w.to] && root.MAP_DEFS[w.to].region) ? (State.data.aboard ? dir : 'down') : dir));   // v6.5 face：外周から出たときは出た向きのまま
-      setTimeout(function () { if (fade) fade.classList.remove('on'); World.busy = false; if (root.Audio) root.Audio.sfx('step'); }, 150);
-    }, 180);
+    var ride = (w.ride && root.Ride && root.Ride.play) ? root.Ride : null;   // v7.1 エレベーターなどの乗り物（js/data/remake71-tradia.js）：乗る演出 → 移動 → 着く演出
+    var go = function () {
+      var fade = document.getElementById('fade'); if (fade) fade.classList.add('on');
+      setTimeout(function () {
+        var dir = World.player.dir;
+        World.enterMap(w.to, w.tx, w.ty, w.face || ((root.MAP_DEFS[w.to] && root.MAP_DEFS[w.to].region) ? (State.data.aboard ? dir : 'down') : dir), w.raw ? { raw: true } : undefined);   // v6.5 face：外周から出たときは出た向きのまま　v8.1 raw：新しい座標のまま（開いた村の出入り）
+        if (typeof w.lmGrace === 'number') World._lmGrace = w.lmGrace;   // v8.1 開いた村から出たとき：振り返ればすぐ入れる
+        if (ride) { if (fade) fade.classList.remove('on'); var fin = function () { World.busy = false; }; ride.arrive(w).then(fin, fin); return; }
+        setTimeout(function () { if (fade) fade.classList.remove('on'); World.busy = false; if (root.Audio) root.Audio.sfx('step'); }, 150);
+      }, 180);
+    };
+    if (!ride) { go(); return; }
+    var ask = w.ask && Win.choice ? Win.choice(w.ask, ['乗る', 'やめる']) : Promise.resolve(0);
+    Promise.resolve(ask).then(function (a) { if (a !== 0) { World.busy = false; return; } ride.play(w).then(go, go); }, function () { World.busy = false; });
   };
 
   World.encounter = function (encDef) {
     var m = World.map, p = World.player; var enc = encDef || m.encounters; if (!enc) return;
     var zone = enc.zones.filter(function (z) { return z.test(p.x, p.y, m); })[0]; if (!zone) return;
     var group = zone.groups[Math.floor(Math.random() * zone.groups.length)];
-    if (zone.rare && Math.random() < (zone.rareRate || 0.02)) group = zone.rare[Math.floor(Math.random() * zone.rare.length)];
+    var rare = false; if (zone.rare && Math.random() < (zone.rareRate || 0.02)) { group = zone.rare[Math.floor(Math.random() * zone.rare.length)]; rare = true; }
     var bopts = { zone: zone.name };
+    if (!rare && root.EnemyScale) { try { var ks = root.EnemyScale.factors(m.id, zone); if (ks) bopts.scale = ks; } catch (e) { /* 倍率なしで続ける */ } }   // v6.7 地域の強さ（js/data/enemy-scale67.js）
     if (World.isSolo()) { group = World.soloCap(group); bopts.maxEnemies = World.SOLO_MAX; }   // v5.8 仲間がいないときは1〜2体まで
     World.startBattle(group, bopts);
   };
@@ -288,8 +407,10 @@
   };
   World.gameOver = function () {
     World.busy = true;
-    return Win.message(['全滅してしまった……', '所持金の半分を失い、最後に泊まった宿で目を覚ました。']).then(function () {
-      var d = State.data; d.gold = Math.floor(d.gold / 2);
+    // v6.8 全滅で失うお金：所持金の半分 → 3分の1（ご要望で軽く）
+    var d0 = State.data; var lose = Math.floor((d0.gold || 0) / 3);
+    return Win.message(['全滅してしまった……', '所持金の3分の1（' + lose + 'G）を失い、最後に泊まった宿で目を覚ました。']).then(function () {
+      var d = State.data; d.gold = Math.max(0, d.gold - lose);
       if (root.Vehicle) root.Vehicle.onGameOver();
       State.partyActors().forEach(function (a) { root.Actors.fullHeal(a); });
       World.busy = false;
@@ -328,14 +449,14 @@
     World.busy = true;
     Promise.resolve(root.Search.inspect(sp)).catch(function (e) { Engine.onError(e); }).then(function () { World.busy = false; World.updateHud(); });
   };
-  World.talk = function (npc) {
+  World.talk = function (npc) {   // v6.7 町の人（モブ）は、いつもの会話のあとに3種類の別の会話をする（js/rpg/chatter.js）
     if (World.busy || !npc) return;   // v6.2 二重起動しない
     World.busy = true; World._push = null;
     // v6.2 歩いている途中なら、近い方のマスで止まる（半分以上進んでいれば行き先のマス）
     if (npc.moving) { if (npc.prog >= 0.5) { npc.x = npc.nx; npc.y = npc.ny; } npc.moving = false; npc.prog = 0; npc.frame = 0; npc.phase = 0; }
     npc.moveT = Math.max(npc.moveT || 0, 1200);
     var p = World.player; npc.dir = { up: 'down', down: 'up', left: 'right', right: 'left' }[p.dir]; npc.moving = false; npc.ox_px = 0; npc.oy_px = 0;
-    Promise.resolve(npc.talk(root.Events.ctx(npc))).catch(function (e) { Engine.onError(e); }).then(function () { World.busy = false; World._talkEnd = Date.now(); World._talkEndNpc = npc; npc.moveT = Math.max(npc.moveT || 0, 900); World.applyState(World.map); if (root.Vehicle) root.Vehicle.unlockIfReady(); World.updateHud(); State.autosave(); });
+    Promise.resolve((function () { var c = root.Events.ctx(npc); var r = null; try { r = root.Chatter ? root.Chatter.talk(npc, c, World.map) : null; } catch (e) { r = null; } return r || npc.talk(c); })()).catch(function (e) { Engine.onError(e); }).then(function () { World.busy = false; World._talkEnd = Date.now(); World._talkEndNpc = npc; npc.moveT = Math.max(npc.moveT || 0, 900); World.applyState(World.map); if (root.Vehicle) root.Vehicle.unlockIfReady(); World.updateHud(); State.autosave(); });
   };
   World.openChest = function (chest) {
     var m = World.map, d = State.data; var key = m.id + ':' + chest.id;
@@ -345,6 +466,7 @@
     if (root.Audio) root.Audio.sfx('chest');
     var lines = [];
     if (chest.gold) { d.gold += chest.gold; lines.push(chest.gold + 'Gを手に入れた！'); }
+    if (root.Growth73) root.Growth73.bonusDrop(lines, 'chest');   // v7.3 ときどき能力の最大値を上げる道具も
     if (chest.item) { State.addItem(chest.item, chest.qty || 1); lines.push(ITEMS[chest.item].name + (chest.qty > 1 ? '×' + chest.qty : '') + 'を手に入れた！'); }
     // 盗賊がいると追加アイテム
     if (State.partyActors().some(function (a) { return a.job === 'thief' && !a.dead; }) && Math.random() < 0.35) { var extra = ['herb', 'potion', 'antidote', 'ether'][Math.floor(Math.random() * 4)]; State.addItem(extra, 1); lines.push('盗賊の目が宝箱の二重底を見抜いた！ ' + ITEMS[extra].name + 'を見つけた！'); }
@@ -371,13 +493,27 @@
       '<div class="hud-party">' + party.map(function (a) { var s = root.Actors.stats(a); var cls = a.dead ? 'dead' : (a.hp < s.maxHp * 0.3 ? 'low' : ''); return '<div class="hud-a ' + cls + '"><span>' + Win.esc(a.name) + '</span> <b>' + a.hp + '</b>/' + s.maxHp + ' <i>' + a.mp + '</i></div>'; }).join('') + '</div>';
   };
 
+  // v7.3 セーブの場所の部屋が無くなっているとき（v7.2 で足した新しい地区の店の一部は、v7.3 で地区の並びを変えて無くなった）：
+  //   その町の新しい地区の塔の前へ（町が分からなければ、最後に泊まった宿屋）。元の地図にある場所なら何もしない
+  World.fixLostMap = function (d) {
+    var pz = d && d.pos; if (!pz || !pz.map || pz.map === 'world' || root.MAP_DEFS[pz.map]) return false;
+    var mt = /^(.+?)_x72_/.exec(pz.map); var town = mt && root.MAP_DEFS[mt[1]] ? mt[1] : null;
+    var tw = town && (root.MAP_DEFS[town].buildings || []).filter(function (b) { return b.id === 'x72_tower'; })[0];
+    if (tw) d.pos = { map: town, x: tw.x + (tw.doorX || 0), y: tw.y + tw.h, dir: 'down' };
+    else if (d.lastInn && root.MAP_DEFS[d.lastInn.map]) d.pos = { map: d.lastInn.map, x: d.lastInn.x, y: d.lastInn.y, dir: 'down' };
+    else d.pos = { map: 'poyo_village', x: 24, y: 32, dir: 'up' };
+    return true;
+  };
   World.start = function () {
     var d = State.data;
     World.maps = {};
     World.makePlayer();
     World.scene = new ExploreScene();
     Engine.replace(World.scene);
-    World.enterMap(d.pos.map, d.pos.x, d.pos.y, d.pos.dir);
+    World.fixLostMap(d);   // v7.3 無くなった部屋にいるセーブ
+    if (root.MapRemake) root.MapRemake.migrate(d);   // v7.1 作り直したダンジョンにいる古いセーブ：いる場所・探索済みを新しい座標へ
+    if (root.EnvLayout) root.EnvLayout.beforeStart(d);   // v7.6 間取りの作り直し：初めて読むセーブは控えを残す（立ち位置が塞がっていれば enterMap が近くの通れるマスへ）
+    World.enterMap(d.pos.map, d.pos.x, d.pos.y, d.pos.dir, { raw: true });
   };
 
   root.World = World;

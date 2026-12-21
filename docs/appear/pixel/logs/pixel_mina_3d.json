@@ -1,0 +1,538 @@
+{
+ "KIND": "3d",
+ "WHO": [
+  "mina"
+ ],
+ "ok": 22,
+ "ng": 0,
+ "steps": [
+  {
+   "ok": true,
+   "m": "mina［装備なし］装備 {} → 部品：base_plain"
+  },
+  {
+   "ok": true,
+   "m": "mina［短弓］装備 {\"weapon\":\"short_bow\"} → 部品：base_plain weapon_bow hand"
+  },
+  {
+   "ok": true,
+   "m": "mina［短剣（元の絵の 2 本）］装備 {\"weapon\":\"dagger\"} → 部品：base_plain weapon_dagger"
+  },
+  {
+   "ok": true,
+   "m": "mina［長弓（色のある品も同じ形）］装備 {\"weapon\":\"long_bow\"} → 部品：base_plain weapon_bow hand"
+  },
+  {
+   "ok": true,
+   "m": "mina［銅の剣（v9.8.5 片手剣）］装備 {\"weapon\":\"copper_sword\"} → 部品：base_plain weapon_sword hand"
+  },
+  {
+   "ok": true,
+   "m": "mina［装飾品（仕様で描かない品。v9.9 から帽子はどれも描くので替えた）］装備 {\"acc\":\"ring_power\"} → 部品：base_plain／描かない：acc:ring_power"
+  },
+  {
+   "ok": true,
+   "m": "mina：なかまの画面の足もと・左右の中心・1 ドットの大きさが 6 つとも同じ（335.3/460.4/1.1111）"
+  },
+  {
+   "ok": true,
+   "m": "mina：部品のない品は部位ごと（ring_power は描かない。鎧は着替える：base_plain）"
+  },
+  {
+   "ok": true,
+   "m": "ミナ：剣＝base_plain weapon_sword hand／装備なし＝手ぶら／弓＝base_plain weapon_bow hand／短剣＝base_plain weapon_dagger"
+  },
+  {
+   "ok": true,
+   "m": "mina menu：6 つの組み合わせとも、合成の絵の大きさは同じ（292×364＝元の絵＋まわり 48）"
+  },
+  {
+   "ok": true,
+   "m": "mina menu：足もとの行が元の絵と同じ（313）：plain 313・bow 313・dagger 313・longbow 313・sword 313・nopart 313"
+  },
+  {
+   "ok": true,
+   "m": "mina menu：武器を持たない組み合わせに、元の武器のドットが残っていない（plain 0・bow 0・dagger 0・longbow 0・sword 0・nopart 0。鎧・法衣の部品の輪郭と同じ色のドットは鎧のもの）"
+  },
+  {
+   "ok": true,
+   "m": "mina back：6 つの組み合わせとも、合成の絵の大きさは同じ（416×416＝元の絵＋まわり 48）"
+  },
+  {
+   "ok": true,
+   "m": "mina back：足もとの行が元の絵と同じ（351）：plain 351・bow 351・dagger 351・longbow 351・sword 351・nopart 351"
+  },
+  {
+   "ok": true,
+   "m": "mina back：武器を持たない組み合わせに、元の武器のドットが残っていない（plain 0・bow 0・dagger 0・longbow 0・sword 0・nopart 0。鎧・法衣の部品の輪郭と同じ色のドットは鎧のもの）"
+  },
+  {
+   "ok": true,
+   "m": "mina front：6 つの組み合わせとも、合成の絵の大きさは同じ（416×416＝元の絵＋まわり 48）"
+  },
+  {
+   "ok": true,
+   "m": "mina front：足もとの行が元の絵と同じ（349）：plain 349・bow 349・dagger 349・longbow 349・sword 349・nopart 349"
+  },
+  {
+   "ok": true,
+   "m": "mina front：武器を持たない組み合わせに、元の武器のドットが残っていない（plain 0・bow 0・dagger 0・longbow 0・sword 0・nopart 0。鎧・法衣の部品の輪郭と同じ色のドットは鎧のもの）"
+  },
+  {
+   "ok": true,
+   "m": "mina：勝利の正面の合成＝メニュー正面の合成を (62, 36) ずらしたもの（短弓：違うドット 0 / 52528）"
+  },
+  {
+   "ok": true,
+   "m": "横向き（左右）は従来の絵。メニューは本人の立ち絵（menu）。セーブに外見を書かない"
+  },
+  {
+   "ok": true,
+   "m": "ページのエラーなし"
+  },
+  {
+   "ok": true,
+   "m": "読み込みの失敗（404 など）なし"
+  }
+ ],
+ "rec": {
+  "mina": {
+   "menu": {
+    "plain": {
+     "equip": {
+      "weapon": null,
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "res": {},
+     "stats": {
+      "maxHp": 48,
+      "maxMp": 19,
+      "atk": 15,
+      "def": 8,
+      "agi": 21,
+      "mag": 7,
+      "mdef": 2,
+      "immune": [],
+      "element": "none"
+     },
+     "st": "ok",
+     "parts": "base_plain",
+     "skipped": null,
+     "bottom": 335.3,
+     "cx": 460.4,
+     "px": 1.1111,
+     "h": 300
+    },
+    "bow": {
+     "equip": {
+      "weapon": "short_bow",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "res": {},
+     "stats": {
+      "maxHp": 48,
+      "maxMp": 19,
+      "atk": 22,
+      "def": 8,
+      "agi": 21,
+      "mag": 7,
+      "mdef": 2,
+      "immune": [],
+      "element": "none"
+     },
+     "st": "ok",
+     "parts": "base_plain weapon_bow hand",
+     "skipped": null,
+     "bottom": 335.3,
+     "cx": 460.4,
+     "px": 1.1111,
+     "h": 300
+    },
+    "dagger": {
+     "equip": {
+      "weapon": "dagger",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "res": {},
+     "stats": {
+      "maxHp": 48,
+      "maxMp": 19,
+      "atk": 20,
+      "def": 8,
+      "agi": 23,
+      "mag": 7,
+      "mdef": 2,
+      "immune": [],
+      "element": "none"
+     },
+     "st": "ok",
+     "parts": "base_plain weapon_dagger",
+     "skipped": null,
+     "bottom": 335.3,
+     "cx": 460.4,
+     "px": 1.1111,
+     "h": 300
+    },
+    "longbow": {
+     "equip": {
+      "weapon": "long_bow",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "res": {},
+     "stats": {
+      "maxHp": 48,
+      "maxMp": 19,
+      "atk": 36,
+      "def": 8,
+      "agi": 21,
+      "mag": 7,
+      "mdef": 2,
+      "immune": [],
+      "element": "none"
+     },
+     "st": "ok",
+     "parts": "base_plain weapon_bow hand",
+     "skipped": null,
+     "bottom": 335.3,
+     "cx": 460.4,
+     "px": 1.1111,
+     "h": 300
+    },
+    "sword": {
+     "equip": {
+      "weapon": "copper_sword",
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": null
+     },
+     "res": {},
+     "stats": {
+      "maxHp": 48,
+      "maxMp": 19,
+      "atk": 23,
+      "def": 8,
+      "agi": 21,
+      "mag": 7,
+      "mdef": 2,
+      "immune": [],
+      "element": "none"
+     },
+     "st": "ok",
+     "parts": "base_plain weapon_sword hand",
+     "skipped": null,
+     "bottom": 335.3,
+     "cx": 460.4,
+     "px": 1.1111,
+     "h": 300
+    },
+    "nopart": {
+     "equip": {
+      "weapon": null,
+      "armor": null,
+      "shield": null,
+      "head": null,
+      "acc": "ring_power"
+     },
+     "res": {},
+     "stats": {
+      "maxHp": 48,
+      "maxMp": 19,
+      "atk": 20,
+      "def": 8,
+      "agi": 21,
+      "mag": 7,
+      "mdef": 2,
+      "immune": [],
+      "element": "none"
+     },
+     "st": "ok",
+     "parts": "base_plain",
+     "skipped": "acc:ring_power",
+     "bottom": 335.3,
+     "cx": 460.4,
+     "px": 1.1111,
+     "h": 300
+    }
+   },
+   "geo": {
+    "menu": {
+     "res": {
+      "plain": {
+       "state": "ok",
+       "w": 292,
+       "h": 364,
+       "feet": 313,
+       "left": 0,
+       "ex": null,
+       "parts": [
+        "base_plain"
+       ],
+       "skipped": []
+      },
+      "bow": {
+       "state": "ok",
+       "w": 292,
+       "h": 364,
+       "feet": 313,
+       "left": 0,
+       "ex": null,
+       "parts": [
+        "base_plain",
+        "weapon_bow",
+        "hand"
+       ],
+       "skipped": []
+      },
+      "dagger": {
+       "state": "ok",
+       "w": 292,
+       "h": 364,
+       "feet": 313,
+       "left": 0,
+       "ex": null,
+       "parts": [
+        "base_plain",
+        "weapon_dagger"
+       ],
+       "skipped": []
+      },
+      "longbow": {
+       "state": "ok",
+       "w": 292,
+       "h": 364,
+       "feet": 313,
+       "left": 0,
+       "ex": null,
+       "parts": [
+        "base_plain",
+        "weapon_bow",
+        "hand"
+       ],
+       "skipped": []
+      },
+      "sword": {
+       "state": "ok",
+       "w": 292,
+       "h": 364,
+       "feet": 313,
+       "left": 0,
+       "ex": null,
+       "parts": [
+        "base_plain",
+        "weapon_sword",
+        "hand"
+       ],
+       "skipped": []
+      },
+      "nopart": {
+       "state": "ok",
+       "w": 292,
+       "h": 364,
+       "feet": 313,
+       "left": 0,
+       "ex": null,
+       "parts": [
+        "base_plain"
+       ],
+       "skipped": [
+        "acc:ring_power"
+       ]
+      }
+     },
+     "ofeet": 313,
+     "W": 292,
+     "H": 364
+    },
+    "back": {
+     "res": {
+      "plain": {
+       "state": "ok",
+       "w": 416,
+       "h": 416,
+       "feet": 351,
+       "left": 0,
+       "ex": null,
+       "parts": [
+        "base_plain"
+       ],
+       "skipped": []
+      },
+      "bow": {
+       "state": "ok",
+       "w": 416,
+       "h": 416,
+       "feet": 351,
+       "left": 0,
+       "ex": null,
+       "parts": [
+        "base_plain",
+        "weapon_bow",
+        "hand"
+       ],
+       "skipped": []
+      },
+      "dagger": {
+       "state": "ok",
+       "w": 416,
+       "h": 416,
+       "feet": 351,
+       "left": 0,
+       "ex": null,
+       "parts": [
+        "base_plain",
+        "weapon_dagger"
+       ],
+       "skipped": []
+      },
+      "longbow": {
+       "state": "ok",
+       "w": 416,
+       "h": 416,
+       "feet": 351,
+       "left": 0,
+       "ex": null,
+       "parts": [
+        "base_plain",
+        "weapon_bow",
+        "hand"
+       ],
+       "skipped": []
+      },
+      "sword": {
+       "state": "ok",
+       "w": 416,
+       "h": 416,
+       "feet": 351,
+       "left": 0,
+       "ex": null,
+       "parts": [
+        "base_plain",
+        "weapon_sword",
+        "hand"
+       ],
+       "skipped": []
+      },
+      "nopart": {
+       "state": "ok",
+       "w": 416,
+       "h": 416,
+       "feet": 351,
+       "left": 0,
+       "ex": null,
+       "parts": [
+        "base_plain"
+       ],
+       "skipped": [
+        "acc:ring_power"
+       ]
+      }
+     },
+     "ofeet": 351,
+     "W": 416,
+     "H": 416
+    },
+    "front": {
+     "res": {
+      "plain": {
+       "state": "ok",
+       "w": 416,
+       "h": 416,
+       "feet": 349,
+       "left": 0,
+       "ex": null,
+       "parts": [
+        "base_plain"
+       ],
+       "skipped": []
+      },
+      "bow": {
+       "state": "ok",
+       "w": 416,
+       "h": 416,
+       "feet": 349,
+       "left": 0,
+       "ex": null,
+       "parts": [
+        "base_plain",
+        "weapon_bow",
+        "hand"
+       ],
+       "skipped": []
+      },
+      "dagger": {
+       "state": "ok",
+       "w": 416,
+       "h": 416,
+       "feet": 349,
+       "left": 0,
+       "ex": null,
+       "parts": [
+        "base_plain",
+        "weapon_dagger"
+       ],
+       "skipped": []
+      },
+      "longbow": {
+       "state": "ok",
+       "w": 416,
+       "h": 416,
+       "feet": 349,
+       "left": 0,
+       "ex": null,
+       "parts": [
+        "base_plain",
+        "weapon_bow",
+        "hand"
+       ],
+       "skipped": []
+      },
+      "sword": {
+       "state": "ok",
+       "w": 416,
+       "h": 416,
+       "feet": 349,
+       "left": 0,
+       "ex": null,
+       "parts": [
+        "base_plain",
+        "weapon_sword",
+        "hand"
+       ],
+       "skipped": []
+      },
+      "nopart": {
+       "state": "ok",
+       "w": 416,
+       "h": 416,
+       "feet": 349,
+       "left": 0,
+       "ex": null,
+       "parts": [
+        "base_plain"
+       ],
+       "skipped": [
+        "acc:ring_power"
+       ]
+      }
+     },
+     "ofeet": 349,
+     "W": 416,
+     "H": 416
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,4025 @@
+{
+ "starter": {
+  "hero": "wooden_sword"
+ },
+ "join": {
+  "lina": {
+   "job": "priest",
+   "joinLevel": 2,
+   "equip": {
+    "weapon": null,
+    "armor": null,
+    "shield": null,
+    "head": null,
+    "acc": null
+   }
+  },
+  "gald": {
+   "job": "warrior",
+   "joinLevel": 6,
+   "equip": {
+    "weapon": null,
+    "armor": null,
+    "shield": null,
+    "head": null,
+    "acc": null
+   }
+  },
+  "kyle": {
+   "job": "knight",
+   "joinLevel": 4,
+   "equip": {
+    "weapon": null,
+    "armor": null,
+    "shield": null,
+    "head": null,
+    "acc": null
+   }
+  },
+  "kazuto": {
+   "job": "warrior",
+   "joinLevel": 28,
+   "equip": {
+    "weapon": null,
+    "armor": null,
+    "shield": null,
+    "head": null,
+    "acc": null
+   }
+  },
+  "mina": {
+   "job": "thief",
+   "joinLevel": 5,
+   "equip": {
+    "weapon": null,
+    "armor": null,
+    "shield": null,
+    "head": null,
+    "acc": null
+   }
+  }
+ },
+ "jobs": {
+  "hero": {
+   "job": "warrior",
+   "name": "戦士",
+   "weapons": [
+    "sword",
+    "axe",
+    "spear"
+   ],
+   "armors": [
+    "heavy",
+    "light",
+    "shield",
+    "helm",
+    "acc"
+   ]
+  },
+  "lina": {
+   "job": "priest",
+   "name": "僧侶",
+   "weapons": [
+    "staff",
+    "club"
+   ],
+   "armors": [
+    "robe",
+    "light",
+    "hat",
+    "shield",
+    "acc"
+   ]
+  },
+  "gald": {
+   "job": "warrior",
+   "name": "戦士",
+   "weapons": [
+    "sword",
+    "axe",
+    "spear"
+   ],
+   "armors": [
+    "heavy",
+    "light",
+    "shield",
+    "helm",
+    "acc"
+   ]
+  },
+  "kyle": {
+   "job": "knight",
+   "name": "騎士",
+   "weapons": [
+    "sword",
+    "spear"
+   ],
+   "armors": [
+    "heavy",
+    "light",
+    "shield",
+    "helm",
+    "acc"
+   ]
+  },
+  "kazuto": {
+   "job": "warrior",
+   "name": "戦士",
+   "weapons": [
+    "sword",
+    "axe",
+    "spear"
+   ],
+   "armors": [
+    "heavy",
+    "light",
+    "shield",
+    "helm",
+    "acc"
+   ]
+  },
+  "mina": {
+   "job": "thief",
+   "name": "盗賊",
+   "weapons": [
+    "dagger",
+    "sword",
+    "bow"
+   ],
+   "armors": [
+    "light",
+    "hat",
+    "acc"
+   ]
+  }
+ },
+ "actors": {
+  "hero": [
+   {
+    "slot": "weapon",
+    "shape": "weapon:sword",
+    "cls": "weapon_sword",
+    "drawn": 31,
+    "not": 0,
+    "items": [
+     "wooden_sword",
+     "copper_sword",
+     "iron_sword",
+     "steel_sword",
+     "knight_sword",
+     "wave_sword",
+     "rune_blade",
+     "dow_greatsword",
+     "dow_greatsword_2",
+     "scimitar",
+     "ryumyaku_blade",
+     "captain_saber",
+     "prob_sword",
+     "fate_blade",
+     "yang_sword",
+     "yin_sword",
+     "resistance_blade",
+     "equilibrium_sword",
+     "td_zeno_blade",
+     "b19_seal_justice_sword",
+     "b19_crossroads_blade",
+     "t68_islands_sword",
+     "t68_tempus_sword",
+     "t68_desert_sword",
+     "t68_machine_sword",
+     "t68_dragon_sword",
+     "t68_dark_sword",
+     "archeion_blade",
+     "azure_sword",
+     "bu_valen_oathblade",
+     "bu_open_future_blade"
+    ],
+    "shop": [
+     {
+      "id": "wooden_sword",
+      "name": "木の剣",
+      "price": 60,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "copper_sword",
+      "name": "銅の剣",
+      "price": 180,
+      "towns": [
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "iron_sword",
+      "name": "鉄の剣",
+      "price": 520,
+      "towns": [
+       "kalion_city",
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "steel_sword",
+      "name": "鋼の剣",
+      "price": 1400,
+      "towns": [
+       "kalion_city"
+      ]
+     },
+     {
+      "id": "knight_sword",
+      "name": "騎士の剣",
+      "price": 3200,
+      "towns": [
+       "islands.js:103",
+       "kalion_city",
+       "magicka_city",
+       "tempus_city",
+       "tempus.js:294",
+       "tradia"
+      ]
+     },
+     {
+      "id": "rune_blade",
+      "name": "ルーンブレード",
+      "price": 6000,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "scimitar",
+      "name": "砂漠の曲刀",
+      "price": 3400,
+      "towns": [
+       "sahar_city"
+      ]
+     },
+     {
+      "id": "yin_sword",
+      "name": "陰線の剣",
+      "price": 2600,
+      "towns": [
+       "tradia"
+      ]
+     },
+     {
+      "id": "resistance_blade",
+      "name": "レジスタンスブレード",
+      "price": 4200,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "weapon",
+    "shape": "weapon:spear",
+    "cls": "weapon_spear",
+    "drawn": 25,
+    "not": 0,
+    "items": [
+     "spear",
+     "iron_spear",
+     "halberd",
+     "astral_spear",
+     "ema_trident",
+     "ema_trident_2",
+     "sun_spear",
+     "clock_hand_spear",
+     "pullback_spear",
+     "takeprofit_trident",
+     "ryumyaku_spear",
+     "star_cycle_spear",
+     "td_breakout_halberd",
+     "b19_hold_fast_lance",
+     "t68_islands_spear",
+     "t68_tempus_spear",
+     "t68_desert_spear",
+     "t68_machine_spear",
+     "t68_snow_spear",
+     "t68_dark_spear",
+     "neon_umbrella",
+     "guide_flag_spear",
+     "bu_urga_spear",
+     "bu_sky_guardian_spear",
+     "bu_tides_coral_trident"
+    ],
+    "shop": [
+     {
+      "id": "spear",
+      "name": "槍",
+      "price": 260,
+      "towns": [
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "iron_spear",
+      "name": "鉄の槍",
+      "price": 760,
+      "towns": [
+       "kalion_city"
+      ]
+     },
+     {
+      "id": "halberd",
+      "name": "ハルバード",
+      "price": 2600,
+      "towns": [
+       "sahar_city",
+       "islands.js:103",
+       "kalion_city",
+       "magicka_city",
+       "ciel_port",
+       "frost_town",
+       "tempus_city",
+       "tempus.js:294"
+      ]
+     },
+     {
+      "id": "astral_spear",
+      "name": "星界の槍",
+      "price": 5800,
+      "towns": [
+       "dragon.js:114",
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "sun_spear",
+      "name": "陽炎の槍",
+      "price": 3200,
+      "towns": [
+       "sahar_city"
+      ]
+     },
+     {
+      "id": "takeprofit_trident",
+      "name": "利確の三叉槍",
+      "price": 3000,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "weapon",
+    "shape": "weapon:axe",
+    "cls": "weapon_axe",
+    "drawn": 12,
+    "not": 0,
+    "items": [
+     "hand_axe",
+     "battle_axe",
+     "sky_axe",
+     "dragon_axe",
+     "momentum_axe",
+     "chainbreak_axe",
+     "crater_axe",
+     "crash_axe",
+     "b19_expected_value_axe",
+     "t68_dark_axe",
+     "bu_garon_axe",
+     "bu_zarg_chainbreaker"
+    ],
+    "shop": [
+     {
+      "id": "hand_axe",
+      "name": "手斧",
+      "price": 200,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "battle_axe",
+      "name": "戦斧",
+      "price": 900,
+      "towns": [
+       "kalion_city"
+      ]
+     },
+     {
+      "id": "sky_axe",
+      "name": "天空の斧",
+      "price": 6200,
+      "towns": [
+       "dark_camp"
+      ]
+     },
+     {
+      "id": "dragon_axe",
+      "name": "竜骨の斧",
+      "price": 6600,
+      "towns": [
+       "dragon.js:114"
+      ]
+     },
+     {
+      "id": "chainbreak_axe",
+      "name": "鉄鎖破りの斧",
+      "price": 2900,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "armor",
+    "shape": "armor:light",
+    "cls": "armor_light",
+    "drawn": 26,
+    "not": 0,
+    "items": [
+     "cloth",
+     "leather_armor",
+     "scale_armor",
+     "ninja_garb",
+     "sea_coat",
+     "star_cloak",
+     "cloak_volatility",
+     "dune_cloak",
+     "fur_coat",
+     "gambler_cloak",
+     "trader_coat",
+     "surf_armor",
+     "seabreeze_leather",
+     "auditor_coat",
+     "sandstorm_cloak",
+     "stardrift_mail",
+     "b19_bare_face_cloak",
+     "t68_islands_light",
+     "t68_tempus_light",
+     "t68_desert_light",
+     "t68_machine_light",
+     "t68_snow_light",
+     "t68_dark_light",
+     "neon_raincoat",
+     "ashshore_coat",
+     "bu_742_memory_cloak"
+    ],
+    "shop": [
+     {
+      "id": "cloth",
+      "name": "布の服",
+      "price": 50,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "leather_armor",
+      "name": "革の鎧",
+      "price": 220,
+      "towns": [
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "scale_armor",
+      "name": "鱗の鎧",
+      "price": 800,
+      "towns": [
+       "kalion_city",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "ninja_garb",
+      "name": "忍び装束",
+      "price": 1500,
+      "towns": [
+       "kalion_city",
+       "sentra_capital",
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "sea_coat",
+      "name": "航海士のコート",
+      "price": 1700,
+      "towns": [
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "star_cloak",
+      "name": "星のマント",
+      "price": 5200,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "dune_cloak",
+      "name": "砂避けのマント",
+      "price": 2400,
+      "towns": [
+       "sahar_city"
+      ]
+     },
+     {
+      "id": "fur_coat",
+      "name": "毛皮のコート",
+      "price": 2800,
+      "towns": [
+       "ciel_port",
+       "frost_town"
+      ]
+     },
+     {
+      "id": "auditor_coat",
+      "name": "監査官の上着",
+      "price": 2600,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "armor",
+    "shape": "armor:heavy",
+    "cls": "armor_heavy",
+    "drawn": 29,
+    "not": 0,
+    "items": [
+     "chain_mail",
+     "iron_armor",
+     "knight_armor",
+     "rune_mail",
+     "armor_risk",
+     "armor_patience",
+     "dragon_mail",
+     "oath_mail",
+     "legend_gambler_armor",
+     "copperwall_armor",
+     "ashiron_plate",
+     "prob_armor",
+     "federal_plate",
+     "deepsea_armor",
+     "final_plate",
+     "b19_bronze_desire_mail",
+     "t68_islands_heavy",
+     "t68_tempus_heavy",
+     "t68_desert_heavy",
+     "t68_machine_heavy",
+     "t68_snow_heavy",
+     "t68_dragon_heavy",
+     "t68_dark_heavy",
+     "spacetime_armor",
+     "coral_mail",
+     "bu_greed_crystal_mail",
+     "bu_core_barrier_mail",
+     "bu_magma_warden_mail",
+     "bu_archive_backup_mail"
+    ],
+    "shop": [
+     {
+      "id": "chain_mail",
+      "name": "鎖帷子",
+      "price": 600,
+      "towns": [
+       "kalion_city",
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "iron_armor",
+      "name": "鉄の鎧",
+      "price": 1600,
+      "towns": [
+       "kalion_city",
+       "sentra_capital"
+      ]
+     },
+     {
+      "id": "knight_armor",
+      "name": "騎士の鎧",
+      "price": 3800,
+      "towns": [
+       "sahar_city",
+       "ignas_town",
+       "kalion_city",
+       "sentra_capital",
+       "magicka_city",
+       "ciel_port",
+       "frost_town",
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "rune_mail",
+      "name": "ルーンメイル",
+      "price": 6000,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "dragon_mail",
+      "name": "竜鱗の鎧",
+      "price": 6800,
+      "towns": [
+       "ignas_town",
+       "region78-orbis.js:87"
+      ]
+     },
+     {
+      "id": "federal_plate",
+      "name": "連邦重甲",
+      "price": 3900,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "shield",
+    "shape": "shield:shield",
+    "cls": "shield",
+    "drawn": 27,
+    "not": 0,
+    "items": [
+     "wooden_shield",
+     "iron_shield",
+     "knight_shield",
+     "stoploss_shield",
+     "aegis_shield",
+     "shield_risk",
+     "golden_shield",
+     "dow_buckler",
+     "pullback_shield",
+     "ironcastle_shield",
+     "mana_barrier_shield",
+     "doom_guard_shield",
+     "td_mirror_buckler",
+     "b19_unsmiling_aegis",
+     "t68_islands_shield",
+     "t68_tempus_shield",
+     "t68_desert_shield",
+     "t68_machine_shield",
+     "t68_snow_shield",
+     "t68_dragon_shield",
+     "t68_dark_shield",
+     "ancient_shield",
+     "orbit_shield",
+     "bu_ledger_shield",
+     "bu_dorek_bastion",
+     "bu_fear_break_shield",
+     "bu_signal_shield"
+    ],
+    "shop": [
+     {
+      "id": "wooden_shield",
+      "name": "木の盾",
+      "price": 90,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "iron_shield",
+      "name": "鉄の盾",
+      "price": 380,
+      "towns": [
+       "kalion_city",
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "knight_shield",
+      "name": "騎士の盾",
+      "price": 1200,
+      "towns": [
+       "sahar_city",
+       "kalion_city",
+       "sentra_capital",
+       "frost_town",
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "aegis_shield",
+      "name": "イージスの盾",
+      "price": 5500,
+      "towns": [
+       "ignas_town",
+       "dark_camp",
+       "magicka_city",
+       "region78-orbis.js:87"
+      ]
+     },
+     {
+      "id": "pullback_shield",
+      "name": "押し目の盾",
+      "price": 2000,
+      "towns": [
+       "tradia"
+      ]
+     },
+     {
+      "id": "orbit_shield",
+      "name": "軌道の盾",
+      "price": 7200,
+      "towns": [
+       "region78-orbis.js:87"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "head",
+    "shape": "head:helm",
+    "cls": "head_helm",
+    "drawn": 19,
+    "not": 0,
+    "items": [
+     "iron_helm",
+     "knight_helm",
+     "star_helm",
+     "helm_timeframe",
+     "dragon_helm",
+     "mentor_crown",
+     "smoked_helm",
+     "seachart_helm",
+     "math_helm",
+     "td_dow_crown",
+     "b19_rate_gauge_helm",
+     "t68_islands_helm",
+     "t68_desert_helm",
+     "t68_machine_helm",
+     "t68_snow_helm",
+     "t68_dragon_helm",
+     "t68_dark_helm",
+     "bu_anchor_gravity_helm",
+     "bu_mine_captain_helm"
+    ],
+    "shop": [
+     {
+      "id": "iron_helm",
+      "name": "鉄の兜",
+      "price": 300,
+      "towns": [
+       "kalion_city",
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "knight_helm",
+      "name": "騎士の兜",
+      "price": 900,
+      "towns": [
+       "sahar_city",
+       "kalion_city",
+       "sentra_capital",
+       "ciel_port",
+       "frost_town",
+       "tempus_city",
+       "node_city",
+       "tradia"
+      ]
+     },
+     {
+      "id": "star_helm",
+      "name": "星の兜",
+      "price": 3500,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "helm_timeframe",
+      "name": "時間軸の兜",
+      "price": 3000,
+      "towns": [
+       "tempus_city"
+      ]
+     },
+     {
+      "id": "dragon_helm",
+      "name": "竜の兜",
+      "price": 3400,
+      "towns": [
+       "ignas_town"
+      ]
+     }
+    ]
+   }
+  ],
+  "lina": [
+   {
+    "slot": "weapon",
+    "shape": "weapon:staff",
+    "cls": "weapon_staff",
+    "drawn": 28,
+    "not": 0,
+    "items": [
+     "oak_staff",
+     "mage_staff",
+     "sage_staff",
+     "chrono_staff",
+     "arcane_staff",
+     "hidden_staff",
+     "hidden_staff_2",
+     "ice_staff",
+     "ev_staff",
+     "compound_staff",
+     "stats_staff",
+     "oracle_staff",
+     "spacetime_staff",
+     "td_ema_staff",
+     "b19_ember_tablet_staff",
+     "t68_islands_staff",
+     "t68_tempus_staff",
+     "t68_desert_staff",
+     "t68_machine_staff",
+     "t68_snow_staff",
+     "t68_dragon_staff",
+     "t68_dark_staff",
+     "starseer_staff",
+     "tidegate_staff",
+     "bu_library_archive_staff",
+     "bu_volk_forbidden_staff",
+     "bu_crystal_resonance_staff",
+     "bu_zero_echo_staff"
+    ],
+    "shop": [
+     {
+      "id": "oak_staff",
+      "name": "樫の杖",
+      "price": 80,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "mage_staff",
+      "name": "魔道士の杖",
+      "price": 350,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "sage_staff",
+      "name": "賢者の杖",
+      "price": 1500,
+      "towns": [
+       "islands.js:103",
+       "kalion_city",
+       "tempus_city"
+      ]
+     },
+     {
+      "id": "chrono_staff",
+      "name": "時詠みの杖",
+      "price": 2200,
+      "towns": [
+       "sahar_city",
+       "magicka_city",
+       "frost_town",
+       "tempus_city",
+       "tempus.js:294"
+      ]
+     },
+     {
+      "id": "arcane_staff",
+      "name": "魔導の杖",
+      "price": 5000,
+      "towns": [
+       "dragon.js:114",
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "ice_staff",
+      "name": "氷晶の杖",
+      "price": 3000,
+      "towns": [
+       "ciel_port",
+       "frost_town"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "weapon",
+    "shape": "weapon:club",
+    "cls": null,
+    "drawn": 0,
+    "not": 14,
+    "items": [
+     "club",
+     "iron_club",
+     "holy_mace",
+     "balance_mace",
+     "ash_hammer",
+     "candle_hammer",
+     "margin_hammer",
+     "basis_rod",
+     "scale_mace",
+     "b19_golden_kine",
+     "t68_islands_club",
+     "t68_desert_club",
+     "t68_dragon_club",
+     "t68_dark_club"
+    ],
+    "shop": [
+     {
+      "id": "club",
+      "name": "棍棒",
+      "price": 90,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "iron_club",
+      "name": "鉄棍",
+      "price": 420,
+      "towns": [
+       "dow_village"
+      ]
+     },
+     {
+      "id": "holy_mace",
+      "name": "聖なるメイス",
+      "price": 1600,
+      "towns": [
+       "sahar_city",
+       "islands.js:103",
+       "kalion_city",
+       "tempus_city"
+      ]
+     },
+     {
+      "id": "balance_mace",
+      "name": "均衡の槌",
+      "price": 5400,
+      "towns": [
+       "dragon.js:114",
+       "dark_camp",
+       "magicka_city"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "armor",
+    "shape": "armor:light",
+    "cls": "armor_light",
+    "drawn": 26,
+    "not": 0,
+    "items": [
+     "cloth",
+     "leather_armor",
+     "scale_armor",
+     "ninja_garb",
+     "sea_coat",
+     "star_cloak",
+     "cloak_volatility",
+     "dune_cloak",
+     "fur_coat",
+     "gambler_cloak",
+     "trader_coat",
+     "surf_armor",
+     "seabreeze_leather",
+     "auditor_coat",
+     "sandstorm_cloak",
+     "stardrift_mail",
+     "b19_bare_face_cloak",
+     "t68_islands_light",
+     "t68_tempus_light",
+     "t68_desert_light",
+     "t68_machine_light",
+     "t68_snow_light",
+     "t68_dark_light",
+     "neon_raincoat",
+     "ashshore_coat",
+     "bu_742_memory_cloak"
+    ],
+    "shop": [
+     {
+      "id": "cloth",
+      "name": "布の服",
+      "price": 50,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "leather_armor",
+      "name": "革の鎧",
+      "price": 220,
+      "towns": [
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "scale_armor",
+      "name": "鱗の鎧",
+      "price": 800,
+      "towns": [
+       "kalion_city",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "ninja_garb",
+      "name": "忍び装束",
+      "price": 1500,
+      "towns": [
+       "kalion_city",
+       "sentra_capital",
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "sea_coat",
+      "name": "航海士のコート",
+      "price": 1700,
+      "towns": [
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "star_cloak",
+      "name": "星のマント",
+      "price": 5200,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "dune_cloak",
+      "name": "砂避けのマント",
+      "price": 2400,
+      "towns": [
+       "sahar_city"
+      ]
+     },
+     {
+      "id": "fur_coat",
+      "name": "毛皮のコート",
+      "price": 2800,
+      "towns": [
+       "ciel_port",
+       "frost_town"
+      ]
+     },
+     {
+      "id": "auditor_coat",
+      "name": "監査官の上着",
+      "price": 2600,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "armor",
+    "shape": "armor:robe",
+    "cls": "armor_robe",
+    "drawn": 26,
+    "not": 0,
+    "items": [
+     "robe",
+     "silk_robe",
+     "sage_robe",
+     "temporal_robe",
+     "sky_robe",
+     "robe_skip",
+     "mirage_veil",
+     "ember_robe",
+     "healer_robe",
+     "statistician_robe",
+     "antiretro_vestment",
+     "iceport_robe",
+     "chrono_formal",
+     "voidward_robe",
+     "td_risk_robe",
+     "b19_dark_matter_veil",
+     "b19_porcelain_robe",
+     "t68_islands_robe",
+     "t68_desert_robe",
+     "t68_machine_robe",
+     "t68_snow_robe",
+     "t68_dragon_robe",
+     "t68_dark_robe",
+     "aeria_robe",
+     "bu_frost_spirit_robe",
+     "bu_sevran_blank_robe"
+    ],
+    "shop": [
+     {
+      "id": "robe",
+      "name": "旅人のローブ",
+      "price": 90,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "silk_robe",
+      "name": "絹のローブ",
+      "price": 420,
+      "towns": [
+       "kalion_city"
+      ]
+     },
+     {
+      "id": "sage_robe",
+      "name": "賢者のローブ",
+      "price": 1700,
+      "towns": [
+       "kalion_city",
+       "sentra_capital",
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "temporal_robe",
+      "name": "時のローブ",
+      "price": 2000,
+      "towns": [
+       "sahar_city",
+       "magicka_city",
+       "ciel_port",
+       "frost_town",
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "sky_robe",
+      "name": "天空のローブ",
+      "price": 5000,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "robe_skip",
+      "name": "見送りの法衣",
+      "price": 1400,
+      "towns": [
+       "sidequests.js:65"
+      ]
+     },
+     {
+      "id": "ember_robe",
+      "name": "熾火のローブ",
+      "price": 5200,
+      "towns": [
+       "ignas_town"
+      ]
+     },
+     {
+      "id": "antiretro_vestment",
+      "name": "逆行耐性の法衣",
+      "price": 2700,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "shield",
+    "shape": "shield:shield",
+    "cls": "shield",
+    "drawn": 27,
+    "not": 0,
+    "items": [
+     "wooden_shield",
+     "iron_shield",
+     "knight_shield",
+     "stoploss_shield",
+     "aegis_shield",
+     "shield_risk",
+     "golden_shield",
+     "dow_buckler",
+     "pullback_shield",
+     "ironcastle_shield",
+     "mana_barrier_shield",
+     "doom_guard_shield",
+     "td_mirror_buckler",
+     "b19_unsmiling_aegis",
+     "t68_islands_shield",
+     "t68_tempus_shield",
+     "t68_desert_shield",
+     "t68_machine_shield",
+     "t68_snow_shield",
+     "t68_dragon_shield",
+     "t68_dark_shield",
+     "ancient_shield",
+     "orbit_shield",
+     "bu_ledger_shield",
+     "bu_dorek_bastion",
+     "bu_fear_break_shield",
+     "bu_signal_shield"
+    ],
+    "shop": [
+     {
+      "id": "wooden_shield",
+      "name": "木の盾",
+      "price": 90,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "iron_shield",
+      "name": "鉄の盾",
+      "price": 380,
+      "towns": [
+       "kalion_city",
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "knight_shield",
+      "name": "騎士の盾",
+      "price": 1200,
+      "towns": [
+       "sahar_city",
+       "kalion_city",
+       "sentra_capital",
+       "frost_town",
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "aegis_shield",
+      "name": "イージスの盾",
+      "price": 5500,
+      "towns": [
+       "ignas_town",
+       "dark_camp",
+       "magicka_city",
+       "region78-orbis.js:87"
+      ]
+     },
+     {
+      "id": "pullback_shield",
+      "name": "押し目の盾",
+      "price": 2000,
+      "towns": [
+       "tradia"
+      ]
+     },
+     {
+      "id": "orbit_shield",
+      "name": "軌道の盾",
+      "price": 7200,
+      "towns": [
+       "region78-orbis.js:87"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "head",
+    "shape": "head:hat/cap",
+    "cls": "head_cap",
+    "drawn": 9,
+    "not": 0,
+    "items": [
+     "leather_cap",
+     "hilo_hat",
+     "desert_star_hat",
+     "t68_islands_hat",
+     "t68_tempus_hat",
+     "t68_desert_hat",
+     "t68_machine_hat",
+     "t68_dragon_hat",
+     "t68_dark_hat"
+    ],
+    "shop": [
+     {
+      "id": "leather_cap",
+      "name": "革の帽子",
+      "price": 60,
+      "towns": [
+       "rivel_town"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "head",
+    "shape": "head:hat/feather",
+    "cls": "head_cap",
+    "drawn": 1,
+    "not": 0,
+    "items": [
+     "feather_hat"
+    ],
+    "shop": [
+     {
+      "id": "feather_hat",
+      "name": "羽根帽子",
+      "price": 240,
+      "towns": [
+       "rivel_town",
+       "dow_village"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "head",
+    "shape": "head:hat/witch",
+    "cls": "head_hat",
+    "drawn": 3,
+    "not": 0,
+    "items": [
+     "wizard_hat",
+     "arcane_hat",
+     "td_rci_hat"
+    ],
+    "shop": [
+     {
+      "id": "wizard_hat",
+      "name": "魔法使いの帽子",
+      "price": 500,
+      "towns": [
+       "kalion_city",
+       "sentra_capital",
+       "frost_town",
+       "tempus_city",
+       "node_city",
+       "tradia"
+      ]
+     },
+     {
+      "id": "arcane_hat",
+      "name": "魔導帽",
+      "price": 3200,
+      "towns": [
+       "ignas_town",
+       "dark_camp",
+       "magicka_city",
+       "region78-orbis.js:87"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "head",
+    "shape": "head:hat/turban",
+    "cls": "head_cap",
+    "drawn": 1,
+    "not": 0,
+    "items": [
+     "sand_turban"
+    ],
+    "shop": [
+     {
+      "id": "sand_turban",
+      "name": "砂漠のターバン",
+      "price": 1400,
+      "towns": [
+       "sahar_city"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "head",
+    "shape": "head:hat/hood",
+    "cls": "head_cap",
+    "drawn": 1,
+    "not": 0,
+    "items": [
+     "icecrystal_hood"
+    ],
+    "shop": []
+   },
+   {
+    "slot": "head",
+    "shape": "head:hat/crown",
+    "cls": "head_circlet",
+    "drawn": 1,
+    "not": 0,
+    "items": [
+     "bu_memory_keeper_helm"
+    ],
+    "shop": []
+   },
+   {
+    "slot": "head",
+    "shape": "head:hat/bicorne",
+    "cls": "head_cap",
+    "drawn": 1,
+    "not": 0,
+    "items": [
+     "bu_gull_admiral_hat"
+    ],
+    "shop": []
+   },
+   {
+    "slot": "head",
+    "shape": "head:hat/circlet",
+    "cls": "head_circlet",
+    "drawn": 1,
+    "not": 0,
+    "items": [
+     "bu_control_seal_circlet"
+    ],
+    "shop": []
+   }
+  ],
+  "gald": [
+   {
+    "slot": "weapon",
+    "shape": "weapon:sword",
+    "cls": "weapon_sword",
+    "drawn": 31,
+    "not": 0,
+    "items": [
+     "wooden_sword",
+     "copper_sword",
+     "iron_sword",
+     "steel_sword",
+     "knight_sword",
+     "wave_sword",
+     "rune_blade",
+     "dow_greatsword",
+     "dow_greatsword_2",
+     "scimitar",
+     "ryumyaku_blade",
+     "captain_saber",
+     "prob_sword",
+     "fate_blade",
+     "yang_sword",
+     "yin_sword",
+     "resistance_blade",
+     "equilibrium_sword",
+     "td_zeno_blade",
+     "b19_seal_justice_sword",
+     "b19_crossroads_blade",
+     "t68_islands_sword",
+     "t68_tempus_sword",
+     "t68_desert_sword",
+     "t68_machine_sword",
+     "t68_dragon_sword",
+     "t68_dark_sword",
+     "archeion_blade",
+     "azure_sword",
+     "bu_valen_oathblade",
+     "bu_open_future_blade"
+    ],
+    "shop": [
+     {
+      "id": "wooden_sword",
+      "name": "木の剣",
+      "price": 60,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "copper_sword",
+      "name": "銅の剣",
+      "price": 180,
+      "towns": [
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "iron_sword",
+      "name": "鉄の剣",
+      "price": 520,
+      "towns": [
+       "kalion_city",
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "steel_sword",
+      "name": "鋼の剣",
+      "price": 1400,
+      "towns": [
+       "kalion_city"
+      ]
+     },
+     {
+      "id": "knight_sword",
+      "name": "騎士の剣",
+      "price": 3200,
+      "towns": [
+       "islands.js:103",
+       "kalion_city",
+       "magicka_city",
+       "tempus_city",
+       "tempus.js:294",
+       "tradia"
+      ]
+     },
+     {
+      "id": "rune_blade",
+      "name": "ルーンブレード",
+      "price": 6000,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "scimitar",
+      "name": "砂漠の曲刀",
+      "price": 3400,
+      "towns": [
+       "sahar_city"
+      ]
+     },
+     {
+      "id": "yin_sword",
+      "name": "陰線の剣",
+      "price": 2600,
+      "towns": [
+       "tradia"
+      ]
+     },
+     {
+      "id": "resistance_blade",
+      "name": "レジスタンスブレード",
+      "price": 4200,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "weapon",
+    "shape": "weapon:spear",
+    "cls": "weapon_spear",
+    "drawn": 25,
+    "not": 0,
+    "items": [
+     "spear",
+     "iron_spear",
+     "halberd",
+     "astral_spear",
+     "ema_trident",
+     "ema_trident_2",
+     "sun_spear",
+     "clock_hand_spear",
+     "pullback_spear",
+     "takeprofit_trident",
+     "ryumyaku_spear",
+     "star_cycle_spear",
+     "td_breakout_halberd",
+     "b19_hold_fast_lance",
+     "t68_islands_spear",
+     "t68_tempus_spear",
+     "t68_desert_spear",
+     "t68_machine_spear",
+     "t68_snow_spear",
+     "t68_dark_spear",
+     "neon_umbrella",
+     "guide_flag_spear",
+     "bu_urga_spear",
+     "bu_sky_guardian_spear",
+     "bu_tides_coral_trident"
+    ],
+    "shop": [
+     {
+      "id": "spear",
+      "name": "槍",
+      "price": 260,
+      "towns": [
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "iron_spear",
+      "name": "鉄の槍",
+      "price": 760,
+      "towns": [
+       "kalion_city"
+      ]
+     },
+     {
+      "id": "halberd",
+      "name": "ハルバード",
+      "price": 2600,
+      "towns": [
+       "sahar_city",
+       "islands.js:103",
+       "kalion_city",
+       "magicka_city",
+       "ciel_port",
+       "frost_town",
+       "tempus_city",
+       "tempus.js:294"
+      ]
+     },
+     {
+      "id": "astral_spear",
+      "name": "星界の槍",
+      "price": 5800,
+      "towns": [
+       "dragon.js:114",
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "sun_spear",
+      "name": "陽炎の槍",
+      "price": 3200,
+      "towns": [
+       "sahar_city"
+      ]
+     },
+     {
+      "id": "takeprofit_trident",
+      "name": "利確の三叉槍",
+      "price": 3000,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "weapon",
+    "shape": "weapon:axe",
+    "cls": "weapon_axe",
+    "drawn": 12,
+    "not": 0,
+    "items": [
+     "hand_axe",
+     "battle_axe",
+     "sky_axe",
+     "dragon_axe",
+     "momentum_axe",
+     "chainbreak_axe",
+     "crater_axe",
+     "crash_axe",
+     "b19_expected_value_axe",
+     "t68_dark_axe",
+     "bu_garon_axe",
+     "bu_zarg_chainbreaker"
+    ],
+    "shop": [
+     {
+      "id": "hand_axe",
+      "name": "手斧",
+      "price": 200,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "battle_axe",
+      "name": "戦斧",
+      "price": 900,
+      "towns": [
+       "kalion_city"
+      ]
+     },
+     {
+      "id": "sky_axe",
+      "name": "天空の斧",
+      "price": 6200,
+      "towns": [
+       "dark_camp"
+      ]
+     },
+     {
+      "id": "dragon_axe",
+      "name": "竜骨の斧",
+      "price": 6600,
+      "towns": [
+       "dragon.js:114"
+      ]
+     },
+     {
+      "id": "chainbreak_axe",
+      "name": "鉄鎖破りの斧",
+      "price": 2900,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "armor",
+    "shape": "armor:light",
+    "cls": "armor_light",
+    "drawn": 26,
+    "not": 0,
+    "items": [
+     "cloth",
+     "leather_armor",
+     "scale_armor",
+     "ninja_garb",
+     "sea_coat",
+     "star_cloak",
+     "cloak_volatility",
+     "dune_cloak",
+     "fur_coat",
+     "gambler_cloak",
+     "trader_coat",
+     "surf_armor",
+     "seabreeze_leather",
+     "auditor_coat",
+     "sandstorm_cloak",
+     "stardrift_mail",
+     "b19_bare_face_cloak",
+     "t68_islands_light",
+     "t68_tempus_light",
+     "t68_desert_light",
+     "t68_machine_light",
+     "t68_snow_light",
+     "t68_dark_light",
+     "neon_raincoat",
+     "ashshore_coat",
+     "bu_742_memory_cloak"
+    ],
+    "shop": [
+     {
+      "id": "cloth",
+      "name": "布の服",
+      "price": 50,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "leather_armor",
+      "name": "革の鎧",
+      "price": 220,
+      "towns": [
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "scale_armor",
+      "name": "鱗の鎧",
+      "price": 800,
+      "towns": [
+       "kalion_city",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "ninja_garb",
+      "name": "忍び装束",
+      "price": 1500,
+      "towns": [
+       "kalion_city",
+       "sentra_capital",
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "sea_coat",
+      "name": "航海士のコート",
+      "price": 1700,
+      "towns": [
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "star_cloak",
+      "name": "星のマント",
+      "price": 5200,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "dune_cloak",
+      "name": "砂避けのマント",
+      "price": 2400,
+      "towns": [
+       "sahar_city"
+      ]
+     },
+     {
+      "id": "fur_coat",
+      "name": "毛皮のコート",
+      "price": 2800,
+      "towns": [
+       "ciel_port",
+       "frost_town"
+      ]
+     },
+     {
+      "id": "auditor_coat",
+      "name": "監査官の上着",
+      "price": 2600,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "armor",
+    "shape": "armor:heavy",
+    "cls": "armor_heavy",
+    "drawn": 29,
+    "not": 0,
+    "items": [
+     "chain_mail",
+     "iron_armor",
+     "knight_armor",
+     "rune_mail",
+     "armor_risk",
+     "armor_patience",
+     "dragon_mail",
+     "oath_mail",
+     "legend_gambler_armor",
+     "copperwall_armor",
+     "ashiron_plate",
+     "prob_armor",
+     "federal_plate",
+     "deepsea_armor",
+     "final_plate",
+     "b19_bronze_desire_mail",
+     "t68_islands_heavy",
+     "t68_tempus_heavy",
+     "t68_desert_heavy",
+     "t68_machine_heavy",
+     "t68_snow_heavy",
+     "t68_dragon_heavy",
+     "t68_dark_heavy",
+     "spacetime_armor",
+     "coral_mail",
+     "bu_greed_crystal_mail",
+     "bu_core_barrier_mail",
+     "bu_magma_warden_mail",
+     "bu_archive_backup_mail"
+    ],
+    "shop": [
+     {
+      "id": "chain_mail",
+      "name": "鎖帷子",
+      "price": 600,
+      "towns": [
+       "kalion_city",
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "iron_armor",
+      "name": "鉄の鎧",
+      "price": 1600,
+      "towns": [
+       "kalion_city",
+       "sentra_capital"
+      ]
+     },
+     {
+      "id": "knight_armor",
+      "name": "騎士の鎧",
+      "price": 3800,
+      "towns": [
+       "sahar_city",
+       "ignas_town",
+       "kalion_city",
+       "sentra_capital",
+       "magicka_city",
+       "ciel_port",
+       "frost_town",
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "rune_mail",
+      "name": "ルーンメイル",
+      "price": 6000,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "dragon_mail",
+      "name": "竜鱗の鎧",
+      "price": 6800,
+      "towns": [
+       "ignas_town",
+       "region78-orbis.js:87"
+      ]
+     },
+     {
+      "id": "federal_plate",
+      "name": "連邦重甲",
+      "price": 3900,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "shield",
+    "shape": "shield:shield",
+    "cls": "shield",
+    "drawn": 27,
+    "not": 0,
+    "items": [
+     "wooden_shield",
+     "iron_shield",
+     "knight_shield",
+     "stoploss_shield",
+     "aegis_shield",
+     "shield_risk",
+     "golden_shield",
+     "dow_buckler",
+     "pullback_shield",
+     "ironcastle_shield",
+     "mana_barrier_shield",
+     "doom_guard_shield",
+     "td_mirror_buckler",
+     "b19_unsmiling_aegis",
+     "t68_islands_shield",
+     "t68_tempus_shield",
+     "t68_desert_shield",
+     "t68_machine_shield",
+     "t68_snow_shield",
+     "t68_dragon_shield",
+     "t68_dark_shield",
+     "ancient_shield",
+     "orbit_shield",
+     "bu_ledger_shield",
+     "bu_dorek_bastion",
+     "bu_fear_break_shield",
+     "bu_signal_shield"
+    ],
+    "shop": [
+     {
+      "id": "wooden_shield",
+      "name": "木の盾",
+      "price": 90,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "iron_shield",
+      "name": "鉄の盾",
+      "price": 380,
+      "towns": [
+       "kalion_city",
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "knight_shield",
+      "name": "騎士の盾",
+      "price": 1200,
+      "towns": [
+       "sahar_city",
+       "kalion_city",
+       "sentra_capital",
+       "frost_town",
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "aegis_shield",
+      "name": "イージスの盾",
+      "price": 5500,
+      "towns": [
+       "ignas_town",
+       "dark_camp",
+       "magicka_city",
+       "region78-orbis.js:87"
+      ]
+     },
+     {
+      "id": "pullback_shield",
+      "name": "押し目の盾",
+      "price": 2000,
+      "towns": [
+       "tradia"
+      ]
+     },
+     {
+      "id": "orbit_shield",
+      "name": "軌道の盾",
+      "price": 7200,
+      "towns": [
+       "region78-orbis.js:87"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "head",
+    "shape": "head:helm",
+    "cls": "head_helm",
+    "drawn": 19,
+    "not": 0,
+    "items": [
+     "iron_helm",
+     "knight_helm",
+     "star_helm",
+     "helm_timeframe",
+     "dragon_helm",
+     "mentor_crown",
+     "smoked_helm",
+     "seachart_helm",
+     "math_helm",
+     "td_dow_crown",
+     "b19_rate_gauge_helm",
+     "t68_islands_helm",
+     "t68_desert_helm",
+     "t68_machine_helm",
+     "t68_snow_helm",
+     "t68_dragon_helm",
+     "t68_dark_helm",
+     "bu_anchor_gravity_helm",
+     "bu_mine_captain_helm"
+    ],
+    "shop": [
+     {
+      "id": "iron_helm",
+      "name": "鉄の兜",
+      "price": 300,
+      "towns": [
+       "kalion_city",
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "knight_helm",
+      "name": "騎士の兜",
+      "price": 900,
+      "towns": [
+       "sahar_city",
+       "kalion_city",
+       "sentra_capital",
+       "ciel_port",
+       "frost_town",
+       "tempus_city",
+       "node_city",
+       "tradia"
+      ]
+     },
+     {
+      "id": "star_helm",
+      "name": "星の兜",
+      "price": 3500,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "helm_timeframe",
+      "name": "時間軸の兜",
+      "price": 3000,
+      "towns": [
+       "tempus_city"
+      ]
+     },
+     {
+      "id": "dragon_helm",
+      "name": "竜の兜",
+      "price": 3400,
+      "towns": [
+       "ignas_town"
+      ]
+     }
+    ]
+   }
+  ],
+  "kyle": [
+   {
+    "slot": "weapon",
+    "shape": "weapon:sword",
+    "cls": "weapon_sword",
+    "drawn": 31,
+    "not": 0,
+    "items": [
+     "wooden_sword",
+     "copper_sword",
+     "iron_sword",
+     "steel_sword",
+     "knight_sword",
+     "wave_sword",
+     "rune_blade",
+     "dow_greatsword",
+     "dow_greatsword_2",
+     "scimitar",
+     "ryumyaku_blade",
+     "captain_saber",
+     "prob_sword",
+     "fate_blade",
+     "yang_sword",
+     "yin_sword",
+     "resistance_blade",
+     "equilibrium_sword",
+     "td_zeno_blade",
+     "b19_seal_justice_sword",
+     "b19_crossroads_blade",
+     "t68_islands_sword",
+     "t68_tempus_sword",
+     "t68_desert_sword",
+     "t68_machine_sword",
+     "t68_dragon_sword",
+     "t68_dark_sword",
+     "archeion_blade",
+     "azure_sword",
+     "bu_valen_oathblade",
+     "bu_open_future_blade"
+    ],
+    "shop": [
+     {
+      "id": "wooden_sword",
+      "name": "木の剣",
+      "price": 60,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "copper_sword",
+      "name": "銅の剣",
+      "price": 180,
+      "towns": [
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "iron_sword",
+      "name": "鉄の剣",
+      "price": 520,
+      "towns": [
+       "kalion_city",
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "steel_sword",
+      "name": "鋼の剣",
+      "price": 1400,
+      "towns": [
+       "kalion_city"
+      ]
+     },
+     {
+      "id": "knight_sword",
+      "name": "騎士の剣",
+      "price": 3200,
+      "towns": [
+       "islands.js:103",
+       "kalion_city",
+       "magicka_city",
+       "tempus_city",
+       "tempus.js:294",
+       "tradia"
+      ]
+     },
+     {
+      "id": "rune_blade",
+      "name": "ルーンブレード",
+      "price": 6000,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "scimitar",
+      "name": "砂漠の曲刀",
+      "price": 3400,
+      "towns": [
+       "sahar_city"
+      ]
+     },
+     {
+      "id": "yin_sword",
+      "name": "陰線の剣",
+      "price": 2600,
+      "towns": [
+       "tradia"
+      ]
+     },
+     {
+      "id": "resistance_blade",
+      "name": "レジスタンスブレード",
+      "price": 4200,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "weapon",
+    "shape": "weapon:spear",
+    "cls": "weapon_spear",
+    "drawn": 25,
+    "not": 0,
+    "items": [
+     "spear",
+     "iron_spear",
+     "halberd",
+     "astral_spear",
+     "ema_trident",
+     "ema_trident_2",
+     "sun_spear",
+     "clock_hand_spear",
+     "pullback_spear",
+     "takeprofit_trident",
+     "ryumyaku_spear",
+     "star_cycle_spear",
+     "td_breakout_halberd",
+     "b19_hold_fast_lance",
+     "t68_islands_spear",
+     "t68_tempus_spear",
+     "t68_desert_spear",
+     "t68_machine_spear",
+     "t68_snow_spear",
+     "t68_dark_spear",
+     "neon_umbrella",
+     "guide_flag_spear",
+     "bu_urga_spear",
+     "bu_sky_guardian_spear",
+     "bu_tides_coral_trident"
+    ],
+    "shop": [
+     {
+      "id": "spear",
+      "name": "槍",
+      "price": 260,
+      "towns": [
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "iron_spear",
+      "name": "鉄の槍",
+      "price": 760,
+      "towns": [
+       "kalion_city"
+      ]
+     },
+     {
+      "id": "halberd",
+      "name": "ハルバード",
+      "price": 2600,
+      "towns": [
+       "sahar_city",
+       "islands.js:103",
+       "kalion_city",
+       "magicka_city",
+       "ciel_port",
+       "frost_town",
+       "tempus_city",
+       "tempus.js:294"
+      ]
+     },
+     {
+      "id": "astral_spear",
+      "name": "星界の槍",
+      "price": 5800,
+      "towns": [
+       "dragon.js:114",
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "sun_spear",
+      "name": "陽炎の槍",
+      "price": 3200,
+      "towns": [
+       "sahar_city"
+      ]
+     },
+     {
+      "id": "takeprofit_trident",
+      "name": "利確の三叉槍",
+      "price": 3000,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "armor",
+    "shape": "armor:light",
+    "cls": "armor_light",
+    "drawn": 26,
+    "not": 0,
+    "items": [
+     "cloth",
+     "leather_armor",
+     "scale_armor",
+     "ninja_garb",
+     "sea_coat",
+     "star_cloak",
+     "cloak_volatility",
+     "dune_cloak",
+     "fur_coat",
+     "gambler_cloak",
+     "trader_coat",
+     "surf_armor",
+     "seabreeze_leather",
+     "auditor_coat",
+     "sandstorm_cloak",
+     "stardrift_mail",
+     "b19_bare_face_cloak",
+     "t68_islands_light",
+     "t68_tempus_light",
+     "t68_desert_light",
+     "t68_machine_light",
+     "t68_snow_light",
+     "t68_dark_light",
+     "neon_raincoat",
+     "ashshore_coat",
+     "bu_742_memory_cloak"
+    ],
+    "shop": [
+     {
+      "id": "cloth",
+      "name": "布の服",
+      "price": 50,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "leather_armor",
+      "name": "革の鎧",
+      "price": 220,
+      "towns": [
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "scale_armor",
+      "name": "鱗の鎧",
+      "price": 800,
+      "towns": [
+       "kalion_city",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "ninja_garb",
+      "name": "忍び装束",
+      "price": 1500,
+      "towns": [
+       "kalion_city",
+       "sentra_capital",
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "sea_coat",
+      "name": "航海士のコート",
+      "price": 1700,
+      "towns": [
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "star_cloak",
+      "name": "星のマント",
+      "price": 5200,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "dune_cloak",
+      "name": "砂避けのマント",
+      "price": 2400,
+      "towns": [
+       "sahar_city"
+      ]
+     },
+     {
+      "id": "fur_coat",
+      "name": "毛皮のコート",
+      "price": 2800,
+      "towns": [
+       "ciel_port",
+       "frost_town"
+      ]
+     },
+     {
+      "id": "auditor_coat",
+      "name": "監査官の上着",
+      "price": 2600,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "armor",
+    "shape": "armor:heavy",
+    "cls": "armor_heavy",
+    "drawn": 29,
+    "not": 0,
+    "items": [
+     "chain_mail",
+     "iron_armor",
+     "knight_armor",
+     "rune_mail",
+     "armor_risk",
+     "armor_patience",
+     "dragon_mail",
+     "oath_mail",
+     "legend_gambler_armor",
+     "copperwall_armor",
+     "ashiron_plate",
+     "prob_armor",
+     "federal_plate",
+     "deepsea_armor",
+     "final_plate",
+     "b19_bronze_desire_mail",
+     "t68_islands_heavy",
+     "t68_tempus_heavy",
+     "t68_desert_heavy",
+     "t68_machine_heavy",
+     "t68_snow_heavy",
+     "t68_dragon_heavy",
+     "t68_dark_heavy",
+     "spacetime_armor",
+     "coral_mail",
+     "bu_greed_crystal_mail",
+     "bu_core_barrier_mail",
+     "bu_magma_warden_mail",
+     "bu_archive_backup_mail"
+    ],
+    "shop": [
+     {
+      "id": "chain_mail",
+      "name": "鎖帷子",
+      "price": 600,
+      "towns": [
+       "kalion_city",
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "iron_armor",
+      "name": "鉄の鎧",
+      "price": 1600,
+      "towns": [
+       "kalion_city",
+       "sentra_capital"
+      ]
+     },
+     {
+      "id": "knight_armor",
+      "name": "騎士の鎧",
+      "price": 3800,
+      "towns": [
+       "sahar_city",
+       "ignas_town",
+       "kalion_city",
+       "sentra_capital",
+       "magicka_city",
+       "ciel_port",
+       "frost_town",
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "rune_mail",
+      "name": "ルーンメイル",
+      "price": 6000,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "dragon_mail",
+      "name": "竜鱗の鎧",
+      "price": 6800,
+      "towns": [
+       "ignas_town",
+       "region78-orbis.js:87"
+      ]
+     },
+     {
+      "id": "federal_plate",
+      "name": "連邦重甲",
+      "price": 3900,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "shield",
+    "shape": "shield:shield",
+    "cls": "shield",
+    "drawn": 27,
+    "not": 0,
+    "items": [
+     "wooden_shield",
+     "iron_shield",
+     "knight_shield",
+     "stoploss_shield",
+     "aegis_shield",
+     "shield_risk",
+     "golden_shield",
+     "dow_buckler",
+     "pullback_shield",
+     "ironcastle_shield",
+     "mana_barrier_shield",
+     "doom_guard_shield",
+     "td_mirror_buckler",
+     "b19_unsmiling_aegis",
+     "t68_islands_shield",
+     "t68_tempus_shield",
+     "t68_desert_shield",
+     "t68_machine_shield",
+     "t68_snow_shield",
+     "t68_dragon_shield",
+     "t68_dark_shield",
+     "ancient_shield",
+     "orbit_shield",
+     "bu_ledger_shield",
+     "bu_dorek_bastion",
+     "bu_fear_break_shield",
+     "bu_signal_shield"
+    ],
+    "shop": [
+     {
+      "id": "wooden_shield",
+      "name": "木の盾",
+      "price": 90,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "iron_shield",
+      "name": "鉄の盾",
+      "price": 380,
+      "towns": [
+       "kalion_city",
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "knight_shield",
+      "name": "騎士の盾",
+      "price": 1200,
+      "towns": [
+       "sahar_city",
+       "kalion_city",
+       "sentra_capital",
+       "frost_town",
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "aegis_shield",
+      "name": "イージスの盾",
+      "price": 5500,
+      "towns": [
+       "ignas_town",
+       "dark_camp",
+       "magicka_city",
+       "region78-orbis.js:87"
+      ]
+     },
+     {
+      "id": "pullback_shield",
+      "name": "押し目の盾",
+      "price": 2000,
+      "towns": [
+       "tradia"
+      ]
+     },
+     {
+      "id": "orbit_shield",
+      "name": "軌道の盾",
+      "price": 7200,
+      "towns": [
+       "region78-orbis.js:87"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "head",
+    "shape": "head:helm",
+    "cls": "head_helm",
+    "drawn": 19,
+    "not": 0,
+    "items": [
+     "iron_helm",
+     "knight_helm",
+     "star_helm",
+     "helm_timeframe",
+     "dragon_helm",
+     "mentor_crown",
+     "smoked_helm",
+     "seachart_helm",
+     "math_helm",
+     "td_dow_crown",
+     "b19_rate_gauge_helm",
+     "t68_islands_helm",
+     "t68_desert_helm",
+     "t68_machine_helm",
+     "t68_snow_helm",
+     "t68_dragon_helm",
+     "t68_dark_helm",
+     "bu_anchor_gravity_helm",
+     "bu_mine_captain_helm"
+    ],
+    "shop": [
+     {
+      "id": "iron_helm",
+      "name": "鉄の兜",
+      "price": 300,
+      "towns": [
+       "kalion_city",
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "knight_helm",
+      "name": "騎士の兜",
+      "price": 900,
+      "towns": [
+       "sahar_city",
+       "kalion_city",
+       "sentra_capital",
+       "ciel_port",
+       "frost_town",
+       "tempus_city",
+       "node_city",
+       "tradia"
+      ]
+     },
+     {
+      "id": "star_helm",
+      "name": "星の兜",
+      "price": 3500,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "helm_timeframe",
+      "name": "時間軸の兜",
+      "price": 3000,
+      "towns": [
+       "tempus_city"
+      ]
+     },
+     {
+      "id": "dragon_helm",
+      "name": "竜の兜",
+      "price": 3400,
+      "towns": [
+       "ignas_town"
+      ]
+     }
+    ]
+   }
+  ],
+  "kazuto": [
+   {
+    "slot": "weapon",
+    "shape": "weapon:sword",
+    "cls": "weapon_sword",
+    "drawn": 31,
+    "not": 0,
+    "items": [
+     "wooden_sword",
+     "copper_sword",
+     "iron_sword",
+     "steel_sword",
+     "knight_sword",
+     "wave_sword",
+     "rune_blade",
+     "dow_greatsword",
+     "dow_greatsword_2",
+     "scimitar",
+     "ryumyaku_blade",
+     "captain_saber",
+     "prob_sword",
+     "fate_blade",
+     "yang_sword",
+     "yin_sword",
+     "resistance_blade",
+     "equilibrium_sword",
+     "td_zeno_blade",
+     "b19_seal_justice_sword",
+     "b19_crossroads_blade",
+     "t68_islands_sword",
+     "t68_tempus_sword",
+     "t68_desert_sword",
+     "t68_machine_sword",
+     "t68_dragon_sword",
+     "t68_dark_sword",
+     "archeion_blade",
+     "azure_sword",
+     "bu_valen_oathblade",
+     "bu_open_future_blade"
+    ],
+    "shop": [
+     {
+      "id": "wooden_sword",
+      "name": "木の剣",
+      "price": 60,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "copper_sword",
+      "name": "銅の剣",
+      "price": 180,
+      "towns": [
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "iron_sword",
+      "name": "鉄の剣",
+      "price": 520,
+      "towns": [
+       "kalion_city",
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "steel_sword",
+      "name": "鋼の剣",
+      "price": 1400,
+      "towns": [
+       "kalion_city"
+      ]
+     },
+     {
+      "id": "knight_sword",
+      "name": "騎士の剣",
+      "price": 3200,
+      "towns": [
+       "islands.js:103",
+       "kalion_city",
+       "magicka_city",
+       "tempus_city",
+       "tempus.js:294",
+       "tradia"
+      ]
+     },
+     {
+      "id": "rune_blade",
+      "name": "ルーンブレード",
+      "price": 6000,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "scimitar",
+      "name": "砂漠の曲刀",
+      "price": 3400,
+      "towns": [
+       "sahar_city"
+      ]
+     },
+     {
+      "id": "yin_sword",
+      "name": "陰線の剣",
+      "price": 2600,
+      "towns": [
+       "tradia"
+      ]
+     },
+     {
+      "id": "resistance_blade",
+      "name": "レジスタンスブレード",
+      "price": 4200,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "weapon",
+    "shape": "weapon:spear",
+    "cls": "weapon_spear",
+    "drawn": 25,
+    "not": 0,
+    "items": [
+     "spear",
+     "iron_spear",
+     "halberd",
+     "astral_spear",
+     "ema_trident",
+     "ema_trident_2",
+     "sun_spear",
+     "clock_hand_spear",
+     "pullback_spear",
+     "takeprofit_trident",
+     "ryumyaku_spear",
+     "star_cycle_spear",
+     "td_breakout_halberd",
+     "b19_hold_fast_lance",
+     "t68_islands_spear",
+     "t68_tempus_spear",
+     "t68_desert_spear",
+     "t68_machine_spear",
+     "t68_snow_spear",
+     "t68_dark_spear",
+     "neon_umbrella",
+     "guide_flag_spear",
+     "bu_urga_spear",
+     "bu_sky_guardian_spear",
+     "bu_tides_coral_trident"
+    ],
+    "shop": [
+     {
+      "id": "spear",
+      "name": "槍",
+      "price": 260,
+      "towns": [
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "iron_spear",
+      "name": "鉄の槍",
+      "price": 760,
+      "towns": [
+       "kalion_city"
+      ]
+     },
+     {
+      "id": "halberd",
+      "name": "ハルバード",
+      "price": 2600,
+      "towns": [
+       "sahar_city",
+       "islands.js:103",
+       "kalion_city",
+       "magicka_city",
+       "ciel_port",
+       "frost_town",
+       "tempus_city",
+       "tempus.js:294"
+      ]
+     },
+     {
+      "id": "astral_spear",
+      "name": "星界の槍",
+      "price": 5800,
+      "towns": [
+       "dragon.js:114",
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "sun_spear",
+      "name": "陽炎の槍",
+      "price": 3200,
+      "towns": [
+       "sahar_city"
+      ]
+     },
+     {
+      "id": "takeprofit_trident",
+      "name": "利確の三叉槍",
+      "price": 3000,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "weapon",
+    "shape": "weapon:axe",
+    "cls": "weapon_axe",
+    "drawn": 12,
+    "not": 0,
+    "items": [
+     "hand_axe",
+     "battle_axe",
+     "sky_axe",
+     "dragon_axe",
+     "momentum_axe",
+     "chainbreak_axe",
+     "crater_axe",
+     "crash_axe",
+     "b19_expected_value_axe",
+     "t68_dark_axe",
+     "bu_garon_axe",
+     "bu_zarg_chainbreaker"
+    ],
+    "shop": [
+     {
+      "id": "hand_axe",
+      "name": "手斧",
+      "price": 200,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "battle_axe",
+      "name": "戦斧",
+      "price": 900,
+      "towns": [
+       "kalion_city"
+      ]
+     },
+     {
+      "id": "sky_axe",
+      "name": "天空の斧",
+      "price": 6200,
+      "towns": [
+       "dark_camp"
+      ]
+     },
+     {
+      "id": "dragon_axe",
+      "name": "竜骨の斧",
+      "price": 6600,
+      "towns": [
+       "dragon.js:114"
+      ]
+     },
+     {
+      "id": "chainbreak_axe",
+      "name": "鉄鎖破りの斧",
+      "price": 2900,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "armor",
+    "shape": "armor:light",
+    "cls": "armor_light",
+    "drawn": 26,
+    "not": 0,
+    "items": [
+     "cloth",
+     "leather_armor",
+     "scale_armor",
+     "ninja_garb",
+     "sea_coat",
+     "star_cloak",
+     "cloak_volatility",
+     "dune_cloak",
+     "fur_coat",
+     "gambler_cloak",
+     "trader_coat",
+     "surf_armor",
+     "seabreeze_leather",
+     "auditor_coat",
+     "sandstorm_cloak",
+     "stardrift_mail",
+     "b19_bare_face_cloak",
+     "t68_islands_light",
+     "t68_tempus_light",
+     "t68_desert_light",
+     "t68_machine_light",
+     "t68_snow_light",
+     "t68_dark_light",
+     "neon_raincoat",
+     "ashshore_coat",
+     "bu_742_memory_cloak"
+    ],
+    "shop": [
+     {
+      "id": "cloth",
+      "name": "布の服",
+      "price": 50,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "leather_armor",
+      "name": "革の鎧",
+      "price": 220,
+      "towns": [
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "scale_armor",
+      "name": "鱗の鎧",
+      "price": 800,
+      "towns": [
+       "kalion_city",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "ninja_garb",
+      "name": "忍び装束",
+      "price": 1500,
+      "towns": [
+       "kalion_city",
+       "sentra_capital",
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "sea_coat",
+      "name": "航海士のコート",
+      "price": 1700,
+      "towns": [
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "star_cloak",
+      "name": "星のマント",
+      "price": 5200,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "dune_cloak",
+      "name": "砂避けのマント",
+      "price": 2400,
+      "towns": [
+       "sahar_city"
+      ]
+     },
+     {
+      "id": "fur_coat",
+      "name": "毛皮のコート",
+      "price": 2800,
+      "towns": [
+       "ciel_port",
+       "frost_town"
+      ]
+     },
+     {
+      "id": "auditor_coat",
+      "name": "監査官の上着",
+      "price": 2600,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "armor",
+    "shape": "armor:heavy",
+    "cls": "armor_heavy",
+    "drawn": 29,
+    "not": 0,
+    "items": [
+     "chain_mail",
+     "iron_armor",
+     "knight_armor",
+     "rune_mail",
+     "armor_risk",
+     "armor_patience",
+     "dragon_mail",
+     "oath_mail",
+     "legend_gambler_armor",
+     "copperwall_armor",
+     "ashiron_plate",
+     "prob_armor",
+     "federal_plate",
+     "deepsea_armor",
+     "final_plate",
+     "b19_bronze_desire_mail",
+     "t68_islands_heavy",
+     "t68_tempus_heavy",
+     "t68_desert_heavy",
+     "t68_machine_heavy",
+     "t68_snow_heavy",
+     "t68_dragon_heavy",
+     "t68_dark_heavy",
+     "spacetime_armor",
+     "coral_mail",
+     "bu_greed_crystal_mail",
+     "bu_core_barrier_mail",
+     "bu_magma_warden_mail",
+     "bu_archive_backup_mail"
+    ],
+    "shop": [
+     {
+      "id": "chain_mail",
+      "name": "鎖帷子",
+      "price": 600,
+      "towns": [
+       "kalion_city",
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "iron_armor",
+      "name": "鉄の鎧",
+      "price": 1600,
+      "towns": [
+       "kalion_city",
+       "sentra_capital"
+      ]
+     },
+     {
+      "id": "knight_armor",
+      "name": "騎士の鎧",
+      "price": 3800,
+      "towns": [
+       "sahar_city",
+       "ignas_town",
+       "kalion_city",
+       "sentra_capital",
+       "magicka_city",
+       "ciel_port",
+       "frost_town",
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "rune_mail",
+      "name": "ルーンメイル",
+      "price": 6000,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "dragon_mail",
+      "name": "竜鱗の鎧",
+      "price": 6800,
+      "towns": [
+       "ignas_town",
+       "region78-orbis.js:87"
+      ]
+     },
+     {
+      "id": "federal_plate",
+      "name": "連邦重甲",
+      "price": 3900,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "shield",
+    "shape": "shield:shield",
+    "cls": "shield",
+    "drawn": 27,
+    "not": 0,
+    "items": [
+     "wooden_shield",
+     "iron_shield",
+     "knight_shield",
+     "stoploss_shield",
+     "aegis_shield",
+     "shield_risk",
+     "golden_shield",
+     "dow_buckler",
+     "pullback_shield",
+     "ironcastle_shield",
+     "mana_barrier_shield",
+     "doom_guard_shield",
+     "td_mirror_buckler",
+     "b19_unsmiling_aegis",
+     "t68_islands_shield",
+     "t68_tempus_shield",
+     "t68_desert_shield",
+     "t68_machine_shield",
+     "t68_snow_shield",
+     "t68_dragon_shield",
+     "t68_dark_shield",
+     "ancient_shield",
+     "orbit_shield",
+     "bu_ledger_shield",
+     "bu_dorek_bastion",
+     "bu_fear_break_shield",
+     "bu_signal_shield"
+    ],
+    "shop": [
+     {
+      "id": "wooden_shield",
+      "name": "木の盾",
+      "price": 90,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "iron_shield",
+      "name": "鉄の盾",
+      "price": 380,
+      "towns": [
+       "kalion_city",
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "knight_shield",
+      "name": "騎士の盾",
+      "price": 1200,
+      "towns": [
+       "sahar_city",
+       "kalion_city",
+       "sentra_capital",
+       "frost_town",
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "aegis_shield",
+      "name": "イージスの盾",
+      "price": 5500,
+      "towns": [
+       "ignas_town",
+       "dark_camp",
+       "magicka_city",
+       "region78-orbis.js:87"
+      ]
+     },
+     {
+      "id": "pullback_shield",
+      "name": "押し目の盾",
+      "price": 2000,
+      "towns": [
+       "tradia"
+      ]
+     },
+     {
+      "id": "orbit_shield",
+      "name": "軌道の盾",
+      "price": 7200,
+      "towns": [
+       "region78-orbis.js:87"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "head",
+    "shape": "head:helm",
+    "cls": "head_helm",
+    "drawn": 19,
+    "not": 0,
+    "items": [
+     "iron_helm",
+     "knight_helm",
+     "star_helm",
+     "helm_timeframe",
+     "dragon_helm",
+     "mentor_crown",
+     "smoked_helm",
+     "seachart_helm",
+     "math_helm",
+     "td_dow_crown",
+     "b19_rate_gauge_helm",
+     "t68_islands_helm",
+     "t68_desert_helm",
+     "t68_machine_helm",
+     "t68_snow_helm",
+     "t68_dragon_helm",
+     "t68_dark_helm",
+     "bu_anchor_gravity_helm",
+     "bu_mine_captain_helm"
+    ],
+    "shop": [
+     {
+      "id": "iron_helm",
+      "name": "鉄の兜",
+      "price": 300,
+      "towns": [
+       "kalion_city",
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "knight_helm",
+      "name": "騎士の兜",
+      "price": 900,
+      "towns": [
+       "sahar_city",
+       "kalion_city",
+       "sentra_capital",
+       "ciel_port",
+       "frost_town",
+       "tempus_city",
+       "node_city",
+       "tradia"
+      ]
+     },
+     {
+      "id": "star_helm",
+      "name": "星の兜",
+      "price": 3500,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "helm_timeframe",
+      "name": "時間軸の兜",
+      "price": 3000,
+      "towns": [
+       "tempus_city"
+      ]
+     },
+     {
+      "id": "dragon_helm",
+      "name": "竜の兜",
+      "price": 3400,
+      "towns": [
+       "ignas_town"
+      ]
+     }
+    ]
+   }
+  ],
+  "mina": [
+   {
+    "slot": "weapon",
+    "shape": "weapon:sword",
+    "cls": "weapon_sword",
+    "drawn": 31,
+    "not": 0,
+    "items": [
+     "wooden_sword",
+     "copper_sword",
+     "iron_sword",
+     "steel_sword",
+     "knight_sword",
+     "wave_sword",
+     "rune_blade",
+     "dow_greatsword",
+     "dow_greatsword_2",
+     "scimitar",
+     "ryumyaku_blade",
+     "captain_saber",
+     "prob_sword",
+     "fate_blade",
+     "yang_sword",
+     "yin_sword",
+     "resistance_blade",
+     "equilibrium_sword",
+     "td_zeno_blade",
+     "b19_seal_justice_sword",
+     "b19_crossroads_blade",
+     "t68_islands_sword",
+     "t68_tempus_sword",
+     "t68_desert_sword",
+     "t68_machine_sword",
+     "t68_dragon_sword",
+     "t68_dark_sword",
+     "archeion_blade",
+     "azure_sword",
+     "bu_valen_oathblade",
+     "bu_open_future_blade"
+    ],
+    "shop": [
+     {
+      "id": "wooden_sword",
+      "name": "木の剣",
+      "price": 60,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "copper_sword",
+      "name": "銅の剣",
+      "price": 180,
+      "towns": [
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "iron_sword",
+      "name": "鉄の剣",
+      "price": 520,
+      "towns": [
+       "kalion_city",
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "steel_sword",
+      "name": "鋼の剣",
+      "price": 1400,
+      "towns": [
+       "kalion_city"
+      ]
+     },
+     {
+      "id": "knight_sword",
+      "name": "騎士の剣",
+      "price": 3200,
+      "towns": [
+       "islands.js:103",
+       "kalion_city",
+       "magicka_city",
+       "tempus_city",
+       "tempus.js:294",
+       "tradia"
+      ]
+     },
+     {
+      "id": "rune_blade",
+      "name": "ルーンブレード",
+      "price": 6000,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "scimitar",
+      "name": "砂漠の曲刀",
+      "price": 3400,
+      "towns": [
+       "sahar_city"
+      ]
+     },
+     {
+      "id": "yin_sword",
+      "name": "陰線の剣",
+      "price": 2600,
+      "towns": [
+       "tradia"
+      ]
+     },
+     {
+      "id": "resistance_blade",
+      "name": "レジスタンスブレード",
+      "price": 4200,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "weapon",
+    "shape": "weapon:dagger",
+    "cls": "weapon_dagger",
+    "drawn": 20,
+    "not": 0,
+    "items": [
+     "dagger",
+     "bronze_dagger",
+     "assassin_dagger",
+     "tide_dagger",
+     "void_dagger",
+     "macd_twin",
+     "stoploss_dagger",
+     "macd_twin_2",
+     "stoploss_dagger_2",
+     "pinbar_dagger",
+     "breakout_dagger",
+     "contrarian_blade",
+     "silent_knife",
+     "td_scalper_knife",
+     "b19_present_jewel_blade",
+     "b19_two_faced_dagger",
+     "t68_islands_dagger",
+     "t68_tempus_dagger",
+     "t68_machine_dagger",
+     "t68_dark_dagger"
+    ],
+    "shop": [
+     {
+      "id": "dagger",
+      "name": "短剣",
+      "price": 70,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "bronze_dagger",
+      "name": "青銅のナイフ",
+      "price": 220,
+      "towns": [
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "assassin_dagger",
+      "name": "暗殺者の短剣",
+      "price": 1100,
+      "towns": [
+       "islands.js:103",
+       "kalion_city",
+       "tempus_city",
+       "tempus.js:294"
+      ]
+     },
+     {
+      "id": "tide_dagger",
+      "name": "潮目の短剣",
+      "price": 1800,
+      "towns": [
+       "islands.js:103",
+       "tempus_city"
+      ]
+     },
+     {
+      "id": "void_dagger",
+      "name": "虚無の短剣",
+      "price": 5000,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "macd_twin",
+      "name": "MACD双剣",
+      "price": 4200,
+      "towns": [
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "stoploss_dagger",
+      "name": "損切りの短剣",
+      "price": 1500,
+      "towns": [
+       "sidequests.js:65"
+      ]
+     },
+     {
+      "id": "breakout_dagger",
+      "name": "ブレイクアウトダガー",
+      "price": 2200,
+      "towns": [
+       "tradia"
+      ]
+     },
+     {
+      "id": "contrarian_blade",
+      "name": "逆張りの刃",
+      "price": 3900,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "weapon",
+    "shape": "weapon:bow",
+    "cls": "weapon_bow",
+    "drawn": 26,
+    "not": 0,
+    "items": [
+     "short_bow",
+     "hunter_bow",
+     "long_bow",
+     "survey_bow",
+     "gear_bow",
+     "star_bow",
+     "rci_bow",
+     "rci_bow_2",
+     "caravan_bow",
+     "zero_bow",
+     "breakconfirm_bow",
+     "range_bow",
+     "prob_hunt_bow",
+     "azure_longbow",
+     "td_swing_longbow",
+     "b19_amber_memory_bow",
+     "t68_islands_bow",
+     "t68_tempus_bow",
+     "t68_desert_bow",
+     "t68_machine_bow",
+     "t68_snow_bow",
+     "t68_dark_bow",
+     "orbit_bow",
+     "bu_zaid_sand_bow",
+     "bu_drone_link_bow",
+     "bu_orbis_orbit_bow"
+    ],
+    "shop": [
+     {
+      "id": "short_bow",
+      "name": "短弓",
+      "price": 150,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "hunter_bow",
+      "name": "狩人の弓",
+      "price": 480,
+      "towns": [
+       "dow_village"
+      ]
+     },
+     {
+      "id": "long_bow",
+      "name": "長弓",
+      "price": 1300,
+      "towns": [
+       "islands.js:103",
+       "kalion_city",
+       "tempus_city",
+       "tempus.js:294"
+      ]
+     },
+     {
+      "id": "survey_bow",
+      "name": "測量士の弓",
+      "price": 2000,
+      "towns": [
+       "islands.js:103",
+       "ciel_port",
+       "frost_town",
+       "tempus_city",
+       "tempus.js:294"
+      ]
+     },
+     {
+      "id": "gear_bow",
+      "name": "機巧弓",
+      "price": 2600,
+      "towns": [
+       "magicka_city",
+       "frost_town",
+       "tempus.js:294"
+      ]
+     },
+     {
+      "id": "star_bow",
+      "name": "星見の弓",
+      "price": 5500,
+      "towns": [
+       "dragon.js:114",
+       "dark_camp"
+      ]
+     },
+     {
+      "id": "caravan_bow",
+      "name": "隊商の弓",
+      "price": 2800,
+      "towns": [
+       "sahar_city"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "armor",
+    "shape": "armor:light",
+    "cls": "armor_light",
+    "drawn": 26,
+    "not": 0,
+    "items": [
+     "cloth",
+     "leather_armor",
+     "scale_armor",
+     "ninja_garb",
+     "sea_coat",
+     "star_cloak",
+     "cloak_volatility",
+     "dune_cloak",
+     "fur_coat",
+     "gambler_cloak",
+     "trader_coat",
+     "surf_armor",
+     "seabreeze_leather",
+     "auditor_coat",
+     "sandstorm_cloak",
+     "stardrift_mail",
+     "b19_bare_face_cloak",
+     "t68_islands_light",
+     "t68_tempus_light",
+     "t68_desert_light",
+     "t68_machine_light",
+     "t68_snow_light",
+     "t68_dark_light",
+     "neon_raincoat",
+     "ashshore_coat",
+     "bu_742_memory_cloak"
+    ],
+    "shop": [
+     {
+      "id": "cloth",
+      "name": "布の服",
+      "price": 50,
+      "towns": [
+       "rivel_town"
+      ]
+     },
+     {
+      "id": "leather_armor",
+      "name": "革の鎧",
+      "price": 220,
+      "towns": [
+       "rivel_town",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "scale_armor",
+      "name": "鱗の鎧",
+      "price": 800,
+      "towns": [
+       "kalion_city",
+       "dow_village"
+      ]
+     },
+     {
+      "id": "ninja_garb",
+      "name": "忍び装束",
+      "price": 1500,
+      "towns": [
+       "kalion_city",
+       "sentra_capital",
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "sea_coat",
+      "name": "航海士のコート",
+      "price": 1700,
+      "towns": [
+       "tempus_city",
+       "node_city"
+      ]
+     },
+     {
+      "id": "star_cloak",
+      "name": "星のマント",
+      "price": 5200,
+      "towns": [
+       "dark_camp",
+       "magicka_city"
+      ]
+     },
+     {
+      "id": "dune_cloak",
+      "name": "砂避けのマント",
+      "price": 2400,
+      "towns": [
+       "sahar_city"
+      ]
+     },
+     {
+      "id": "fur_coat",
+      "name": "毛皮のコート",
+      "price": 2800,
+      "towns": [
+       "ciel_port",
+       "frost_town"
+      ]
+     },
+     {
+      "id": "auditor_coat",
+      "name": "監査官の上着",
+      "price": 2600,
+      "towns": [
+       "tradia"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "head",
+    "shape": "head:hat/cap",
+    "cls": "head_cap",
+    "drawn": 9,
+    "not": 0,
+    "items": [
+     "leather_cap",
+     "hilo_hat",
+     "desert_star_hat",
+     "t68_islands_hat",
+     "t68_tempus_hat",
+     "t68_desert_hat",
+     "t68_machine_hat",
+     "t68_dragon_hat",
+     "t68_dark_hat"
+    ],
+    "shop": [
+     {
+      "id": "leather_cap",
+      "name": "革の帽子",
+      "price": 60,
+      "towns": [
+       "rivel_town"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "head",
+    "shape": "head:hat/feather",
+    "cls": "head_cap",
+    "drawn": 1,
+    "not": 0,
+    "items": [
+     "feather_hat"
+    ],
+    "shop": [
+     {
+      "id": "feather_hat",
+      "name": "羽根帽子",
+      "price": 240,
+      "towns": [
+       "rivel_town",
+       "dow_village"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "head",
+    "shape": "head:hat/witch",
+    "cls": "head_hat",
+    "drawn": 3,
+    "not": 0,
+    "items": [
+     "wizard_hat",
+     "arcane_hat",
+     "td_rci_hat"
+    ],
+    "shop": [
+     {
+      "id": "wizard_hat",
+      "name": "魔法使いの帽子",
+      "price": 500,
+      "towns": [
+       "kalion_city",
+       "sentra_capital",
+       "frost_town",
+       "tempus_city",
+       "node_city",
+       "tradia"
+      ]
+     },
+     {
+      "id": "arcane_hat",
+      "name": "魔導帽",
+      "price": 3200,
+      "towns": [
+       "ignas_town",
+       "dark_camp",
+       "magicka_city",
+       "region78-orbis.js:87"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "head",
+    "shape": "head:hat/turban",
+    "cls": "head_cap",
+    "drawn": 1,
+    "not": 0,
+    "items": [
+     "sand_turban"
+    ],
+    "shop": [
+     {
+      "id": "sand_turban",
+      "name": "砂漠のターバン",
+      "price": 1400,
+      "towns": [
+       "sahar_city"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": "head",
+    "shape": "head:hat/hood",
+    "cls": "head_cap",
+    "drawn": 1,
+    "not": 0,
+    "items": [
+     "icecrystal_hood"
+    ],
+    "shop": []
+   },
+   {
+    "slot": "head",
+    "shape": "head:hat/crown",
+    "cls": "head_circlet",
+    "drawn": 1,
+    "not": 0,
+    "items": [
+     "bu_memory_keeper_helm"
+    ],
+    "shop": []
+   },
+   {
+    "slot": "head",
+    "shape": "head:hat/bicorne",
+    "cls": "head_cap",
+    "drawn": 1,
+    "not": 0,
+    "items": [
+     "bu_gull_admiral_hat"
+    ],
+    "shop": []
+   },
+   {
+    "slot": "head",
+    "shape": "head:hat/circlet",
+    "cls": "head_circlet",
+    "drawn": 1,
+    "not": 0,
+    "items": [
+     "bu_control_seal_circlet"
+    ],
+    "shop": []
+   }
+  ]
+ }
+}

@@ -190,7 +190,7 @@
     def.events.push({ x: 9, y: 4, type: 'script', solid: true, run: async function (c) { var d = D();
       if (d.flags[nextFlag]) { await c.msg(['【' + title + '】封印は解かれている。']); return; }
       await c.msg(['【' + title + '】'].concat(text));
-      var r = await c.battle(foes, { boss: true }); if (r === 'lost') { await root.World.gameOver(); return; } if (r !== 'won') return;
+      var r = await c.battle(foes, { boss: true, bossRewardKey: 'enc_castle_seal_' + n }); if (r === 'lost') { await root.World.gameOver(); return; } if (r !== 'won') return;   // v8.7 封印の戦い（イベントの中ボス）
       d.flags[nextFlag] = true; root.World.applyState(root.World.map); await c.msg(['封印が解けた。上の階への階段が光っている。（封印 ' + ['castle_seal_1', 'castle_seal_2', 'castle_seal_3'].filter(function (f) { return d.flags[f]; }).length + '/3）']);
       if (n === 1) await c.remark('gald', ['「全部つぎ込め」……鉱山でも、同じ声を聞いた。', '欲しいものは、自分の手で運べる分だけでいい。'], 'gald_remark_seal1');
       if (n === 2) await c.remark('mina', ['「損切りしたら負けが確定する」……父さんは、確定させて、残る方を選んだ。', '確定させる勇気、か。'], 'mina_remark_seal2');
@@ -287,12 +287,18 @@
     var EP = { lina: 'リーナはヴェルムに診療所を開いた。薬の配り方は、町の会議で決める。', kyle: 'カイルは騎士団に戻らず、旅の剣士として、誓いを立てたい者に剣を教えている。', mina: 'ミナは海底都市エルミナの記憶の図書館の司書になった。宝箱の代わりに、記録の箱を開けている。', seris: 'セリスはマクディアの学院で教えている。最初の授業は「止める勇気と、作る勇気」。', gald: 'ガルドはヴェルムで、元・坑夫たちと運送屋を始めた。鎖は一本もない。', lucia: 'ルシアはポヨ村の修行場で、師匠ハケイの隣に立っている。', elna: 'エルナは各地の帳簿を監査して回っている。どの帳簿も、名前から書かせる。', ord: 'オルドは前線基地に残り、荒野から帰ってくる者たちを迎えている。', nagi: 'ナギは海と空の航路図を一枚にまとめた。誰でも写せるように。', iris: 'イーリスは灰灯島の地図を描き直している。失ったものと、見つけたもの、両方を。', sophia: 'ソフィアは鐘都で「未来の読み方」を教えている。最後の言葉はいつも同じ。「でも、決めるのはあなた」。', io: 'イオはゼロメアの居住区会議の書記になった。自分の意見も、たまに書く。', ganes: 'ガネスはヴェルムの工場に残り、弟ティモの名を刻んだ作業台を使い続けている。若い工匠には、まず「止める勇気」を教える。', aster: 'アステルは忘却の雪原に戻り、精霊の名を呼ぶ祭りを始めた。フロストの子どもたちは、毎年ひとつずつ精霊の名前を覚えていく。' };
     var ce = Object.keys(EP).filter(function (id) { return d.companions[id]; }).map(function (id) { return EP[id]; });
     if (ce.length) await c.msg(['——仲間たちの、それから——'].concat(ce));
+    var bl = root.Bonds && root.Bonds.epilogueLines ? root.Bonds.epilogueLines() : []; if (bl.length) await c.msg(['——旅のあいだに、分け合ったもの——'].concat(bl));   // v9.4 仲間の絆：変化を見届けた仲間との思い出（見ていなければ出ない）
     await c.msg(['すべての問題がなくなったわけではない。', 'それでも、人々は未来を選べるようになった。']);
+    // v6.9 アサナ村の帰郷（A・B どちらでも）：復興した村 → 両親の墓 → 仲間 → ポヨ村（js/data/story3121.js）
+    if (root.Story3121 && root.Story3121.homecoming) await root.Story3121.homecoming(c, ending);
     // ポヨ村へ帰る
     root.World.enterMap('poyo_elder_house', 5, 5, 'up');
+    if (root.Story3121 && root.Story3121.afterHomecoming) await root.Story3121.afterHomecoming();
     await c.say('村長モチゾウ', ['……おお、帰ったか。ずいぶん遠くまで行っておったようじゃな。', '世界を、救ったのか？']);
     await c.say(d.hero.name, ['いいえ。', 'みんなが、自分の世界を守れるようになっただけです。']);
-    await c.say('村長モチゾウ', ['……そうか。それが一番、難しいことじゃよ。', 'さあ、修行場へ顔を出してやれ。ハケイが待っておる。']);
+    await c.say('村長モチゾウ', ['……そうか。それが一番、難しいことじゃよ。', 'よく頑張ったな。', '……おかえり。']);
+    await c.say(d.hero.name, ['ただいま。']);
+    await c.say('村長モチゾウ', ['さあ、修行場へ顔を出してやれ。ハケイが待っておる。']);
     f.game_cleared = true; d.clearedAt = Date.now();
     await c.questComplete('main_16');
     await c.msg(['〜 もちぽよFXクエスト　波形の勇者と相場の魔王　おしまい 〜', 'クリアデータを記録しました。このまま冒険を続けられます（行っていない町、石碑、サブクエスト、トレード修行）。', 'このゲームのチャートはすべて学習用の人工データです。ゲームで学んだ判断の型は、実際の相場で勝つことを保証するものではありません。損切りと資金管理を忘れずに。']);

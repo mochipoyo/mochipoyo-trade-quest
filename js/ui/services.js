@@ -17,7 +17,9 @@
     return parts.join(' ');
   }
   // 装備品の比較情報（パーティー各員の装備可否と性能差）
-  function compareInfo(it) {
+  // v9.5 opts.art：詳細欄の左に大きい絵（買う画面など）。どうぐの詳細（Menu.itemDetail）は自分で絵を出すので付けない
+  function compareInfo(it, opts) {
+    if (opts && opts.art && root.ItemIcons) return '<div class="ia-pair">' + root.ItemIcons.detailHtml(it.id) + '<div class="ia-text"><div class="it-name">' + esc(it.name) + '</div>' + compareInfo(it) + '</div></div>';
     if (it.cat !== 'weapon' && it.cat !== 'armor') return '<div class="muted">' + esc(it.desc || '') + '</div>';
     var slot = Actors.slotOf(it.id);
     var rows = State.partyActors().map(function (a) {
@@ -42,6 +44,7 @@
     var extra = kind === 'item' && root.SHOP_EXTRAS && World.map ? root.SHOP_EXTRAS[World.map.id] : null;
     if (extra) stock = stock.concat(extra.filter(function (id) { return ITEMS[id] && stock.indexOf(id) < 0; }));
     stock = Services.addedStock(stock);   // v6.4 新しい装備・道具（js/data/gear64.js の SHOP_ADD。物語の進み具合で並ぶ）
+    if ((kind === 'weapon' || kind === 'armor') && root.ShopTier76 && World.map) stock = root.ShopTier76.filter(stock, World.map.id);   // v7.6 前の地域の弱い装備は並べない（js/rpg/shoptier76.js）
     while (true) {
       var a = await Win.choice('いらっしゃい。何をする？（所持金 ' + d.gold + 'G）', ['買う', '売る', 'やめる']);
       if (a === 2 || a === -1) { await Win.message(['またどうぞ。']); return; }
@@ -51,8 +54,8 @@
   async function buyLoop(stock) {
     var d = State.data;
     while (true) {
-      var items = stock.map(function (id) { var it = ITEMS[id]; return { label: it.name, right: priceFor(it, true) + 'G', disabled: d.gold < priceFor(it, true), sub: (d.inventory[id] ? '所持' + d.inventory[id] + ' ' : '') + statLine(it) }; });
-      var i = await Win.list(items, { title: '買う（所持金 ' + d.gold + 'G）', info: function (k) { return compareInfo(ITEMS[stock[k]]); } });
+      var items = stock.map(function (id) { var it = ITEMS[id]; return { label: it.name, right: priceFor(it, true) + 'G', disabled: d.gold < priceFor(it, true), sub: (d.inventory[id] ? '所持' + d.inventory[id] + ' ' : '') + statLine(it), itemId: id }; });
+      var i = await Win.list(items, { title: '買う（所持金 ' + d.gold + 'G）', okLabel: '買う', info: function (k) { return compareInfo(ITEMS[stock[k]], { art: true }); } });
       if (i < 0) return;
       var it = ITEMS[stock[i]]; var p = priceFor(it, true);
       var maxQty = Math.min(9, Math.floor(d.gold / p));
@@ -82,9 +85,9 @@
   async function sellLoop() {
     var d = State.data;
     while (true) {
-      var ids = Object.keys(d.inventory).filter(function (id) { return ITEMS[id] && ITEMS[id].price > 0; });
+      var ids = Object.keys(d.inventory).filter(function (id) { return ITEMS[id] && ITEMS[id].price > 0 && !(root.BossGear && root.BossGear.locked(id)); });   // v8.7 ボス固有装備は売れない（値段 0 だけに頼らない）
       if (!ids.length) { await Win.message(['売れるものを持っていない。']); return; }
-      var items = ids.map(function (id) { var it = ITEMS[id]; return { label: it.name + ' ×' + d.inventory[id], right: priceFor(it, false) + 'G', sub: it.desc || statLine(it) }; });
+      var items = ids.map(function (id) { var it = ITEMS[id]; return { label: it.name + ' ×' + d.inventory[id], right: priceFor(it, false) + 'G', sub: it.desc || statLine(it), itemId: id }; });
       var i = await Win.list(items, { title: '売る（所持金 ' + d.gold + 'G）' });
       if (i < 0) return;
       var it = ITEMS[ids[i]]; var p = priceFor(it, false);
@@ -112,6 +115,7 @@
     World.updateHud();
     await Win.message(['おはよう！ ぐっすり眠れたかい？ HPとMPが回復した。', '（戦闘不能の仲間は教会で治してもらおう）']);
     State.autosave();
+    if (root.BondsUI) await root.BondsUI.afterInn();   // v9.4 新しい話がある仲間がいれば、小さな知らせ（v9.4.1 トーストだけ。選択の窓は出さない）
   };
 
   /* ---------- 教会 ---------- */
@@ -144,7 +148,8 @@
       var ids = Object.keys(d.companions);
       if (!ids.length) { await Win.message(['酒場へようこそ。仲間ができたら、ここで編成を変えられるよ。']); return; }
       var items = ['hero'].concat(ids).map(function (id) { var a = State.actor(id); var inP = d.party.indexOf(id) >= 0; return { label: (inP ? '● ' : '○ ') + a.name, right: JOBS[a.job].name + ' Lv' + a.level, sub: inP ? '戦闘メンバー' : '待機中', disabled: id === 'hero' }; });
-      var i = await Win.list(items, { title: 'パーティー編成（最大4人）', info: function (k) { var id = ['hero'].concat(ids)[k]; var c = COMPANIONS[id]; var pt = root.Assets ? root.Assets.portraitTagFor(State.actor(id), 'portrait info-portrait', 120) : ''; return pt + (c ? '<div class="muted">' + esc(c.bio) + '</div><div class="muted small">' + esc(c.background) + '</div>' : '<div class="muted">主人公は外せない</div>'); } });
+      var i = await Win.list(items, { title: 'パーティー編成（最大4人）', tools: root.BondsUI ? [{ id: 'talk', label: '仲間と話す' }] : undefined, info: function (k) { var id = ['hero'].concat(ids)[k]; var c = COMPANIONS[id]; var pt = root.Assets ? root.Assets.portraitTagFor(State.actor(id), 'portrait info-portrait', 120) : ''; return pt + (c ? '<div class="muted">' + esc(c.bio) + '</div><div class="muted small">' + esc(c.background) + '</div>' : '<div class="muted">主人公は外せない</div>'); } });
+      if (i && typeof i === 'object' && i.tool === 'talk') { await root.BondsUI.talk({}); continue; }   // v9.4 仲間の絆：酒場で仲間と話す
       if (i < 0) return;
       var id = ['hero'].concat(ids)[i];
       if (d.party.indexOf(id) >= 0) { if (d.party.length <= 1) continue; d.party.splice(d.party.indexOf(id), 1); await Win.message([State.actor(id).name + 'は待機メンバーになった。']); }
@@ -163,6 +168,21 @@
       else return;
     }
   };
+  // v9.8.7 転職のプレビュー：職業の一覧で、本人が転職したあとの姿（メニュー正面と同じ外見の合成）と、転職で外れる装備の名前を出す
+  //   見るだけ：本人の職業・装備・持ち物は書き換えない（外れる装備は、転職の処理 Actors.changeJob と同じ「その職業で装備できるか」で決める）
+  //   外見を職業で描き分けられる人物・職業（主人公の戦士・狩人・盗賊）だけ。ほかは今までどおり職業の絵
+  Services.jobPreview = function (actor, job) {
+    var EA = root.EquipmentAppearance; if (!EA || !EA.jobLook || !EA.jobLook(actor, job) || !EA.supports(actor, EA.menuView(actor))) return null;
+    var as = { job: job, equip: {} }; var te = {}, off = [], keep = [];
+    Object.keys(actor.equip).forEach(function (slot) { var id = actor.equip[slot]; if (!id) return; if (Actors.canEquip(as, id)) keep.push(id); else { te[slot] = null; off.push(id); } });
+    var nm = function (ids) { return ids.map(function (id) { return esc(ITEMS[id] ? ITEMS[id].name : id); }).join('・'); };
+    var html = '<div class="job-prev eq-try" data-job="' + esc(job) + '" data-off="' + esc(off.join(',')) + '" data-keep="' + esc(keep.join(',')) + '">' +
+      EA.hostHtml(actor.id, root.Assets ? root.Assets.portraitTagFor(actor, 'portrait eq-try-img', 140) : '', { view: 'menu', equip: te, job: job, cls: 'eq-try-fig' }) +
+      '<div class="job-prev-cap muted small">転職後の姿</div></div>' +
+      (off.length ? '<div class="job-off">転職すると外れる装備：<b>' + nm(off) + '</b>（持ち物に戻る）</div>' : '') +
+      (keep.length ? '<div class="job-keep muted small">そのまま使える装備：' + nm(keep) + '</div>' : (off.length ? '' : '<div class="job-keep muted small">いまは何も装備していない</div>'));
+    return { html: html, off: off, keep: keep, equip: te };
+  };
   Services.jobChange = async function () {
     var d = State.data; var party = ['hero'].concat(Object.keys(d.companions)).map(State.actor);
     var pi = await Win.choice('誰が転職する？', party.map(function (a) { return a.name + '（' + JOBS[a.job].name + ' Lv' + a.level + '）'; }).concat(['やめる']));
@@ -170,7 +190,7 @@
     var actor = party[pi];
     var jobs = root.JOB_LIST.filter(function (j) { return j !== actor.job; });
     var items = jobs.map(function (j) { var ok = Actors.jobUnlocked(actor, j, d.flags); return { label: JOBS[j].name, right: ok ? ('Lv' + (actor.jobLevels[j] || 1)) : '条件未達', disabled: !ok, sub: JOBS[j].role }; });
-    var ji = await Win.list(items, { title: actor.name + 'の転職先', info: function (k) { var j = JOBS[jobs[k]]; var u = j.unlock; return (root.Assets ? root.Assets.portraitTag('hero_' + jobs[k], 'portrait info-portrait', 120) : '') + '<div>' + esc(j.desc) + '</div><div class="muted small">固有：' + esc(j.trait) + '</div><div class="muted small">武器：' + j.weapons.join('/') + '</div>' + (u ? '<div class="muted small">条件：' + (u.jobsAny ? u.jobsAny.map(function (x) { return JOBS[x].name; }).join('か') + 'でLv' + u.level : (u.flag ? '修行場で「' + (u.flag === 'learned_dow' ? 'ダウ理論' : '資金管理') + '」を修了しLv' + u.level : 'Lv' + u.level)) + '</div>' : ''); } });
+    var ji = await Win.list(items, { title: actor.name + 'の転職先', okLabel: 'この職業にする', cls: 'job-list', info: function (k) { var j = JOBS[jobs[k]]; var u = j.unlock; var pv = Services.jobPreview(actor, jobs[k]); return (pv ? pv.html : (root.Assets ? root.Assets.portraitTag('hero_' + jobs[k], 'portrait info-portrait', 120) : '')) + '<div>' + esc(j.desc) + '</div><div class="muted small">固有：' + esc(j.trait) + '</div><div class="muted small">武器：' + j.weapons.join('/') + '</div>' + (u ? '<div class="muted small">条件：' + (u.jobsAny ? u.jobsAny.map(function (x) { return JOBS[x].name; }).join('か') + 'でLv' + u.level : (u.flag ? '修行場で「' + (u.flag === 'learned_dow' ? 'ダウ理論' : '資金管理') + '」を修了しLv' + u.level : 'Lv' + u.level)) + '</div>' : ''); } });
     if (ji < 0) return;
     var job = jobs[ji]; var cost = 100 * actor.level;
     var c = await Win.choice(JOBS[job].name + 'に転職する？（費用' + cost + 'G。レベルは' + (actor.jobLevels[job] || 1) + 'から）', ['転職する', 'やめる']);
@@ -186,7 +206,7 @@
     var d = State.data;
     var ids = Object.keys(QUESTS).filter(function (id) { var q = QUESTS[id]; return !(q.future || q.companion) || d.quests[id]; });   // 未実装の章・仲間専用クエストは受注前は掲示しない
     var items = ids.map(function (id) { var q = QUESTS[id]; var st = d.quests[id]; var locked = !root.Growth.questAvailable(q); var tag = locked ? 'ランク' + root.RANK_UNLOCKS[q.rank].letter + 'で解放' : !st ? '未受注' : st.state === 'done' ? '達成' : '進行中'; var prog = st && st.state === 'active' ? '（' + Events.questProgress(id) + '）' : ''; return { label: (q.main ? '【メイン】' : q.master ? '【師匠】' : '【サブ】') + q.title, right: tag + prog, sub: q.desc, cls: st && st.state === 'done' ? 'done' : '', disabled: locked }; });
-    var i = await Win.list(items, { title: 'クエスト掲示板', info: function (k) { var q = QUESTS[ids[k]]; var r = q.reward || {}; return '<div class="muted small">報酬：' + [r.exp ? '経験値' + r.exp : '', r.gold ? r.gold + 'G' : '', r.item ? ITEMS[r.item].name : ''].filter(Boolean).join('・') + '</div>'; } });
+    var i = await Win.list(items, { title: 'クエスト掲示板', okLabel: '選ぶ', info: function (k) { var q = QUESTS[ids[k]]; var r = q.reward || {}; return '<div class="muted small">報酬：' + [r.exp ? '経験値' + r.exp : '', r.gold ? r.gold + 'G' : '', r.item ? ITEMS[r.item].name : ''].filter(Boolean).join('・') + '</div>'; } });
     if (i < 0) return;
     var id = ids[i]; var q = QUESTS[id];
     if (!d.quests[id] && !q.main) { var a = await Win.choice('「' + q.title + '」を受注する？', ['受注する', 'やめる']); if (a === 0) { Events.questStart(id); await Win.message(['クエストを受注した。進行状況はメニューの「クエスト」で確認できる。']); } }

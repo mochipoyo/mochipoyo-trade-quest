@@ -154,7 +154,10 @@
           else return;
         }
       } },
-      { id: 'va_listener', x: 4, y: 6, sprite: 'villager_m', dir: 'down', wander: 1, talk: async function (c) { await c.say('聴講生', ['僕はトレーダー見習いなんだ。統計学の講義で、勝率60%でも負ける手法があるって知って驚いたよ。']); } }
+      { id: 'va_listener', x: 4, y: 6, sprite: 'villager_m', dir: 'down', wander: 1, talk: async function (c) { await c.say('聴講生', ['僕はトレーダー見習いなんだ。統計学の講義で、勝率60%でも負ける手法があるって知って驚いたよ。']);
+        // v9.0 学院からの入口：実習「もちぽよ実践トレード道場」（講師の講義の選択肢は今までどおり）
+        if (root.PracticeUI) { var ao = ['実習「もちぽよ実践トレード道場」を開く']; if (root.PracticeUI.spot) ao.push('実習「思い込みを見抜く」（解説の誤りを探す）'); ao.push('やめる');
+          var a = await c.choice('聴講生「学院では、実践の実習もできるんだ。やってみる？」', ao); if (a === 0) await root.PracticeUI.menu(); else if (root.PracticeUI.spot && a === 1) await root.PracticeUI.spot(); } } }   // v9.1 学習追加 B への入口（任意・報酬なし）
     ] });
   async function debate(c) {
     if (c.flag('acad_o_debate')) { await c.say('アルマ講師', ['討論会の記録は天文観測室のリゲルに渡してある。']); return; }
@@ -244,7 +247,7 @@
       if (c.flag('acad_e_shade')) { await c.msg(['装置は静かに動いている。']); return; }
       if (!c.flag('acad_e_puzzle')) { var ok = await entanglePuzzle(c); if (!ok) return; c.setFlag('acad_e_puzzle', true); }
       await tri(c, 'もつれ測定装置', ['……装置の奥から、黒い影がにじみ出してきた！', ['lore', '学院の装置は、ときどき「観測の余り」を影として吐き出す。']]);
-      var r = await c.battle(['quantum_shade', 'quantum_shade'], { boss: true }); if (r === 'lost') { await gameOver(); return; } if (r !== 'won') return;
+      var r = await c.battle(['quantum_shade', 'quantum_shade'], { boss: true, bossRewardKey: 'enc_quantum_shades' });   // v8.7 イベントの中ボス if (r === 'lost') { await gameOver(); return; } if (r !== 'won') return;
       c.setFlag('acad_e_shade', true); await c.msg(['影は消えた。ハイゼに報告しよう。']);
     } }; }),
     npcs: [

@@ -1,0 +1,84 @@
+{
+ "VIEW": "phone",
+ "PAIR": "knight",
+ "ok": 5,
+ "ng": 0,
+ "steps": [
+  {
+   "ok": true,
+   "m": "カイル：そうび画面の上の立ち絵に合成（base_plain armor_shape_f・{\"w\":68.5,\"h\":84}）"
+  },
+  {
+   "ok": true,
+   "m": "カイル：品の一覧で 鋼の剣 を選ぶと、試着の枠に持った絵（base_plain armor_shape_f weapon_sword・絵 {\"x\":20.8,\"y\":259.5,\"w\":76,\"h\":96}）。確定しなければ装備は変わらない"
+  },
+  {
+   "ok": true,
+   "m": "カズト：そうび画面の上の立ち絵に合成（base_plain armor_shape_f・{\"w\":74,\"h\":84}）"
+  },
+  {
+   "ok": true,
+   "m": "カズト：品の一覧で 戦斧 を選ぶと、試着の枠に持った絵（base_plain armor_shape_f weapon_axe hand・絵 {\"x\":20.8,\"y\":259.5,\"w\":76,\"h\":96}）。確定しなければ装備は変わらない"
+  },
+  {
+   "ok": true,
+   "m": "ページのエラーなし"
+  }
+ ],
+ "rec": {
+  "kyle": {
+   "head": {
+    "parts": "base_plain armor_shape_f",
+    "state": "ok",
+    "rect": {
+     "w": 68.5,
+     "h": 84
+    }
+   },
+   "tryOn": {
+    "state": "ok",
+    "parts": "base_plain armor_shape_f weapon_sword",
+    "rect": {
+     "x": 20.8,
+     "y": 259.5,
+     "w": 76,
+     "h": 96
+    },
+    "box": {
+     "x": 20.8,
+     "y": 259.5,
+     "w": 76,
+     "h": 111.3
+    }
+   },
+   "same": true
+  },
+  "kazuto": {
+   "head": {
+    "parts": "base_plain armor_shape_f",
+    "state": "ok",
+    "rect": {
+     "w": 74,
+     "h": 84
+    }
+   },
+   "tryOn": {
+    "state": "ok",
+    "parts": "base_plain armor_shape_f weapon_axe hand",
+    "rect": {
+     "x": 20.8,
+     "y": 259.5,
+     "w": 76,
+     "h": 96
+    },
+    "box": {
+     "x": 20.8,
+     "y": 259.5,
+     "w": 76,
+     "h": 111.3
+    }
+   },
+   "same": true
+  }
+ }
+}

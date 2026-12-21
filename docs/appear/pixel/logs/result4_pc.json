@@ -1,0 +1,737 @@
+{
+ "VIEW": "pc",
+ "ok": 14,
+ "ng": 0,
+ "steps": [
+  {
+   "ok": true,
+   "m": "準備：4 人編成（hero・kyle・kazuto・lina）。頭の上・武器の先が高い装備（兜・槍・戦斧・杖）を着けた"
+  },
+  {
+   "ok": true,
+   "m": "［2 人がレベルアップ（主人公・リーナ）］詳しい結果の窓（rw-panel result-victory rs-top rs-detail）。仲間の行 4・レベルアップ 2 人"
+  },
+  {
+   "ok": true,
+   "m": "［2 人がレベルアップ（主人公・リーナ）］顔・兜・武器の先（装備の先までの矩形）が窓に重ならない：窓 12〜247px。主人公 上端 325px（すき間 77px・重なり 0%）・カイル 上端 342px（すき間 94px・重なり 0%）・カズト 上端 336px（すき間 89px・重なり 0%）・リーナ 上端 339px（すき間 91px・重なり 0%）"
+  },
+  {
+   "ok": true,
+   "m": "［2 人がレベルアップ（主人公・リーナ）］人物（装備の先まで）が 3D の画面の外へ見切れない（画面 92〜926×8〜550。主人公 307〜400×325〜461・カイル 405〜526×342〜467・カズト 519〜648×336〜468・リーナ 631〜737×339〜461）"
+  },
+  {
+   "ok": true,
+   "m": "［2 人がレベルアップ（主人公・リーナ）］「次へ」が窓と画面の中に見える（207〜238px・高さ 31px。窓の左右 117〜901／画面の幅 1280）"
+  },
+  {
+   "ok": true,
+   "m": "［2 人がレベルアップ（主人公・リーナ）］詳細は欄に全部入る（欄 127px／中身 127px）→ スクロール不要・「つづきあり」の印なし"
+  },
+  {
+   "ok": true,
+   "m": "［2 人がレベルアップ（主人公・リーナ）］「次へ」をクリックすると窓が閉じ、戦闘が終わってフィールドへ戻る"
+  },
+  {
+   "ok": true,
+   "m": "［4 人ともレベルアップ］詳しい結果の窓（rw-panel result-victory rs-top rs-detail）。仲間の行 4・レベルアップ 4 人"
+  },
+  {
+   "ok": true,
+   "m": "［4 人ともレベルアップ］顔・兜・武器の先（装備の先までの矩形）が窓に重ならない：窓 12〜300px。主人公 上端 325px（すき間 25px・重なり 0%）・カイル 上端 342px（すき間 42px・重なり 0%）・カズト 上端 335px（すき間 35px・重なり 0%）・リーナ 上端 339px（すき間 39px・重なり 0%）"
+  },
+  {
+   "ok": true,
+   "m": "［4 人ともレベルアップ］人物（装備の先まで）が 3D の画面の外へ見切れない（画面 92〜926×8〜550。主人公 303〜396×325〜461・カイル 401〜522×342〜467・カズト 516〜645×335〜467・リーナ 629〜734×339〜461）"
+  },
+  {
+   "ok": true,
+   "m": "［4 人ともレベルアップ］「次へ」が窓と画面の中に見える（260〜291px・高さ 31px。窓の左右 117〜901／画面の幅 1280）"
+  },
+  {
+   "ok": true,
+   "m": "［4 人ともレベルアップ］詳細は欄に全部入る（欄 180px／中身 180px）→ スクロール不要・「つづきあり」の印なし"
+  },
+  {
+   "ok": true,
+   "m": "［4 人ともレベルアップ］「次へ」をクリックすると窓が閉じ、戦闘が終わってフィールドへ戻る"
+  },
+  {
+   "ok": true,
+   "m": "ページのエラーなし"
+  }
+ ],
+ "rec": {
+  "two": {
+   "name": "2 人がレベルアップ（主人公・リーナ）",
+   "first": {
+    "cls": "rw-panel result-victory rs-top rs-detail",
+    "top": 12,
+    "bottom": 247,
+    "left": 117,
+    "right": 901,
+    "vw": 1280,
+    "vh": 720,
+    "canvas": {
+     "top": 8,
+     "bottom": 550,
+     "left": 92,
+     "right": 926
+    },
+    "scroll": {
+     "top": 0,
+     "h": 127,
+     "all": 127,
+     "x": 509,
+     "y": 140,
+     "yTop": 76,
+     "yBot": 203
+    },
+    "close": {
+     "x": 509,
+     "y": 223,
+     "top": 207,
+     "bottom": 238,
+     "h": 31,
+     "in": true
+    },
+    "more": false,
+    "hint": false,
+    "ups": 2,
+    "members": 4,
+    "who": {
+     "hero": {
+      "top": 325,
+      "bottom": 461,
+      "left": 307,
+      "right": 400,
+      "covered": 0,
+      "gap": 77,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "kyle": {
+      "top": 342,
+      "bottom": 467,
+      "left": 405,
+      "right": 526,
+      "covered": 0,
+      "gap": 94,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "kazuto": {
+      "top": 336,
+      "bottom": 468,
+      "left": 519,
+      "right": 648,
+      "covered": 0,
+      "gap": 89,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "lina": {
+      "top": 339,
+      "bottom": 461,
+      "left": 631,
+      "right": 737,
+      "covered": 0,
+      "gap": 91,
+      "clip": false,
+      "front": true,
+      "ea": true
+     }
+    }
+   },
+   "wheel": {
+    "cls": "rw-panel result-victory rs-top rs-detail",
+    "top": 12,
+    "bottom": 247,
+    "left": 117,
+    "right": 901,
+    "vw": 1280,
+    "vh": 720,
+    "canvas": {
+     "top": 8,
+     "bottom": 550,
+     "left": 92,
+     "right": 926
+    },
+    "scroll": {
+     "top": 0,
+     "h": 127,
+     "all": 127,
+     "x": 509,
+     "y": 140,
+     "yTop": 76,
+     "yBot": 203
+    },
+    "close": {
+     "x": 509,
+     "y": 223,
+     "top": 207,
+     "bottom": 238,
+     "h": 31,
+     "in": true
+    },
+    "more": false,
+    "hint": false,
+    "ups": 2,
+    "members": 4,
+    "who": {
+     "hero": {
+      "top": 325,
+      "bottom": 461,
+      "left": 307,
+      "right": 400,
+      "covered": 0,
+      "gap": 77,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "kyle": {
+      "top": 342,
+      "bottom": 467,
+      "left": 405,
+      "right": 526,
+      "covered": 0,
+      "gap": 94,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "kazuto": {
+      "top": 336,
+      "bottom": 468,
+      "left": 519,
+      "right": 648,
+      "covered": 0,
+      "gap": 89,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "lina": {
+      "top": 339,
+      "bottom": 461,
+      "left": 631,
+      "right": 737,
+      "covered": 0,
+      "gap": 91,
+      "clip": false,
+      "front": true,
+      "ea": true
+     }
+    }
+   },
+   "bottom": {
+    "cls": "rw-panel result-victory rs-top rs-detail",
+    "top": 12,
+    "bottom": 247,
+    "left": 117,
+    "right": 901,
+    "vw": 1280,
+    "vh": 720,
+    "canvas": {
+     "top": 8,
+     "bottom": 550,
+     "left": 92,
+     "right": 926
+    },
+    "scroll": {
+     "top": 0,
+     "h": 127,
+     "all": 127,
+     "x": 509,
+     "y": 140,
+     "yTop": 76,
+     "yBot": 203
+    },
+    "close": {
+     "x": 509,
+     "y": 223,
+     "top": 207,
+     "bottom": 238,
+     "h": 31,
+     "in": true
+    },
+    "more": false,
+    "hint": false,
+    "ups": 2,
+    "members": 4,
+    "who": {
+     "hero": {
+      "top": 325,
+      "bottom": 461,
+      "left": 307,
+      "right": 400,
+      "covered": 0,
+      "gap": 77,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "kyle": {
+      "top": 342,
+      "bottom": 467,
+      "left": 405,
+      "right": 526,
+      "covered": 0,
+      "gap": 94,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "kazuto": {
+      "top": 336,
+      "bottom": 468,
+      "left": 519,
+      "right": 648,
+      "covered": 0,
+      "gap": 89,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "lina": {
+      "top": 339,
+      "bottom": 461,
+      "left": 631,
+      "right": 737,
+      "covered": 0,
+      "gap": 91,
+      "clip": false,
+      "front": true,
+      "ea": true
+     }
+    }
+   },
+   "back": {
+    "cls": "rw-panel result-victory rs-top rs-detail",
+    "top": 12,
+    "bottom": 247,
+    "left": 117,
+    "right": 901,
+    "vw": 1280,
+    "vh": 720,
+    "canvas": {
+     "top": 8,
+     "bottom": 550,
+     "left": 92,
+     "right": 926
+    },
+    "scroll": {
+     "top": 0,
+     "h": 127,
+     "all": 127,
+     "x": 509,
+     "y": 140,
+     "yTop": 76,
+     "yBot": 203
+    },
+    "close": {
+     "x": 509,
+     "y": 223,
+     "top": 207,
+     "bottom": 238,
+     "h": 31,
+     "in": true
+    },
+    "more": false,
+    "hint": false,
+    "ups": 2,
+    "members": 4,
+    "who": {
+     "hero": {
+      "top": 325,
+      "bottom": 461,
+      "left": 307,
+      "right": 400,
+      "covered": 0,
+      "gap": 77,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "kyle": {
+      "top": 342,
+      "bottom": 467,
+      "left": 405,
+      "right": 526,
+      "covered": 0,
+      "gap": 94,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "kazuto": {
+      "top": 336,
+      "bottom": 468,
+      "left": 519,
+      "right": 648,
+      "covered": 0,
+      "gap": 89,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "lina": {
+      "top": 339,
+      "bottom": 461,
+      "left": 631,
+      "right": 737,
+      "covered": 0,
+      "gap": 91,
+      "clip": false,
+      "front": true,
+      "ea": true
+     }
+    }
+   },
+   "levels": [
+    2,
+    3
+   ]
+  },
+  "all": {
+   "name": "4 人ともレベルアップ",
+   "first": {
+    "cls": "rw-panel result-victory rs-top rs-detail",
+    "top": 12,
+    "bottom": 300,
+    "left": 117,
+    "right": 901,
+    "vw": 1280,
+    "vh": 720,
+    "canvas": {
+     "top": 8,
+     "bottom": 550,
+     "left": 92,
+     "right": 926
+    },
+    "scroll": {
+     "top": 0,
+     "h": 180,
+     "all": 180,
+     "x": 509,
+     "y": 166,
+     "yTop": 76,
+     "yBot": 256
+    },
+    "close": {
+     "x": 509,
+     "y": 275,
+     "top": 260,
+     "bottom": 291,
+     "h": 31,
+     "in": true
+    },
+    "more": false,
+    "hint": false,
+    "ups": 4,
+    "members": 4,
+    "who": {
+     "hero": {
+      "top": 325,
+      "bottom": 461,
+      "left": 303,
+      "right": 396,
+      "covered": 0,
+      "gap": 25,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "kyle": {
+      "top": 342,
+      "bottom": 467,
+      "left": 401,
+      "right": 522,
+      "covered": 0,
+      "gap": 42,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "kazuto": {
+      "top": 335,
+      "bottom": 467,
+      "left": 516,
+      "right": 645,
+      "covered": 0,
+      "gap": 35,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "lina": {
+      "top": 339,
+      "bottom": 461,
+      "left": 629,
+      "right": 734,
+      "covered": 0,
+      "gap": 39,
+      "clip": false,
+      "front": true,
+      "ea": true
+     }
+    }
+   },
+   "wheel": {
+    "cls": "rw-panel result-victory rs-top rs-detail",
+    "top": 12,
+    "bottom": 300,
+    "left": 117,
+    "right": 901,
+    "vw": 1280,
+    "vh": 720,
+    "canvas": {
+     "top": 8,
+     "bottom": 550,
+     "left": 92,
+     "right": 926
+    },
+    "scroll": {
+     "top": 0,
+     "h": 180,
+     "all": 180,
+     "x": 509,
+     "y": 166,
+     "yTop": 76,
+     "yBot": 256
+    },
+    "close": {
+     "x": 509,
+     "y": 275,
+     "top": 260,
+     "bottom": 291,
+     "h": 31,
+     "in": true
+    },
+    "more": false,
+    "hint": false,
+    "ups": 4,
+    "members": 4,
+    "who": {
+     "hero": {
+      "top": 325,
+      "bottom": 461,
+      "left": 303,
+      "right": 396,
+      "covered": 0,
+      "gap": 25,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "kyle": {
+      "top": 342,
+      "bottom": 467,
+      "left": 401,
+      "right": 522,
+      "covered": 0,
+      "gap": 42,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "kazuto": {
+      "top": 335,
+      "bottom": 467,
+      "left": 516,
+      "right": 645,
+      "covered": 0,
+      "gap": 35,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "lina": {
+      "top": 339,
+      "bottom": 461,
+      "left": 629,
+      "right": 734,
+      "covered": 0,
+      "gap": 39,
+      "clip": false,
+      "front": true,
+      "ea": true
+     }
+    }
+   },
+   "bottom": {
+    "cls": "rw-panel result-victory rs-top rs-detail",
+    "top": 12,
+    "bottom": 300,
+    "left": 117,
+    "right": 901,
+    "vw": 1280,
+    "vh": 720,
+    "canvas": {
+     "top": 8,
+     "bottom": 550,
+     "left": 92,
+     "right": 926
+    },
+    "scroll": {
+     "top": 0,
+     "h": 180,
+     "all": 180,
+     "x": 509,
+     "y": 166,
+     "yTop": 76,
+     "yBot": 256
+    },
+    "close": {
+     "x": 509,
+     "y": 275,
+     "top": 260,
+     "bottom": 291,
+     "h": 31,
+     "in": true
+    },
+    "more": false,
+    "hint": false,
+    "ups": 4,
+    "members": 4,
+    "who": {
+     "hero": {
+      "top": 325,
+      "bottom": 461,
+      "left": 303,
+      "right": 396,
+      "covered": 0,
+      "gap": 25,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "kyle": {
+      "top": 342,
+      "bottom": 467,
+      "left": 401,
+      "right": 522,
+      "covered": 0,
+      "gap": 42,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "kazuto": {
+      "top": 335,
+      "bottom": 467,
+      "left": 516,
+      "right": 645,
+      "covered": 0,
+      "gap": 35,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "lina": {
+      "top": 339,
+      "bottom": 461,
+      "left": 629,
+      "right": 734,
+      "covered": 0,
+      "gap": 39,
+      "clip": false,
+      "front": true,
+      "ea": true
+     }
+    }
+   },
+   "back": {
+    "cls": "rw-panel result-victory rs-top rs-detail",
+    "top": 12,
+    "bottom": 300,
+    "left": 117,
+    "right": 901,
+    "vw": 1280,
+    "vh": 720,
+    "canvas": {
+     "top": 8,
+     "bottom": 550,
+     "left": 92,
+     "right": 926
+    },
+    "scroll": {
+     "top": 0,
+     "h": 180,
+     "all": 180,
+     "x": 509,
+     "y": 166,
+     "yTop": 76,
+     "yBot": 256
+    },
+    "close": {
+     "x": 509,
+     "y": 275,
+     "top": 260,
+     "bottom": 291,
+     "h": 31,
+     "in": true
+    },
+    "more": false,
+    "hint": false,
+    "ups": 4,
+    "members": 4,
+    "who": {
+     "hero": {
+      "top": 325,
+      "bottom": 461,
+      "left": 303,
+      "right": 396,
+      "covered": 0,
+      "gap": 25,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "kyle": {
+      "top": 342,
+      "bottom": 467,
+      "left": 401,
+      "right": 522,
+      "covered": 0,
+      "gap": 42,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "kazuto": {
+      "top": 335,
+      "bottom": 467,
+      "left": 516,
+      "right": 645,
+      "covered": 0,
+      "gap": 35,
+      "clip": false,
+      "front": true,
+      "ea": true
+     },
+     "lina": {
+      "top": 339,
+      "bottom": 461,
+      "left": 629,
+      "right": 734,
+      "covered": 0,
+      "gap": 39,
+      "clip": false,
+      "front": true,
+      "ea": true
+     }
+    }
+   },
+   "levels": [
+    3,
+    5,
+    29,
+    4
+   ]
+  }
+ }
+}

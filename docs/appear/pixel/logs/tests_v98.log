@@ -1,0 +1,253 @@
+v9.8 の確かめ 2026-11-15 09:12 版 f025fa42b8
+=== appear/appear_pixel_test.js（jsdom・3D と同じ読み込み）
+結果：OK 77 / NG 0
+=== ブラウザ 主人公と仲間の装備できる品と、描く／描かない品（docs/appear/pixel/SURVEY.md）
+結果 survey：hero 描く 169 / 描かない 0　lina 描く 125 / 描かない 14　gald 描く 169 / 描かない 0　kyle 描く 157 / 描かない 0　kazuto 描く 169 / 描かない 0　mina 描く 121 / 描かない 0
+=== appear/appear_pixel_test.js 2d
+結果：OK 77 / NG 0
+=== appear/appear_test.js（v9.6 の描き足し vector）
+結果：OK 28 / NG 0
+=== appear/appear_test.js 2d（vector）
+結果：OK 28 / NG 0
+=== icons/icons_test.js
+  OK  戦闘の結果：落とした品の行に絵（res.drops のキー＝ID）
+結果：OK 62 / NG 0
+=== menu92/menu92_test.js 2d
+結果：OK 89 / NG 0
+=== ブラウザ pixel 3d（メニュー・戦闘の背面）
+結果 pixel 3d：OK 37 / NG 0
+=== ブラウザ pixel 2d（メニュー）
+結果 pixel 2d：OK 30 / NG 0
+=== ブラウザ 合成の絵の書き出し
+=== ブラウザ ふつうの手順（装備メニューで変更・解除 → そのまま戦闘）PC
+結果 pixel ui pc：OK 39 / NG 0
+=== ブラウザ ふつうの手順 スマホ縦（390×664）
+結果 pixel ui phone：OK 39 / NG 0
+=== ブラウザ 仲間（リーナ・ガルド）開発用の切り替え 3d
+結果 pixel comp 3d：OK 42 / NG 0
+=== ブラウザ 仲間（リーナ・ガルド）開発用の切り替え 2d
+結果 pixel comp 2d：OK 42 / NG 0
+=== ブラウザ 仲間 ふつうの手順（装備メニューで確定・解除・キャンセル → 戦闘 → 勝利 → メニュー）PC
+  OK  ［装備なし（加入したまま）］リーナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［装備なし（加入したまま）］ガルド：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［リーナ：法衣＋杖／ガルド：重鎧＋斧］リーナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［リーナ：法衣＋杖／ガルド：重鎧＋斧］ガルド：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［リーナ：＋革の帽子／ガルド：斧→剣＋盾］リーナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［リーナ：＋革の帽子／ガルド：斧→剣＋盾］ガルド：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［武器をはずす（2 人とも）］リーナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［武器をはずす（2 人とも）］ガルド：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  レベルアップの勝利：詳しい結果の窓（rw-panel result-victory rs-top rs-detail・12〜247px）を出したまま、人物に重ならない（人物の矩形／装備の先までの矩形に重なる割合：hero 0%／0%・lina 0%／0%・gald 0%／0%。装備の先のいちばん上 326px）
+結果 pixel ui comp pc：OK 70 / NG 0
+=== ブラウザ 仲間 ふつうの手順 スマホ縦（390×664）
+  OK  ［装備なし（加入したまま）］リーナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜217px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［装備なし（加入したまま）］ガルド：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜217px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［リーナ：法衣＋杖／ガルド：重鎧＋斧］リーナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜217px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［リーナ：法衣＋杖／ガルド：重鎧＋斧］ガルド：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜217px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［リーナ：＋革の帽子／ガルド：斧→剣＋盾］リーナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜217px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［リーナ：＋革の帽子／ガルド：斧→剣＋盾］ガルド：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜217px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［武器をはずす（2 人とも）］リーナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜217px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［武器をはずす（2 人とも）］ガルド：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜217px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  レベルアップの勝利：詳しい結果の窓（rw-panel result-victory rs-top rs-detail rs-more・4〜302px）を出したまま、人物に重ならない（人物の矩形／装備の先までの矩形に重なる割合：hero 0%／0%・lina 0%／0%・gald 0%／0%。装備の先のいちばん上 321px）
+結果 pixel ui comp phone：OK 70 / NG 0
+=== ブラウザ 仲間 そうび画面（上の立ち絵・品の一覧の試着の枠）PC
+結果 pixel ui comp equip pc：OK 5 / NG 0
+=== ブラウザ 仲間 そうび画面 スマホ縦
+結果 pixel ui comp equip phone：OK 5 / NG 0
+=== ブラウザ v9.8.2 カイル・カズト 開発用の切り替え 3d
+結果 pixel knight 3d：OK 50 / NG 0
+=== ブラウザ v9.8.2 カイル・カズト 開発用の切り替え 2d
+結果 pixel knight 2d：OK 50 / NG 0
+=== ブラウザ v9.8.2 カイル・カズト ふつうの手順（確定・解除・キャンセル → 戦闘 → 勝利 → メニュー）PC
+  OK  ［装備なし（加入したまま）］カイル：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［装備なし（加入したまま）］カズト：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［2 人とも：重鎧＋剣と盾（元の絵の装い）］カイル：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［2 人とも：重鎧＋剣と盾（元の絵の装い）］カズト：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［カイル：剣→槍／カズト：剣と盾→戦斧］カイル：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［カイル：剣→槍／カズト：剣と盾→戦斧］カズト：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［武器をはずす（2 人とも）］カイル：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［武器をはずす（2 人とも）］カズト：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［2 人とも：鉄の兜をかぶる（＋剣・盾）］カイル：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［2 人とも：鉄の兜をかぶる（＋剣・盾）］カズト：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  レベルアップの勝利：詳しい結果の窓（rw-panel result-victory rs-top rs-detail・12〜247px）を出したまま、人物に重ならない（人物の矩形／装備の先までの矩形に重なる割合：hero 0%／0%・kyle 0%／0%・kazuto 0%／0%。装備の先のいちばん上 331px）
+結果 pixel ui knight pc：OK 86 / NG 0
+=== ブラウザ v9.8.2 カイル・カズト ふつうの手順 スマホ縦（390×664）
+  OK  ［装備なし（加入したまま）］カイル：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜217px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［装備なし（加入したまま）］カズト：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜217px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［2 人とも：重鎧＋剣と盾（元の絵の装い）］カイル：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜217px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［2 人とも：重鎧＋剣と盾（元の絵の装い）］カズト：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜217px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［カイル：剣→槍／カズト：剣と盾→戦斧］カイル：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜217px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［カイル：剣→槍／カズト：剣と盾→戦斧］カズト：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜217px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［武器をはずす（2 人とも）］カイル：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜217px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［武器をはずす（2 人とも）］カズト：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜217px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［2 人とも：鉄の兜をかぶる（＋剣・盾）］カイル：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜217px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［2 人とも：鉄の兜をかぶる（＋剣・盾）］カズト：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜217px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  レベルアップの勝利：詳しい結果の窓（rw-panel result-victory rs-top rs-detail rs-more・4〜304px）を出したまま、人物に重ならない（人物の矩形／装備の先までの矩形に重なる割合：hero 0%／0%・kyle 0%／0%・kazuto 0%／0%。装備の先のいちばん上 320px）
+結果 pixel ui knight phone：OK 86 / NG 0
+=== ブラウザ v9.8.2 カイル・カズト そうび画面 PC
+結果 pixel ui knight equip pc：OK 5 / NG 0
+=== ブラウザ v9.8.2 カイル・カズト そうび画面 スマホ縦
+結果 pixel ui knight equip phone：OK 5 / NG 0
+=== ブラウザ v9.8.4 結果の窓：4 人編成・複数人のレベルアップ PC
+  OK  ［2 人がレベルアップ（主人公・リーナ）］詳しい結果の窓（rw-panel result-victory rs-top rs-detail）。仲間の行 4・レベルアップ 2 人
+  OK  ［4 人ともレベルアップ］詳しい結果の窓（rw-panel result-victory rs-top rs-detail）。仲間の行 4・レベルアップ 4 人
+結果 result4 pc：OK 14 / NG 0
+=== ブラウザ v9.8.4 結果の窓：4 人編成・複数人のレベルアップ スマホ縦
+  OK  ［2 人がレベルアップ（主人公・リーナ）］詳しい結果の窓（rw-panel result-victory rs-top rs-detail rs-more）。仲間の行 4・レベルアップ 2 人
+  OK  ［4 人ともレベルアップ］詳しい結果の窓（rw-panel result-victory rs-top rs-detail rs-more）。仲間の行 4・レベルアップ 4 人
+結果 result4 phone：OK 22 / NG 0
+=== ブラウザ v9.8.4 ミナ（弓・短剣）開発用の切り替え 3d
+結果 pixel mina 3d：OK 22 / NG 0
+=== ブラウザ v9.8.4 ミナ（弓・短剣）開発用の切り替え 2d
+結果 pixel mina 2d：OK 22 / NG 0
+=== ブラウザ v9.8.4 ミナ ふつうの手順（確定・キャンセル・解除 → 戦闘 → 勝利 → メニュー・セーブの読み直し）PC
+  OK  ［装備なし（加入したまま）］ミナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［銅の剣を装備（v9.8.5 片手剣）］ミナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［銅の剣 → 短弓に持ち替え］ミナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［短弓 → 短剣に持ち替え］ミナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［武器をはずす（解除）］ミナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+結果 pixel ui mina pc：OK 57 / NG 0
+=== ブラウザ v9.8.4 ミナ ふつうの手順 スマホ縦（390×664）
+  OK  ［装備なし（加入したまま）］ミナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜193px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［銅の剣を装備（v9.8.5 片手剣）］ミナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜193px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［銅の剣 → 短弓に持ち替え］ミナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜193px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［短弓 → 短剣に持ち替え］ミナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜193px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［武器をはずす（解除）］ミナ：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜193px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+結果 pixel ui mina phone：OK 57 / NG 0
+=== ブラウザ v9.8.6 主人公の転職（戦士→狩人→盗賊→戦士・着脱・キャンセル・セーブ→つづきから）PC
+  OK  ［戦士：鉄の鎧＋鋼の剣］もち：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［狩人に転職（剣・重鎧が外れる）］もち：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［狩人：短弓を装備］もち：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［狩人：短弓をはずす］もち：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［盗賊：短剣を装備］もち：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［盗賊：セーブ → タイトルの「つづきから」］もち：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［戦士に転職（短剣が外れる）］もち：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・12〜190px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+結果 pixel ui herojob pc：OK 62 / NG 0
+=== ブラウザ v9.8.6 主人公の転職 スマホ縦（390×664）
+  OK  ［戦士：鉄の鎧＋鋼の剣］もち：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜193px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［狩人に転職（剣・重鎧が外れる）］もち：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜193px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［狩人：短弓を装備］もち：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜193px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［狩人：短弓をはずす］もち：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜193px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［盗賊：短剣を装備］もち：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜193px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［盗賊：セーブ → タイトルの「つづきから」］もち：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜193px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+  OK  ［戦士に転職（短剣が外れる）］もち：勝利の結果の窓を出したまま → 窓は画面の上（rw-panel result-victory result-simple rs-top・4〜193px）。人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・装備の先まで 0%）
+結果 pixel ui herojob phone：OK 62 / NG 0
+=== ブラウザ v9.8.7 転職のプレビュー（ギルドの職業の一覧）PC
+結果 jobprev pc：OK 14 / NG 0
+=== ブラウザ v9.8.7 転職のプレビュー スマホ縦（390×664）
+結果 jobprev phone：OK 14 / NG 0
+=== ブラウザ v9.8.8 主人公の魔法使い（プレビュー・持ち越し／外れる装備・確定・杖の着脱・キャンセル → 戦闘 → 勝利）PC
+  OK  ［戦士：鉄の鎧＋鋼の剣］勝利の結果の窓を出したまま → 人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・杖の先まで 0%）
+  OK  ［狩人：短弓］勝利の結果の窓を出したまま → 人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・杖の先まで 0%）
+  OK  ［盗賊：短剣＋革の鎧］勝利の結果の窓を出したまま → 人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・杖の先まで 0%）
+  OK  ［魔法使い：樫の杖］勝利の結果の窓を出したまま → 人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・杖の先まで 0%）
+  OK  ［魔法使い：杖をはずす（装備なし）］勝利の結果の窓を出したまま → 人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・杖の先まで 0%）
+結果 pixel ui mage pc：OK 44 / NG 0
+=== ブラウザ v9.8.8 主人公の魔法使い スマホ縦（390×664）
+  OK  ［戦士：鉄の鎧＋鋼の剣］勝利の結果の窓を出したまま → 人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・杖の先まで 0%）
+  OK  ［狩人：短弓］勝利の結果の窓を出したまま → 人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・杖の先まで 0%）
+  OK  ［盗賊：短剣＋革の鎧］勝利の結果の窓を出したまま → 人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・杖の先まで 0%）
+  OK  ［魔法使い：樫の杖］勝利の結果の窓を出したまま → 人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・杖の先まで 0%）
+  OK  ［魔法使い：杖をはずす（装備なし）］勝利の結果の窓を出したまま → 人物の矩形の 0% が窓に重なる（頭の上 30% は 0%・杖の先まで 0%）
+結果 pixel ui mage phone：OK 44 / NG 0
+=== ブラウザ v9.8.9 全員の職業・装備ID の調べ（docs/appear/pixel/SURVEY_ALL.md）
+結果 survey all：hero 描く 287/足りない 0/仕様 99・服 21/21　lina 描く 287/足りない 0/仕様 99・服 21/21　kyle 描く 287/足りない 0/仕様 99・服 21/21　mina 描く 287/足りない 0/仕様 99・服 21/21　seris 描く 287/足りない 0/仕様 99・服 21/21　gald 描く 287/足りない 0/仕様 99・服 21/21　lucia 描く 287/足りない 0/仕様 99・服 21/21　elna 描く 287/足りない 0/仕様 99・服 21/21　nagi 描く 287/足りない 0/仕様 99・服 21/21　iris 描く 287/足りない 0/仕様 99・服 21/21　sophia 描く 287/足りない 0/仕様 99・服 21/21　io 描く 287/足りない 0/仕様 99・服 21/21　ganes 描く 287/足りない 0/仕様 99・服 21/21　aster 描く 287/足りない 0/仕様 99・服 21/21　ord 描く 287/足りない 0/仕様 99・服 21/21　kazuto 描く 287/足りない 0/仕様 99・服 21/21　mochipoyo 描く 287/足りない 0/仕様 99・服 21/21
+=== ブラウザ v9.8.9 仲間（カイル）の職業の服・装備（試着・確定・プレビュー・転職・ローブ・杖の着脱・キャンセル・以前の版のセーブ）PC
+結果 pixel ui party kyle pc：OK 33 / NG 0
+=== ブラウザ v9.8.9 仲間（カイル）スマホ縦（390×664）
+結果 pixel ui party kyle phone：OK 33 / NG 0
+=== ブラウザ v9.9 仲間（セリス：素体・帽子・兜・盾・重鎧、転職の持ち越し／外れる・試着・着脱・キャンセル・以前の版のセーブ）PC
+結果 pixel ui party seris pc：OK 32 / NG 0
+=== ブラウザ v9.9 仲間（セリス）スマホ縦（390×664）
+結果 pixel ui party seris phone：OK 32 / NG 0
+=== ブラウザ v9.9.1 仲間（オルド：盾・剣を切り離した素体、加入時の職業で武器・盾・兜の試着・確定・武器をはずす・キャンセル）PC
+結果 pixel ui party ord pc：OK 23 / NG 0
+=== ブラウザ v9.9.1 仲間（オルド）スマホ縦（390×664）
+結果 pixel ui party ord phone：OK 23 / NG 0
+=== ブラウザ v9.9.1 仲間（ガネス：槌・やっとこを切り離した素体、加入時の職業で武器・盾・兜の試着・確定・武器をはずす・キャンセル）PC
+結果 pixel ui party ganes pc：OK 23 / NG 0
+=== ブラウザ v9.9.1 仲間（ガネス）スマホ縦（390×664）
+結果 pixel ui party ganes phone：OK 23 / NG 0
+=== ブラウザ v9.10 絵の品（カイル：騎士の剣・騎士の盾・騎士の兜を通常の装備画面から試着・確定 → 戦闘 → 勝利 → はずす → キャンセル）PC
+結果 pixel ui party art kyle pc：OK 23 / NG 0
+=== ブラウザ v9.10 絵の品（カイル）スマホ縦
+結果 pixel ui party art kyle phone：OK 23 / NG 0
+=== ブラウザ v9.10 絵の品（セリス：賢者の杖）PC
+結果 pixel ui party art seris pc：OK 23 / NG 0
+=== ブラウザ v9.10 絵の品（セリス：賢者の杖）スマホ縦
+=== 続き 2026-11-15 11:22 版 f025fa42b8（一式の作業の時間の上限で止まったため、「ブラウザ v9.10 絵の品（セリス：賢者の杖）スマホ縦」から続けた）
+=== ブラウザ v9.10 絵の品（セリス：賢者の杖）スマホ縦
+結果 pixel ui party art seris phone：OK 23 / NG 0
+=== ブラウザ v9.10 絵の品（カズト：火口の戦斧）PC
+結果 pixel ui party art kazuto pc：OK 23 / NG 0
+=== ブラウザ v9.10 絵の品（カズト：火口の戦斧）スマホ縦
+結果 pixel ui party art kazuto phone：OK 23 / NG 0
+=== ブラウザ v9.10 衣装（セリス：なかま → 見た目。通常の外見／祭りの晴れ着、晴れ着＋杖、戦士に転職して晴れ着＋剣・盾、通常に戻す）PC
+結果 pixel ui party cos seris pc：OK 43 / NG 0
+=== ブラウザ v9.10 衣装（セリス）スマホ縦
+結果 pixel ui party cos seris phone：OK 43 / NG 0
+=== ブラウザ 別のサイト pixel 3d cors
+結果 xorigin pixel 3d cors：OK 5 / NG 0
+=== ブラウザ 別のサイト pixel 3d nocors
+結果 xorigin pixel 3d nocors：OK 5 / NG 0
+=== ブラウザ 別のサイト pixel 2d cors
+結果 xorigin pixel 2d cors：OK 4 / NG 0
+=== ブラウザ 別のサイト pixel 2d nocors
+結果 xorigin pixel 2d nocors：OK 4 / NG 0
+=== ブラウザ 別のサイト vector 3d cors
+結果 xorigin vector 3d cors：OK 5 / NG 0
+=== ブラウザ vector 2d pc（v9.6 の確かめ）
+結果 2d pc：OK 16 / NG 0
+=== ブラウザ vector 3d pc（v9.6 の確かめ）
+結果 3d pc：OK 18 / NG 0
+=== ブラウザ 3Dモデル（?party=model）
+結果 model3d：OK
+ui_pc_menu_sheet.png (3554, 686)
+ui_pc_battle_sheet.jpg (2196, 484)
+ui_phone_menu_sheet.png (5108, 466)
+ui_phone_battle_sheet.jpg (1566, 434)
+compare_pc.jpg (1898, 1944)
+compare_phone.jpg (2162, 1284)
+ui_pc_victory_sheet.jpg (2196, 484)
+ui_phone_victory_sheet.jpg (1566, 434)
+pixel_front_back_sheet.png (5298, 1534)
+compare_comp_pc.jpg (2237, 5058)
+compare_comp_phone.jpg (2436, 3298)
+pixel_comp_sets_hero.jpg (8270, 1824)
+pixel_comp_sets_lina.jpg (3692, 2142)
+pixel_comp_sets_gald.jpg (4978, 2188)
+compare_knight_pc.jpg (2279, 5058)
+compare_knight_phone.jpg (2459, 3298)
+pixel_comp_sets_kyle.jpg (5160, 2222)
+pixel_comp_sets_kazuto.jpg (6290, 2172)
+compare_mina_pc.jpg (2056, 3204)
+compare_mina_phone.jpg (2328, 2104)
+pixel_comp_sets_mina.jpg (3764, 2228)
+compare_herojob_pc.jpg (1976, 4440)
+compare_herojob_phone.jpg (2272, 2900)
+compare_mage_pc.jpg (1982, 3204)
+compare_mage_phone.jpg (2272, 2104)
+lineup_mage_pc_css.png (1135, 441)
+lineup_mage_pc_x2.png (1520, 747)
+lineup_mage_phone_css.png (1135, 378)
+lineup_mage_phone_x2.png (1520, 624)
+pixel_comp_sets_hero.jpg (8270, 1824)
+lineup_party_pc_css.png (2414, 410)
+jobs_scaled_pc.png (3640, 5626)
+cmp3_pc.png (1252, 1199)
+all17_pc.png (1122, 6041)
+lineup_party_phone_css.png (2414, 343)
+jobs_scaled_phone.png (2758, 4233)
+cmp3_phone.png (1049, 911)
+all17_phone.png (870, 4543)
+fix_after_pc.png (2294, 2759)
+fix_after_phone.png (1517, 1957)
+pilot_v910_items.png (2224, 5122)
+pilot_v910_scaled_pc.png (1352, 3118)
+pilot_v910_scaled_phone.png (1024, 2367)
+pilot_v910_costume.png (2560, 1344)
+helm_back_compare.png (1622, 4340)
+helm_back_compare_scaled.png (558, 1540)
+cos_ui_pc.png (727, 1785)
+cos_ui_phone.png (720, 1235)
+--- まとめ
+NG・失敗の行：0

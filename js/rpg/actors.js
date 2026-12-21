@@ -32,6 +32,7 @@
   Actors.refreshSkills = function (a) {
     var j = JOBS[a.job];
     j.skills.forEach(function (s) { if (a.level >= s.lv && a.skills.indexOf(s.id) < 0) a.skills.push(s.id); });
+    if (root.Skills76) root.Skills76.learn(a);   // v7.6 キャラごとの全体攻撃の技（js/data/skills76.js）
     if (a.id === 'hero' && root.State && root.State.data && root.State.data.trade && root.State.data.trade.abilities && root.LEARN_ABILITIES) { Object.keys(root.State.data.trade.abilities).forEach(function (k) { var sk = root.LEARN_ABILITIES[k] && root.LEARN_ABILITIES[k].skill; if (sk && a.skills.indexOf(sk) < 0) a.skills.push(sk); }); }   // 学習で解放した能力は転職しても残る
   };
 
@@ -45,6 +46,10 @@
     var bonusHp = 0, bonusMp = 0;
     Object.keys(a.jobLevels || {}).forEach(function (j) { if (j !== job && JOBS[j]) { bonusHp += JOBS[j].growth.hp * (a.jobLevels[j] - 1) * 0.1; bonusMp += JOBS[j].growth.mp * (a.jobLevels[j] - 1) * 0.1; } });
     s.maxHp += Math.round(bonusHp); s.maxMp += Math.round(bonusMp);
+    // v6.8 その人物だけの上乗せ（js/data/companions68.js の COMPANIONS[id].statBonus：{ 能力: [Lv1の値, 1レベルあたり] }。カズトの最大MPなど。職業を変えても残る）
+    var CPx = root.COMPANIONS && a.id && root.COMPANIONS[a.id]; var SB = CPx && CPx.statBonus;
+    if (SB) Object.keys(SB).forEach(function (k) { var v = SB[k]; var key = k === 'hp' ? 'maxHp' : k === 'mp' ? 'maxMp' : k; if (s[key] !== undefined) s[key] += Math.round(v[0] + v[1] * (lv - 1)); });
+    if (a.grow) Object.keys(a.grow).forEach(function (k) { if (s[k] !== undefined && a.grow[k] > 0) s[k] += a.grow[k]; });   // v7.3 能力の最大値を上げる道具（js/data/items73.js）
     Object.keys(a.equip).forEach(function (slot) {
       var it = a.equip[slot] ? ITEMS[a.equip[slot]] : null; if (!it) return;
       if (it.atk) s.atk += it.atk; if (it.def) s.def += it.def; if (it.agi) s.agi += it.agi; if (it.mag) s.mag += it.mag; if (it.mdef) s.mdef += it.mdef;

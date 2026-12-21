@@ -29,10 +29,23 @@
     (def.buildings || []).filter(function (b) { return !b.showIf || flags[b.showIf]; }).forEach(function (b) {   // v5.0: showIf で物語の進行により現れる建物
       var bb = Object.assign({ w: 5, h: 3, doorX: 2, style: def.style || 'wood' }, b);
       bb.doorAbs = { x: bb.x + bb.doorX, y: bb.y + bb.h - 1 };
+      // v7.6 横の入口：doorSide 'left'／'right'（扉は側面の下の段。doorY で段を変えられる）。扉の前のマス＝doorFront
+      if (bb.doorSide === 'left' || bb.doorSide === 'right') bb.doorAbs = { x: bb.doorSide === 'left' ? bb.x : bb.x + bb.w - 1, y: bb.y + (bb.doorY !== undefined ? bb.doorY : bb.h - 1) };
+      bb.doorFront = bb.doorSide === 'left' ? { x: bb.doorAbs.x - 1, y: bb.doorAbs.y } : bb.doorSide === 'right' ? { x: bb.doorAbs.x + 1, y: bb.doorAbs.y } : { x: bb.doorAbs.x, y: bb.doorAbs.y + 1 };
+      // v7.6 露店（shape76 'stall'・中に入らない）：奥の段は通れない（店主のマス keeper76 だけ床）、手前の段はカウンター（越しに話せる）。扉はない
+      if (bb.shape76 === 'stall' && !bb.interior) { for (var sy = bb.y; sy < bb.y + bb.h; sy++) for (var sx = bb.x; sx < bb.x + bb.w; sx++) { var kp = bb.keeper76 && sx === bb.x + bb.keeper76.x && sy === bb.y + bb.keeper76.y; self.setTile(sx, sy, kp ? 'floor_stone' : sy === bb.y + bb.h - 1 ? 'counter' : 'bld_block'); } self.buildings.push(bb); return; }
       for (var yy = bb.y; yy < bb.y + bb.h; yy++) for (var xx = bb.x; xx < bb.x + bb.w; xx++) self.setTile(xx, yy, (xx === bb.doorAbs.x && yy === bb.doorAbs.y) ? 'bld_door' : 'bld_block');
-      if (bb.interior) self.warps.push({ x: bb.doorAbs.x, y: bb.doorAbs.y, to: bb.interior, tx: bb.entry ? bb.entry.x : 5, ty: bb.entry ? bb.entry.y : 7, name: bb.name });
+      if (bb.interior) { var bw = { x: bb.doorAbs.x, y: bb.doorAbs.y, to: bb.interior, tx: bb.entry ? bb.entry.x : 5, ty: bb.entry ? bb.entry.y : 7, name: bb.name };
+        // v8.1 作り直した町（def.remake81）：中の地図で着く所が、中の地図の出口（扉）の上になってしまう建物は、1 マス内側に着く（すぐ出られない・戻ろうとして出てしまう、を防ぐ）
+        if (def.remake81 && root.MapRemake && root.MAP_DEFS && root.MAP_DEFS[bb.interior]) { try { var ID0 = root.MAP_DEFS[bb.interior]; var ap = root.MapRemake.pos(bb.interior, bw.tx, bw.ty); var onW = function (x, y) { return (ID0.warps || []).some(function (q) { return q.x === x && q.y === y; }); };
+          if (onW(ap.x, ap.y)) { var TL0 = root.Tiles; var okC = function (x, y) { var r = ID0.rows && ID0.rows[y]; if (!r || x < 0 || x >= r.length) return false; var nm = TL0.byChar[r.charAt(x)] || ID0.fallback || 'grass'; return !TL0.isSolid(nm) && !onW(x, y); };
+            var cand = [[0, -1], [-1, 0], [1, 0], [0, 1]].map(function (o) { return [ap.x + o[0], ap.y + o[1]]; }).filter(function (p) { return okC(p[0], p[1]); })[0]; if (cand) { bw.tx = cand[0]; bw.ty = cand[1]; bw.raw = true; } } } catch (e) { /* いつもどおり */ } }
+        self.warps.push(bw); }
       self.buildings.push(bb);
     });
+    if (root.MapWiden) { try { root.MapWiden.apply(this); } catch (e) { /* 広げられなくても元の地図のまま */ } }   // v7.0 ダンジョンの広い道（js/rpg/mapwiden.js）
+    if (root.EnvLayout) { try { root.EnvLayout.apply(this); } catch (e) { /* 作り直せなくても元の地図のまま */ } }   // v7.6 町の街路・ダンジョンの空間の流れ（js/rpg/envlayout.js）
+    if (root.Towns76 && root.Towns76.terraceMap && !root.Towns76.off) { try { root.Towns76.terraceMap(this); } catch (e) { /* 段を付けられなくても街路のまま */ } }   // v7.6 町の段（js/data/towns76.js の自動の計画）
   }
   GameMap.buildingKey = function (def, flags) { return (def.buildings || []).filter(function (b) { return b.showIf; }).map(function (b) { return b.showIf + '=' + (flags[b.showIf] ? 1 : 0); }).join(','); };
   // 建物の足元タイル（描画は建物画像が担当）
@@ -69,16 +82,18 @@
     var x0 = Math.floor(cam.x / TS), y0 = Math.floor(cam.y / TS);
     var x1 = Math.min(this.w - 1, x0 + Engine.VIEW_W + 1), y1 = Math.min(this.h - 1, y0 + Engine.VIEW_H + 1);
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-    var self = this;
+    var self = this; var space = !!(root.Space76 && root.Space76.on(this));
+    if (space) { ctx.fillStyle = '#070818'; ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height); }   // v7.6 地図の外も宇宙
     for (var y = Math.max(0, y0); y <= y1; y++) for (var x = Math.max(0, x0); x <= x1; x++) {
       var name = this.tiles[y][x]; var px = x * TS - cam.x, py = y * TS - cam.y;
       var variant = Math.floor(Tiles.hash(x, y, 3) * 4);
       if (root.Landmarks && this.def.locations && (name === 'village' || name === 'castle_icon' || name === 'cave_icon' || name === 'tower_icon')) { var Lm = this.def.locations.filter(function (L) { return L.x === x && L.y === y; })[0]; if (Lm && Tiles.has(root.Landmarks.groundTile(root.Landmarks.terrainOf(this, Lm)))) name = root.Landmarks.groundTile(root.Landmarks.terrainOf(this, Lm)); }   // v5.7 入口のマスは地面（絵を上に描く）
-      ctx.drawImage(Tiles.get(name, frame, variant), px, py);
+      var sp76 = space && Tiles.isWater(name);   // v7.6 異空間（ゼロメア）：水のマスを星空で描く（js/core/space76.js。タイルは水のまま）
+      ctx.drawImage(Tiles.get(sp76 ? 'space76' : name, frame, variant), px, py);
       // 縁取り（オートタイル）
       if (Tiles.isWater(name)) {
         var m = 0; if (!Tiles.isWater(this.tile(x, y - 1))) m |= 1; if (!Tiles.isWater(this.tile(x + 1, y))) m |= 2; if (!Tiles.isWater(this.tile(x, y + 1))) m |= 4; if (!Tiles.isWater(this.tile(x - 1, y))) m |= 8;
-        if (m) ctx.drawImage(Tiles.edge('shore', m), px, py);
+        if (m) ctx.drawImage(sp76 ? root.Space76.rim(m) : Tiles.edge('shore', m), px, py);
       } else if (!Tiles.isTall(name) && name !== 'bld_block') {
         var sm = 0; if (Tiles.isTall(this.tile(x, y - 1))) sm |= 1; if (Tiles.isTall(this.tile(x - 1, y))) sm |= 8;
         if (sm) ctx.drawImage(Tiles.edge('shadow', sm), px, py);
@@ -91,7 +106,7 @@
       ctx.drawImage(root.Buildings.image(b), b.x * TS - cam.x, b.y * TS - cam.y);
     });
     // エンティティ（y順）
-    var ents = this.npcs.filter(function (n) { return !n.hidden; }).map(function (n) { return { y: n.y * TS + (n.oy_px || 0), draw: function () { drawChar(ctx, n.sprite, n.dir, n.frame, n.x * TS + (n.ox_px || 0) - cam.x, n.y * TS + (n.oy_px || 0) - cam.y, n.phase); } }; });
+    var selfMap0 = this; var ents = this.npcs.filter(function (n) { return !n.hidden; }).map(function (n) { return { y: n.y * TS + (n.oy_px || 0), draw: function () { drawChar(ctx, n.sprite, n.dir, n.frame, n.x * TS + (n.ox_px || 0) - cam.x, n.y * TS + (n.oy_px || 0) - cam.y, n.phase, root.Mob76 ? root.Mob76.kindFor(selfMap0, n) : null); } }; });   // v7.6 町の人の装い（js/data/mob76.js）
     // v5.7 ワールドマップの町・城・洞窟・塔を大きな絵で（入口のマスの下端を基準に y 順で描く）
     var lms = (this.def.locations && root.Landmarks) ? this.def.locations.filter(function (L) { var Mg = root.Landmarks.MARGIN; return L.x >= x0 - Mg && L.x <= x1 + Mg && L.y >= y0 - 1 && L.y <= y1 + Mg * 2; }) : [];
     var selfMap = this;
@@ -115,11 +130,17 @@
   };
   // 歩行キャラの描画優先順位：1) assets/characters/overworld のシート（4方向×3フレーム） 2) Chars.frame（従来） 3) Sprites（旧）
   // phase: 歩行サイクル 0..3（待機0 → 左足1 → 待機0 → 右足2）。省略時は frame(0/1) から推定
-  function drawChar(ctx, sprite, dir, frame, px, py, phase) {
+  function drawChar(ctx, sprite, dir, frame, px, py, phase, dress) {
+    // v7.3 町の動物（犬・猫・家畜。js/core/animals73.js）
+    if (root.AnimalArt && root.AnimalArt.has(sprite)) {
+      var big = root.AnimalArt.isBig(sprite);
+      ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(px + Engine.TS / 2, py + Engine.TS - 2, Engine.TS * (big ? 0.42 : 0.26), Engine.TS * 0.1, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.imageSmoothingEnabled = false; ctx.drawImage(root.AnimalArt.frame(sprite, dir, phase === undefined ? frame : (phase & 1)), px, py - (big ? 4 : 0)); return;
+    }
     // 足元の影
     ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(px + Engine.TS / 2, py + Engine.TS - 2, Engine.TS * 0.3, Engine.TS * 0.12, 0, 0, Math.PI * 2); ctx.fill();
     var wf = root.Assets ? root.Assets.walkFrame(sprite, dir, phase === undefined ? (frame ? 1 : 0) : [0, 1, 0, 2][phase & 3]) : null;
-    if (wf) { var S = Engine.SCALE; var dw = wf.w * S, dh = wf.h * S; ctx.imageSmoothingEnabled = false; ctx.drawImage(wf.img, wf.sx, wf.sy, wf.w, wf.h, Math.round(px + (Engine.TS - dw) / 2), Math.round(py + Engine.TS - dh), dw, dh); return; }   // 足元中央＝タイル下端
+    if (wf) { var S = Engine.SCALE; var dw = wf.w * S, dh = wf.h * S; ctx.imageSmoothingEnabled = false; ctx.drawImage(wf.img, wf.sx, wf.sy, wf.w, wf.h, Math.round(px + (Engine.TS - dw) / 2), Math.round(py + Engine.TS - dh), dw, dh); if (dress && root.Mob76 && wf.w === 16 && wf.h === 24) root.Mob76.draw2d(ctx, dress, dir, Math.round(px + (Engine.TS - dw) / 2), Math.round(py + Engine.TS - dh), S); return; }   // 足元中央＝タイル下端
     var img = Chars.has(sprite) ? Chars.frame(sprite, dir, frame) : (root.Sprites && root.Sprites.has(sprite) ? legacySprite(sprite) : Chars.frame('villager_m', dir, frame));
     ctx.drawImage(img, px, py - 4);
   }

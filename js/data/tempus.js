@@ -318,13 +318,14 @@
     'C==BBBBBBrr===rr===BBBBBB======C',
     'C========rr===rr===============C',
     'C=============rr===============C',
-    'CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC'
+    'CCCCCCCCCCCCCCrrCCCCCCCCCCCCCCCC'
   ],
   buildings: [
     { id: 'h1', type: 'house', name: '居住ユニット 7-1', x: 3, y: 3, w: 6, h: 4, doorX: 2, interior: 'district_house', entry: { x: 4, y: 5 } },
     { id: 'h2', type: 'inn', name: '休息ユニット', x: 11, y: 3, w: 6, h: 4, doorX: 2, interior: 'district_inn', entry: { x: 5, y: 7 } },
     { id: 'h3', type: 'item', name: '配給ユニット', x: 19, y: 3, w: 6, h: 4, doorX: 2, interior: 'district_ration', entry: { x: 5, y: 7 } }
   ],
+  // v7.0 修正：出口（14,23）（15,23）が壁のマスの上にあり、歩いて外へ出られなかった → 一番下の行のその2マスを道にした
   warps: [14, 15].map(function (x) { return { x: x, y: 23, to: 'world_machine', tx: 42, ty: 84, name: '居住区の外へ' }; }),
   chests: [{ id: 'sd1', x: 27, y: 21, item: 'hi_ether', qty: 2 }],
   events: [{ x: 12, y: 18, type: 'inspect', solid: false, text: ['広場の掲示：「明日の予定」', '6:00 起床 ／ 6:30 配給 ／ 7:00 移動（第3工区）／ 12:00 配給 ／ 18:00 帰還 ／ 22:00 消灯', '「変更：なし。明日も、明後日も」'] }],
@@ -461,6 +462,7 @@
   warps: [{ x: 1, y: 1, to: 'oracle_core_1', tx: 10, ty: 10 }, { x: 15, y: 9, to: 'oracle_core_3', tx: 7, ty: 12 }],
   chests: [{ id: 'or2', x: 12, y: 2, item: 'phoenix_feather', qty: 2 }],
   events: [{ x: 11, y: 7, type: 'script', solid: false, run: async function (c) { var d = D(); var withSeris = !!(d.companions.seris && d.party.indexOf('seris') >= 0);
+    if (d.flags.core_2 && withSeris && root.Bonds && root.Bonds.rescuePending('seris_master')) { await root.Bonds.rescue('seris_master', { ctx: 'stand' }); return; }   // v9.4.1 セリスがいないときに読んでいたら、セリスとここで読む（仲間と話す、からも読める）
     if (d.flags.core_2) { await c.msg(['テオドルの記録。「予測は、選択の代わりにはならない」']); return; }
     if (withSeris) await c.say('セリス', ['……師の字。テオドル。', '読む。私が読む。']);
     await c.msg(['【テオドルの記録】「オラクルの基礎理論は、相場の波を読む理論から始めた。上位の流れと下位の流れ、勢いの衰え、反転の兆し」', '「災害を予測するために、私はそれを拡張した。予測は当たった。だが遺族は、予測ではなく「保証」を求めた」', '「私は理論を渡した。保証のために使われると知りながら。……予測は、選択の代わりにはならない。それを言う勇気が、私にはなかった」', '「弟子へ。もし読んでいるなら——理論は正しかった。使い方を間違えたのは私だ。読むのは波で、決めるのは、お前だ」']);

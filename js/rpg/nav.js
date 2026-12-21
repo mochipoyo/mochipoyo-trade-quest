@@ -39,6 +39,7 @@
   Nav.entryDone = entryDone;
 
   /* ---------- 参照 → 座標 ---------- */
+  function RX(id, x, y) { return root.MapRemake ? root.MapRemake.pos(id, x, y) : { x: x, y: y }; }   // v7.1 旧座標 → 作り直したダンジョンの新しい座標
   Nav.resolve = function (ref) {
     if (!ref) return null; var p = ref.split(':'); var kind = p[0], defs = DEFS();
     if (kind === 'loc') { var rd = defs[p[1]]; var L = rd && (rd.locations || []).filter(function (l) { return l.id === p[2]; })[0]; return L ? { ref: ref, kind: 'loc', map: p[1], x: L.x, y: L.y, label: L.name, loc: L } : null; }
@@ -56,7 +57,8 @@
       var d = D(); var hidden = (n.showIf && !d.flags[n.showIf]) || (n.hideIf && d.flags[n.hideIf]);
       return { ref: ref, kind: 'npc', map: p[1], x: ln ? ln.x : n.x, y: ln ? ln.y : n.y, id: n.id, hidden: !!hidden, npc: ln || n };
     }
-    if (kind === 'ev') { var xy = p[2].split(','); var ex = +xy[0], ey = +xy[1]; var e = (def.events || []).filter(function (o) { return o.x === ex && o.y === ey; })[0]; return e ? { ref: ref, kind: 'ev', map: p[1], x: ex, y: ey, ev: e } : null; }
+    if (kind === 'ev') { var xy = p[2].split(','); var exy = RX(p[1], +xy[0], +xy[1]); var ex = exy.x, ey = exy.y;   // v7.1 参照は旧座標で書く（作り直したダンジョンは新しい座標へ）
+      var e = (def.events || []).filter(function (o) { return o.x === ex && o.y === ey; })[0]; return e ? { ref: ref, kind: 'ev', map: p[1], x: ex, y: ey, ev: e } : null; }
     if (kind === 'chest') { var c = (def.chests || []).filter(function (o) { return o.id === p[2]; })[0]; return c ? { ref: ref, kind: 'chest', map: p[1], x: c.x, y: c.y, id: c.id } : null; }
     return null;
   };
@@ -68,9 +70,9 @@
     function add(from, e) { e.from = from; (GRAPH[from] = GRAPH[from] || []).push(e); }
     Object.keys(defs).forEach(function (id) {
       var def = defs[id];
-      (def.warps || []).forEach(function (w) { if (w.to && defs[w.to]) add(id, { kind: 'warp', x: w.x, y: w.y, to: w.to, tx: w.tx, ty: w.ty, need: w.needFlag, hidden: w.hidden, name: w.name }); });
+      (def.warps || []).forEach(function (w) { if (w.to && defs[w.to]) add(id, { kind: 'warp', x: w.x, y: w.y, to: w.to, tx: RX(w.to, w.tx, w.ty).x, ty: RX(w.to, w.tx, w.ty).y, need: w.needFlag, hidden: w.hidden, name: w.name }); });
       (def.buildings || []).forEach(function (b) { if (!b.interior || !defs[b.interior]) return; var dx = b.doorX === undefined ? 2 : b.doorX, h = b.h || 3; add(id, { kind: 'door', x: b.x + dx, y: b.y + h - 1, to: b.interior, show: b.showIf, name: b.name }); });
-      (def.events || []).forEach(function (e) { if ((e.type === 'dive' || e.type === 'hole') && e.to && defs[e.to]) add(id, { kind: e.type, x: e.x, y: e.y, to: e.to, tx: e.tx, ty: e.ty, need: e.needFlag }); });
+      (def.events || []).forEach(function (e) { if ((e.type === 'dive' || e.type === 'hole') && e.to && defs[e.to]) add(id, { kind: e.type, x: e.x, y: e.y, to: e.to, tx: RX(e.to, e.tx, e.ty).x, ty: RX(e.to, e.tx, e.ty).y, need: e.needFlag }); });
     });
     (root.SEA_ROUTES || []).forEach(function (r) { if (defs[r.from.map] && defs[r.to.map]) add(r.from.map, { kind: 'sea', route: r, to: r.to.map, edge: r.from.edge, need: r.needFlag }); });
     return GRAPH;
@@ -129,6 +131,7 @@
     return Q ? Q.desc : '';
   }
   var START_TEXT = { main_1: '村長の家で、村長の話を聞く', main_6: '灰の峠を越えて、北へ向かう', main_8: '港町マリナへ戻る', main_10: '断裂群島の東の遠洋航路の先へ向かう', main_13: '時の神殿領の東の遠洋航路の先へ向かう' };
+  Nav.START_TEXT = START_TEXT;   // v7.8 地球の世界の案内の文（js/rpg/earth78.js）が書きかえる
   var NOSTEP_TEXT = { king_quest1: 'リヴェル城で、リヴェル王に会う', forest_boss: '迷いの森の奥の祠で「トレンド迷子」を倒し、祠を調べる', king_quest2: 'リヴェル王に報告する', cave_boss: '忘却の洞窟の最深部で、クリスタルの欠片を取り戻す', shard_returned: 'リヴェル王に欠片を届ける' };
   function textOf(e) { if (e.done === '_start' && START_TEXT[e.q]) return START_TEXT[e.q]; if (NOSTEP_TEXT[e.done]) return NOSTEP_TEXT[e.done]; return stepText(e); }
   // メインクエストの並び（QUESTS の main を章の順に）
@@ -183,7 +186,7 @@
     var plan = Nav.plan(m.id, t.map);
     if (!plan) {
       var vp = Nav.plan(m.id, t.map, true); var need = vp && vp.filter(function (mv) { return mv.type === 'board'; })[0];
-      if (need) { var vn = root.VEHICLES[need.v].name; return { none: true, needVehicle: need.v, reason: vn + 'が近くにない。' + (need.v === 'airship' ? 'メニュー →「ファストトラベル」→「乗り物を母港へ戻す」で母港に戻せる。' : '港町マリナの船乗りに頼むか、メニュー →「ファストトラベル」→「乗り物を母港へ戻す」で呼び戻せる。') }; }
+      if (need) { var vn = root.VEHICLES[need.v].name; return { none: true, needVehicle: need.v, reason: vn + 'が近くにない。' + (need.v === 'airship' ? 'フィールドで F キー（スマホは「飛空艇」ボタン）を押すと、今いる所へ呼べる。' : '港町マリナの船乗りに頼むか、メニュー →「ファストトラベル」→「乗り物を母港へ戻す」で呼び戻せる。') }; }
       return { none: true, reason: 'まだ行き方がない（物語を進めると道が開ける）' };
     }
     var mv0 = plan[0]; if (mv0.type === 'land') plan = plan.slice(1), mv0 = plan[0];
@@ -206,7 +209,8 @@
     var along = destHarbor ? ((e0.edge === 'east' || e0.edge === 'west') ? destHarbor.moor.y : destHarbor.moor.x) : null;
     if (along === null && path.length === 1 && t.x !== null) along = (e0.edge === 'east' || e0.edge === 'west') ? t.y : t.x;
     if (aboard && r.vehicle.indexOf(aboard) >= 0) {
-      var ep = H ? H.edgePoint(m, e0.edge, along, aboard, W().player.x, W().player.y) : null;
+      if (root.World76) root.World76._segRoute = r;   // v7.6 つないだ世界：その道の範囲（seg）の中の出口を選ぶ
+      var ep = H ? H.edgePoint(m, e0.edge, along, aboard, W().player.x, W().player.y) : null; if (root.World76) root.World76._segRoute = null;
       return ep ? { x: ep.x, y: ep.y, kind: 'edge', label: r.name, sea: true } : { none: true, reason: r.name + 'の出口が見つからない' };
     }
     var parked = usableVehicles(r).map(function (v) { var s = V.state(v); return s && s.map === m.id ? { id: v, x: s.x, y: s.y } : null; }).filter(Boolean)[0];
@@ -227,24 +231,40 @@
     }
     var key = m.id + ':' + p.x + ',' + p.y + '>' + hop.x + ',' + hop.y + ':' + flagCount();
     if (Nav._refKey === key) return Nav._refVal || hop;
+    // v8.9 1 歩だけ動いたとき：同じ地図・同じ行き先・同じ旗で、前のマスから行き先へ（扉などを通らずに）行けていて、前のマスへ戻れる（入れるマス）なら、
+    //   いまのマスからも行ける（前のマスを通ればよい）。結果は道を調べ直したときと同じなので、歩くたびの調べ直し（町ではスマホで 1 歩ごとに数ミリ秒）を省く。5 秒ごとには調べ直す
+    var base = m.id + '>' + hop.x + ',' + hop.y + ':' + flagCount(); var R0 = Nav._reach89; var now = Date.now();
+    if (R0 && R0.map === m && R0.base === base && now - R0.at < 5000 && Math.abs(R0.x - p.x) + Math.abs(R0.y - p.y) === 1 && enterable(m, R0.x, R0.y, hop.x, hop.y)) { R0.x = p.x; R0.y = p.y; Nav._refKey = key; Nav._refVal = hop; return hop; }
     var res = hop; var r1 = reach(m, p.x, p.y, hop.x, hop.y, false);
+    Nav._reach89 = r1 ? { map: m, base: base, x: p.x, y: p.y, at: now } : null;
     if (!r1) { var r2 = reach(m, p.x, p.y, hop.x, hop.y, true); if (r2 && r2.blocker) { var be = r2.blocker; res = { x: be.x, y: be.y, kind: 'blocker', label: BLOCK[be.type] || '扉', ev: be, after: hop }; } }
     Nav._refKey = key; Nav._refVal = res; return res;
   }
   function flagCount() { var d = D(); var n = 0; for (var k in d.flags) if (d.flags[k]) n++; return n + ':' + Object.keys(d.chests).length; }
   function blockerAt(m, x, y) { var e = m.eventAt(x, y); if (!e || !e.solid || !BLOCK[e.type]) return null; if (e.doneFlag && D().flags[e.doneFlag]) return null; return e; }
+  // v8.9 reach（through なし）で、となりからそのマスへ進めるか（reach の中の決まりと同じ）
+  function enterable(m, x, y, tx, ty) {
+    if (x < 0 || y < 0 || x >= m.w || y >= m.h) return false; var d = D(); var t = m.tiles[y][x];
+    if (blockerAt(m, x, y)) return false; if (root.Tiles.isSolid(t)) return false;
+    var ev = m.eventAt(x, y); if (ev && ev.solid && !(ev.doneFlag && d.flags[ev.doneFlag]) && !(x === tx && y === ty)) return false;
+    if (root.Search && root.Search.solidAt(m, x, y)) return false; return true;
+  }
   function reach(m, sx, sy, tx, ty, through) {
     var Wd = m.w, Hh = m.h; var prev = new Int32Array(Wd * Hh).fill(-2); var q = [sy * Wd + sx]; prev[sy * Wd + sx] = -1; var head = 0; var T = root.Tiles; var d = D();
+    // v8.9 出来事をマスの番号で引く表（m.eventAt と同じく、同じマスに複数あれば先のもの）。以前はマスを 1 つ調べるたびに出来事の一覧を 2 回なめていた（町では歩くたびに重かった）
+    var EVI = new Map(); (m.events || []).forEach(function (e) { var k0 = e.y * Wd + e.x; if (e.x >= 0 && e.y >= 0 && e.x < Wd && e.y < Hh && !EVI.has(k0)) EVI.set(k0, e); });
+    function evAt(x, y) { return EVI.get(y * Wd + x) || null; }
+    function blockAt(x, y) { var e = evAt(x, y); if (!e || !e.solid || !BLOCK[e.type]) return null; if (e.doneFlag && d.flags[e.doneFlag]) return null; return e; }
+    var nb = [[1, 0], [-1, 0], [0, 1], [0, -1]];
     function goal(x, y) { var dd = Math.abs(x - tx) + Math.abs(y - ty); if (dd <= 1) return true; if (dd === 2 && (x === tx || y === ty)) { var mx = (x + tx) >> 1, my = (y + ty) >> 1; return m.tiles[my][mx] === 'counter'; } return false; }
     while (head < q.length) {
       var c = q[head++]; var cx = c % Wd, cy = (c / Wd) | 0;
-      if (goal(cx, cy)) { if (!through) return { ok: true }; var bl = null; for (var k = c; k >= 0; k = prev[k]) { var kx = k % Wd, ky = (k / Wd) | 0; var b = blockerAt(m, kx, ky); if (b) bl = b; } return { ok: true, blocker: bl }; }
-      var nb = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      if (goal(cx, cy)) { if (!through) return { ok: true }; var bl = null; for (var k = c; k >= 0; k = prev[k]) { var kx = k % Wd, ky = (k / Wd) | 0; var b = blockAt(kx, ky); if (b) bl = b; } return { ok: true, blocker: bl }; }
       for (var i = 0; i < 4; i++) {
         var nx = cx + nb[i][0], ny = cy + nb[i][1]; if (nx < 0 || ny < 0 || nx >= Wd || ny >= Hh) continue; var kk = ny * Wd + nx; if (prev[kk] !== -2) continue;
-        var t = m.tiles[ny][nx]; var be = blockerAt(m, nx, ny);
+        var t = m.tiles[ny][nx]; var be = blockAt(nx, ny);
         if (be) { if (!through) continue; }
-        else { if (T.isSolid(t) && !(through && (t === 'door_locked' || t === 'gate' || t === 'fence'))) continue; var ev = m.eventAt(nx, ny); if (ev && ev.solid && !(ev.doneFlag && d.flags[ev.doneFlag]) && !(nx === tx && ny === ty)) continue; if (root.Search && root.Search.solidAt(m, nx, ny)) continue; }
+        else { if (T.isSolid(t) && !(through && (t === 'door_locked' || t === 'gate' || t === 'fence'))) continue; var ev = evAt(nx, ny); if (ev && ev.solid && !(ev.doneFlag && d.flags[ev.doneFlag]) && !(nx === tx && ny === ty)) continue; if (root.Search && root.Search.solidAt(m, nx, ny)) continue; }
         prev[kk] = c; q.push(kk);
       }
     }
@@ -356,7 +376,8 @@
 
   /* ---------- 到着フラグ（v6.2 修正：ステップのフラグがどこでも立たず、クエストの「目的」が先へ進まなかった） ---------- */
   // zeromea_arrived（第11章）・sky_arrived（第14章）：その地域に入ったときに立てる
-  var ARRIVE = { world_machine: ['main_11', 'zeromea_arrived'], world_sky: ['main_14', 'sky_arrived'] };
+  // v7.0：kalion_arrived（第6章）・sentra_arrived（第7章）も町に入った時点で立てる（入口の兵に話しかけないと目的が「カリオンへ」のまま止まっていた）
+  var ARRIVE = { world_machine: ['main_11', 'zeromea_arrived'], world_sky: ['main_14', 'sky_arrived'], kalion_city: ['main_6', 'kalion_arrived'], sentra_capital: ['main_7', 'sentra_arrived'] };
   Nav.onEnter = function (map) { var d = D(); if (!d || !map) return; var a = ARRIVE[map.id]; if (a && questState(a[0]) && !d.flags[a[1]]) d.flags[a[1]] = true; };
   // 古いセーブ：すでに先のステップへ進んでいる・達成済みなら、到着フラグも立てる（ほかの判定には使われていないフラグ）
   Nav.repairFlags = function (d) {

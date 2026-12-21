@@ -1,0 +1,118 @@
+{
+ "2d": {
+  "page": "2d",
+  "enemies": [
+   "bandit",
+   "skeleton",
+   "lizard"
+  ],
+  "sheet": {
+   "n": 31,
+   "files": 6,
+   "labels": [
+    "通常攻撃（剣）",
+    "炎の剣（flame_blade）",
+    "百裂拳（hundred_fists）",
+    "突き（rush）",
+    "重い一撃（masterwork）",
+    "fireball",
+    "firestorm",
+    "ice",
+    "blizzard",
+    "thunder",
+    "thunder_array",
+    "wind_blade",
+    "gale_fault",
+    "holy_light",
+    "aurora",
+    "dark_bolt",
+    "imaginary_bolt",
+    "meteor",
+    "heal",
+    "heal_all",
+    "revive",
+    "iron_wall",
+    "war_cry",
+    "haste",
+    "time_stop",
+    "ema_slash",
+    "gold_rush",
+    "trend_breakthrough",
+    "敵の攻撃（踏み込み）",
+    "敵の呪文（fireball）",
+    "敵の全体呪文（blizzard）"
+   ],
+   "drawMs": {
+    "none": 0.1,
+    "heavy": 0.5
+   },
+   "fx2dErrors": 0
+  },
+  "battle": {
+   "mo": {
+    "mo-punch": 180,
+    "mo-pray": 15
+   },
+   "flash": {
+    "hurt": 35,
+    "healed": 6
+   },
+   "emo": 168,
+   "recoil": 82,
+   "fxStarts": 19,
+   "hits": 1,
+   "fx2dErrors": 0,
+   "turn": 4,
+   "state": "won",
+   "shots": 6
+  },
+  "pageErrors": [],
+  "checks": {
+   "noPageErrors": true,
+   "noFxErrors": true,
+   "fxStarted": true,
+   "partyMotion": true,
+   "enemyMotion": true,
+   "recoil": true,
+   "hurtFlash": true
+  },
+  "ok": true
+ },
+ "3d": {
+  "page": "3d",
+  "enemies": [
+   "bandit",
+   "skeleton",
+   "lizard"
+  ],
+  "battle": {
+   "mo": {
+    "mo-punch": 195,
+    "mo-pray": 15
+   },
+   "flash": {
+    "healed": 6,
+    "hurt": 42
+   },
+   "emo": 61,
+   "recoil": 23,
+   "fxStarts": 20,
+   "hits": 0,
+   "fx2dErrors": 0,
+   "turn": 4,
+   "state": "won",
+   "shots": 3
+  },
+  "pageErrors": [],
+  "checks": {
+   "noPageErrors": true,
+   "noFxErrors": true,
+   "fxStarted": true,
+   "partyMotion": true,
+   "enemyMotion": true,
+   "recoil": true,
+   "hurtFlash": true
+  },
+  "ok": true
+ }
+}

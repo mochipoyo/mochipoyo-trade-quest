@@ -41,14 +41,16 @@
     var el = s.element && s.element !== 'none' ? s.element : null; var all = s.target === 'enemies' || s.target === 'allies';
     var c = COL[el || 'none']; var d = { fx: 'slash', motion: 'swing', color: c[0], color2: c[1], area: all ? 'all' : 'single', hits: s.hits || 1 };
     if (s.kind === 'attack') {
-      if (s.anim === 'arrow') { d.fx = all ? 'arrow_rain' : 'arrow'; d.motion = 'shoot'; }
+      var el3 = el === 'fire' || el === 'ice' || el === 'thunder';   // v7.6 炎・氷・雷の技は、矢・貫通でも属性の演出（js/data/skills76.js・enemyskills76.js）
+      if (s.anim === 'arrow' && !el3) { d.fx = all ? 'arrow_rain' : 'arrow'; d.motion = 'shoot'; }
       else if (s.anim === 'hit') { d.fx = (s.hits || 1) > 2 ? 'fist' : 'heavy'; d.motion = (s.hits || 1) > 2 ? 'punch' : 'chop'; }
       else if (el === 'fire' || el === 'ice' || el === 'thunder') { d.fx = 'slash'; d.motion = 'swing'; d.overlay = el; }
       else if (el === 'wind') { d.fx = all ? 'tornado' : 'wind_blade'; d.motion = 'swing'; }
       else if (el === 'light') { d.fx = 'slash'; d.overlay = 'light'; }
       else if (el === 'dark') { d.fx = 'shadow_dash'; d.motion = 'dash'; }
       else { d.fx = all ? 'spin' : ((s.hits || 1) > 1 ? 'slash_multi' : 'slash'); d.motion = 'swing'; }
-      if (s.pierce) d.fx = 'pierce';
+      if (s.pierce && !el3) d.fx = 'pierce';
+      if (el3 && s.anim === 'arrow') d.motion = 'shoot';
     } else if (s.kind === 'magic') {
       d.motion = 'cast';
       d.fx = { fire: all ? 'explosion' : 'fireball', ice: all ? 'blizzard' : 'icicle', thunder: all ? 'discharge' : 'bolt', wind: all ? 'tornado' : 'wind_blade', light: all ? 'holy_burst' : 'holy_beam', dark: all ? 'dark_mist' : 'dark_orb' }[el] || (all ? 'stardust' : 'arcane');
@@ -149,6 +151,9 @@
       if (sp.heal) return { fx: 'heal_glow', motion: 'cast', color: '#7fe3a5', color2: '#ffffff', area: 'single', enemy: true };
       if (sp.buff && sp.self) return { fx: sp.buff.def ? 'barrier' : 'weapon_glow', motion: 'shout', color: '#ff8a5a', color2: '#ffffff', area: 'single', enemy: true };
       if (sp.call) return { fx: 'aura', motion: 'shout', color: '#ffd24a', color2: '#ffffff', area: 'single', enemy: true };
+      if (sp.charge) return { fx: 'aura', motion: 'shout', color: '#ff6a3a', color2: '#ffd24a', area: 'single', enemy: true };   // v7.5 溜め（予告）
+      if (sp.counterStance) return { fx: 'counter_stance', motion: 'shout', color: '#c9a2ff', color2: '#ffffff', area: 'single', enemy: true };   // v7.5 逆張りの構え
+      if (sp.idle) return { fx: 'aura', motion: 'shout', color: '#c0c0d0', color2: '#ffffff', area: 'single', enemy: true };   // v7.5 何もしない（あくび・抜き忘れなど）
       if (sp.power) return { fx: sp.all ? 'spin' : (sp.hits || 1) > 1 ? 'claws' : 'heavy', motion: 'lunge', color: sp.status ? '#a07ad0' : '#ffffff', color2: '#ff6a6a', area: sp.all ? 'all' : 'single', hits: sp.hits || 1, enemy: true };
       if (sp.status || sp.debuff) { var st = sp.status && sp.status.id; return { fx: st === 'sleep' ? 'sleep_mist' : st === 'poison' ? 'poison_mist' : st === 'confuse' ? 'confuse_stars' : st === 'silence' ? 'seal' : st === 'paralyze' ? 'discharge' : 'debuff_aura', motion: 'cast', color: '#a07ad0', color2: '#e0c8ff', area: sp.target === 'allies' ? 'all' : 'single', enemy: true }; }
     }
@@ -156,9 +161,9 @@
   };
 
   /* ---------- 時刻表（2D・3D 共通） ---------- */
-  // opts: { fast: 速い戦闘, hits: 命中の回数 }。windup＝構え（使う人の動き）、hitAt＝最初の命中、impacts＝各命中、total＝全体
+  // opts: { fast: 速い戦闘, speed: 'veryfast'（v9.3 とてもはやい）, hits: 命中の回数 }。windup＝構え（使う人の動き）、hitAt＝最初の命中、impacts＝各命中、total＝全体
   FX.timeline = function (def, opts) {
-    opts = opts || {}; var k = K[def && def.fx] || K.slash; var sc = opts.fast ? 0.55 : 1; if (def && def.big) sc *= 1.15;
+    opts = opts || {}; var k = K[def && def.fx] || K.slash; var sc = opts.speed === 'veryfast' ? 0.32 : opts.fast ? 0.55 : 1; if (def && def.big) sc *= 1.15;
     var hits = Math.max(1, Math.min(6, opts.hits || (def && def.hits) || 1)); var gap = Math.round((k.gap || 130) * sc);
     var windup = Math.round(Math.min(k.hit, 180) * sc); var hitAt = Math.round(k.hit * sc);
     var impacts = []; for (var i = 0; i < hits; i++) impacts.push(hitAt + i * gap);

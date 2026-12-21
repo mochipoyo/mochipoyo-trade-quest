@@ -1,0 +1,53 @@
+/* =========================================================
+   v9.6 装備でキャラの外見が変わる（styles.css・styles/item-icons.css の後に読む）。js/rpg/equipment-appearance.js が入れる合成の絵の置き場所だけ
+   ・合成ができるまでは今までの本人の絵（.ea-host の中の img）。できたら同じ場所・同じ大きさの canvas（.ea-canvas）に差し替える
+   ・なかまの画面の立ち絵：人物（装備のない素体）の高さを今までと同じにする（長い武器の先は枠の上へ出る。--ea-k＝合成の絵の高さ ÷ 人物の高さ）
+   ========================================================= */
+.ea-host { display: inline-flex; align-items: flex-end; justify-content: center; }
+.ea-canvas { display: block; }
+/* なかまの画面 */
+.pt-artbox > .ea-host { height: 100%; width: 100%; }
+.pt-artbox .ea-fit-body .ea-canvas.pt-portrait { height: calc(300px * var(--ea-k, 1)) !important; max-height: none; max-width: 100%; object-fit: contain; object-position: bottom; }
+@media (max-width: 720px) { .pt-artbox .ea-fit-body .ea-canvas.pt-portrait { height: calc(190px * var(--ea-k, 1)) !important; max-height: none; } }
+/* そうびの候補：試着の全身（大きい品の絵の左） */
+.eq-top { display: flex; gap: 10px; align-items: flex-start; }
+.eq-top > .eq-arts { flex: 1 1 auto; min-width: 0; margin-top: 0; }
+.eq-try { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.eq-try .ea-host { height: 140px; }
+.eq-try .eq-try-img, .eq-try .ea-canvas { height: 140px !important; width: auto; max-width: 112px; object-fit: contain; object-position: bottom; }
+.eq-try-cap { line-height: 1.2; }
+body.mobile .eq-try .ea-host { height: 96px; }
+body.mobile .eq-try .eq-try-img, body.mobile .eq-try .ea-canvas { height: 96px !important; max-width: 76px; }
+@media (max-width: 600px) { .eq-try .ea-host { height: 96px; } .eq-try .eq-try-img, .eq-try .ea-canvas { height: 96px !important; max-width: 76px; } }
+/* そうび（枠の一覧）：いまの装備の全身 */
+.eq-body-head { display: flex; align-items: flex-end; justify-content: center; gap: 8px; margin: 2px 0 4px; }
+.eq-body-head .ea-host { height: 120px; }
+.eq-body-head .eq-body-img, .eq-body-head .ea-canvas { height: 120px !important; width: auto; max-width: 120px; object-fit: contain; object-position: bottom; }
+body.mobile .eq-body-head .ea-host { height: 84px; }
+body.mobile .eq-body-head .eq-body-img, body.mobile .eq-body-head .ea-canvas { height: 84px !important; max-width: 84px; }
+body.m-land .eq-body-head .ea-host { height: 60px; }
+body.m-land .eq-body-head .eq-body-img, body.m-land .eq-body-head .ea-canvas { height: 60px !important; max-width: 60px; }
+/* 戦闘の味方の欄（2D）：今までの小さな立ち絵と同じ場所・大きさ */
+.bp .ea-bp { display: contents; }
+/* v9.7 ドット絵の差分（主人公の立ち絵）：決まった枠（.ea-frame）に、帽子・槍・杖の先まで収める。枠の下辺＝足もと。
+   どの組み合わせでも同じ大きさ。合成の前・部品のない品のときの元の絵（img）も、枠の中の同じ大きさ・同じ足もと（--ea-f＝元の絵の高さ ÷ 枠の高さ） */
+.pt-artbox .ea-frame .ea-canvas.pt-portrait { height: 300px !important; max-height: none; width: auto; max-width: 100%; object-fit: contain; object-position: bottom; }
+.pt-artbox .ea-frame img.pt-portrait { height: calc(300px * var(--ea-f, 1)) !important; max-height: none; width: auto; object-fit: contain; object-position: bottom; }
+@media (max-width: 720px) {
+  .pt-artbox .ea-frame .ea-canvas.pt-portrait { height: 190px !important; }
+  .pt-artbox .ea-frame img.pt-portrait { height: calc(190px * var(--ea-f, 1)) !important; }
+}
+.eq-try .ea-frame img { height: calc(140px * var(--ea-f, 1)) !important; }
+.eq-body-head .ea-frame img { height: calc(120px * var(--ea-f, 1)) !important; }
+body.mobile .eq-try .ea-frame img { height: calc(96px * var(--ea-f, 1)) !important; }
+body.mobile .eq-body-head .ea-frame img { height: calc(84px * var(--ea-f, 1)) !important; }
+body.m-land .eq-body-head .ea-frame img { height: calc(60px * var(--ea-f, 1)) !important; }
+@media (max-width: 600px) { .eq-try .ea-frame img { height: calc(96px * var(--ea-f, 1)) !important; } }
+/* v9.8.7 転職のプレビュー（ギルドの職業の一覧）：本人の転職後の姿（試着と同じ大きさ）と、外れる装備 */
+.job-prev.eq-try { float: right; margin: 0 0 4px 10px; }
+.job-off { color: var(--gold, #f0c060); font-size: 13px; margin: 2px 0; }
+.job-keep { margin: 2px 0; }
+/* 職業の一覧の下の欄：プレビューの全身（140px。スマホは 96px）が切れない高さにする */
+.rw-list.job-list .rw-info { max-height: 42vh; min-height: 170px; }
+body.mobile .rw-list.job-list .rw-info { min-height: 126px; }
+@media (max-width: 600px) { .rw-list.job-list .rw-info { min-height: 126px; } }

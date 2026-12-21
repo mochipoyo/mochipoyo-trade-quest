@@ -1,0 +1,1458 @@
+{
+ "env": {
+  "quality": "low",
+  "pixelRatio": 1.25,
+  "coarse": true,
+  "dpr": 3,
+  "mobile": true,
+  "build": null
+ },
+ "throttle": 4,
+ "frames": 600,
+ "cases": {
+  "poyo_village": {
+   "map": {
+    "id": "poyo_village",
+    "w": 76,
+    "h": 40,
+    "kind": "town",
+    "x": 24,
+    "y": 32,
+    "from": "world"
+   },
+   "A": {
+    "casters": {
+     "n": 240,
+     "small035": 160,
+     "small06": 173,
+     "small1": 187,
+     "triSmall06": 30828,
+     "noCull": 24,
+     "top": [
+      "part:124/5808tri/r0.4",
+      "buildings:25/20320tri/r38.8",
+      "body_merged:16/101364tri/r0.8",
+      "village_decor:16/42744tri/r37.5",
+      "duck:14/1392tri/r0.2",
+      "rigid_merged:8/4052tri/r0.3",
+      "tm83_hat:6/448tri/r0.3",
+      "env_poyo_village:5/3292tri/r16.0",
+      "BufferGeometry:5/204tri/r0.5",
+      "body:4/48tri/r0.5",
+      "head:4/48tri/r0.2",
+      "terrain:3/120tri/r3.3",
+      "mob76_straw:3/208tri/r0.5",
+      "bridges_docks:2/792tri/r14.6",
+      "building_dojo:2/24tri/r1.0",
+      "mob76_kerchief:2/290tri/r0.3"
+     ],
+     "topTri": [
+      "body_merged:16/101364tri",
+      "village_decor:16/42744tri",
+      "buildings:25/20320tri",
+      "part:124/5808tri",
+      "rigid_merged:8/4052tri",
+      "env_poyo_village:5/3292tri",
+      "duck:14/1392tri",
+      "bridges_docks:2/792tri"
+     ]
+    },
+    "calls": 384,
+    "shadowCalls": 276,
+    "mainCalls": 108,
+    "tri": 656680,
+    "mainTri": 307826,
+    "meshes": 483,
+    "visibleMeshes": 479,
+    "castShadowAll": 400,
+    "castShadowVisible": 398,
+    "instanced": 58,
+    "batched": 1,
+    "sprites": 46,
+    "lights": 8,
+    "pointLights": 6,
+    "transparentMatsUses": 31,
+    "alphaTestUses": 34,
+    "materialsVisible": 174,
+    "programs": 32,
+    "geometries": 132,
+    "textures": 48,
+    "buffer": [
+     482,
+     628
+    ],
+    "shadowMap": 1024,
+    "joinShown": 0,
+    "shadowHalf": null,
+    "camDist": 20,
+    "pixelRatio": 1.25
+   },
+   "B": {
+    "frames": 600,
+    "wall": 1889,
+    "mean": 3.11,
+    "p50": 2.7,
+    "p90": 5.3,
+    "p99": 9.3,
+    "max": 25.8,
+    "over16": 1,
+    "over33": 0,
+    "tilesVisited": 36,
+    "moved": [
+     "24,32",
+     "10,34"
+    ],
+    "map": "poyo_village",
+    "parts": {
+     "ui.layout": {
+      "n": 600,
+      "avg": 0.767,
+      "max": 11.3
+     },
+     "map.update": {
+      "n": 600,
+      "avg": 0.699,
+      "max": 7.4
+     },
+     "updateNavRing": {
+      "n": 600,
+      "avg": 0.203,
+      "max": 4.5
+     },
+     "updateLogic": {
+      "n": 600,
+      "avg": 0.195,
+      "max": 7
+     },
+     "lighting.update": {
+      "n": 600,
+      "avg": 0.09,
+      "max": 1.6
+     },
+     "World.onStep": {
+      "n": 54,
+      "avg": 0.07,
+      "max": 6.8
+     },
+     "hero.update": {
+      "n": 600,
+      "avg": 0.067,
+      "max": 3.8
+     },
+     "ui.show": {
+      "n": 600,
+      "avg": 0.065,
+      "max": 2.4
+     },
+     "findTarget": {
+      "n": 600,
+      "avg": 0.047,
+      "max": 3.1
+     },
+     "camera.follow": {
+      "n": 600,
+      "avg": 0.046,
+      "max": 6.1
+     },
+     "updateCutout": {
+      "n": 600,
+      "avg": 0.025,
+      "max": 1.2
+     },
+     "ui.setPrompt": {
+      "n": 600,
+      "avg": 0.017,
+      "max": 1
+     },
+     "updateFollowers": {
+      "n": 600,
+      "avg": 0.016,
+      "max": 0.9
+     },
+     "updateVehicles": {
+      "n": 600,
+      "avg": 0.015,
+      "max": 1.2
+     },
+     "fx78.update": {
+      "n": 600,
+      "avg": 0.012,
+      "max": 2.2
+     },
+     "join.update": {
+      "n": 600,
+      "avg": 0.009,
+      "max": 1
+     },
+     "Minimap.onStep": {
+      "n": 54,
+      "avg": 0.004,
+      "max": 0.7
+     },
+     "car79.update": {
+      "n": 600,
+      "avg": 0.003,
+      "max": 0.4
+     },
+     "updatePlaceLabel": {
+      "n": 108,
+      "avg": 0.003,
+      "max": 0.8
+     },
+     "Minimap.reveal": {
+      "n": 54,
+      "avg": 0.001,
+      "max": 0.6
+     }
+    },
+    "spikes": [
+     {
+      "i": 0,
+      "ms": 14.3,
+      "parts": {
+       "updateLogic": 3,
+       "hero.update": 3.8,
+       "map.update": 3.8
+      }
+     },
+     {
+      "i": 1,
+      "ms": 11.8,
+      "parts": {
+       "ui.layout": 1.2,
+       "hero.update": 0.8,
+       "map.update": 3.1,
+       "findTarget": 0.9
+      }
+     },
+     {
+      "i": 4,
+      "ms": 15.9,
+      "parts": {
+       "Minimap.onStep": 0.7,
+       "World.onStep": 6.8,
+       "updateLogic": 7,
+       "ui.layout": 1.8,
+       "map.update": 0.6,
+       "updateNavRing": 4.5
+      }
+     },
+     {
+      "i": 12,
+      "ms": 8.9,
+      "parts": {
+       "map.update": 2.9,
+       "lighting.update": 0.7
+      }
+     },
+     {
+      "i": 14,
+      "ms": 25.8,
+      "parts": {
+       "World.onStep": 0.7,
+       "updateLogic": 6.7,
+       "ui.layout": 11.3,
+       "map.update": 4.8,
+       "updateNavRing": 2.7
+      }
+     },
+     {
+      "i": 24,
+      "ms": 8.9,
+      "parts": {
+       "ui.layout": 2.8,
+       "map.update": 0.9,
+       "updateNavRing": 4.2
+      }
+     },
+     {
+      "i": 34,
+      "ms": 9.3,
+      "parts": {
+       "World.onStep": 1.1,
+       "updateLogic": 1.1,
+       "ui.layout": 1.8,
+       "map.update": 0.9,
+       "updateNavRing": 4
+      }
+     },
+     {
+      "i": 197,
+      "ms": 8.2,
+      "parts": {
+       "ui.layout": 1.3,
+       "map.update": 2.3,
+       "updateNavRing": 2.9
+      }
+     },
+     {
+      "i": 207,
+      "ms": 8.6,
+      "parts": {
+       "updateLogic": 1.1,
+       "ui.layout": 2.2,
+       "fx78.update": 0.8,
+       "updateNavRing": 2.4
+      }
+     },
+     {
+      "i": 300,
+      "ms": 8.5,
+      "parts": {
+       "ui.layout": 6.5,
+       "map.update": 1
+      }
+     },
+     {
+      "i": 323,
+      "ms": 8.4,
+      "parts": {
+       "updateLogic": 0.7,
+       "hero.update": 0.6,
+       "camera.follow": 6.1
+      }
+     },
+     {
+      "i": 327,
+      "ms": 12.1,
+      "parts": {}
+     },
+     {
+      "i": 352,
+      "ms": 8.9,
+      "parts": {
+       "ui.layout": 0.8,
+       "map.update": 0.9
+      }
+     },
+     {
+      "i": 399,
+      "ms": 8.3,
+      "parts": {
+       "updateLogic": 5.7,
+       "ui.layout": 1,
+       "map.update": 0.8
+      }
+     },
+     {
+      "i": 418,
+      "ms": 8.3,
+      "parts": {
+       "World.onStep": 0.8,
+       "updateLogic": 0.8,
+       "ui.layout": 2.2,
+       "updateCutout": 1.2,
+       "updateNavRing": 2.8
+      }
+     }
+    ]
+   },
+   "C": {
+    "renderMed": 16.7,
+    "renderNoShadowMed": 11.2,
+    "renderMax": 46.2
+   }
+  },
+  "world": {
+   "map": {
+    "id": "world",
+    "w": 120,
+    "h": 150,
+    "kind": "field",
+    "x": 73,
+    "y": 66,
+    "from": "poyo_village"
+   },
+   "A": {
+    "casters": {
+     "n": 96,
+     "small035": 22,
+     "small06": 59,
+     "small1": 78,
+     "triSmall06": 4504,
+     "noCull": 21,
+     "top": [
+      "BufferGeometry:44/2184tri/r3.3",
+      "body_merged:14/91584tri/r0.8",
+      "rigid_merged:7/2152tri/r0.6",
+      "tm83_hat:6/448tri/r0.3",
+      "landmark_poyo_village:5/1202tri/r3.4",
+      "landmark_rivel_castle_to:4/2800tri/r4.7",
+      "landmark_dow_village:4/528tri/r2.6",
+      "landmark_harbor:4/528tri/r2.7",
+      "mob76_straw:3/208tri/r0.5",
+      "world3d_world:2/36tri/r0.7",
+      "landmark_oblivion_cave:2/824tri/r3.3",
+      "landmark_lost_forest:1/118tri/r1.5"
+     ],
+     "topTri": [
+      "body_merged:14/91584tri",
+      "landmark_rivel_castle_to:4/2800tri",
+      "BufferGeometry:44/2184tri",
+      "rigid_merged:7/2152tri",
+      "landmark_poyo_village:5/1202tri",
+      "landmark_oblivion_cave:2/824tri",
+      "landmark_dow_village:4/528tri",
+      "landmark_harbor:4/528tri"
+     ]
+    },
+    "calls": 231,
+    "shadowCalls": 129,
+    "mainCalls": 102,
+    "tri": 391046,
+    "mainTri": 217984,
+    "meshes": 368,
+    "visibleMeshes": 358,
+    "castShadowAll": 226,
+    "castShadowVisible": 216,
+    "instanced": 25,
+    "batched": 4,
+    "sprites": 157,
+    "lights": 19,
+    "pointLights": 17,
+    "transparentMatsUses": 31,
+    "alphaTestUses": 14,
+    "materialsVisible": 116,
+    "programs": 69,
+    "geometries": 257,
+    "textures": 95,
+    "buffer": [
+     482,
+     628
+    ],
+    "shadowMap": 1024,
+    "joinShown": 1,
+    "shadowHalf": null,
+    "camDist": 24,
+    "pixelRatio": 1.25
+   },
+   "B": {
+    "frames": 600,
+    "wall": 1358,
+    "mean": 2.25,
+    "p50": 1.4,
+    "p90": 4.2,
+    "p99": 9.6,
+    "max": 64.9,
+    "over16": 1,
+    "over33": 1,
+    "tilesVisited": 13,
+    "moved": [
+     "73,66",
+     "74,66"
+    ],
+    "map": "world",
+    "parts": {
+     "map.update": {
+      "n": 600,
+      "avg": 0.749,
+      "max": 9.1
+     },
+     "updateLogic": {
+      "n": 600,
+      "avg": 0.41,
+      "max": 55.6
+     },
+     "ui.layout": {
+      "n": 600,
+      "avg": 0.35,
+      "max": 5.4
+     },
+     "World.onStep": {
+      "n": 23,
+      "avg": 0.139,
+      "max": 54.1
+     },
+     "lighting.update": {
+      "n": 600,
+      "avg": 0.09,
+      "max": 3.1
+     },
+     "updateNavRing": {
+      "n": 600,
+      "avg": 0.061,
+      "max": 3.7
+     },
+     "ui.show": {
+      "n": 600,
+      "avg": 0.054,
+      "max": 3.1
+     },
+     "join.update": {
+      "n": 600,
+      "avg": 0.049,
+      "max": 2.7
+     },
+     "hero.update": {
+      "n": 600,
+      "avg": 0.043,
+      "max": 2.9
+     },
+     "camera.follow": {
+      "n": 600,
+      "avg": 0.029,
+      "max": 3
+     },
+     "findTarget": {
+      "n": 237,
+      "avg": 0.024,
+      "max": 3.1
+     },
+     "updateCutout": {
+      "n": 600,
+      "avg": 0.017,
+      "max": 0.9
+     },
+     "fx78.update": {
+      "n": 600,
+      "avg": 0.014,
+      "max": 1.2
+     },
+     "updateFollowers": {
+      "n": 600,
+      "avg": 0.013,
+      "max": 1.1
+     },
+     "updateVehicles": {
+      "n": 600,
+      "avg": 0.011,
+      "max": 1.1
+     },
+     "ui.setPrompt": {
+      "n": 600,
+      "avg": 0.004,
+      "max": 0.4
+     },
+     "car79.update": {
+      "n": 600,
+      "avg": 0.001,
+      "max": 0.6
+     },
+     "updatePlaceLabel": {
+      "n": 45,
+      "avg": 0.001,
+      "max": 0.3
+     },
+     "Minimap.reveal": {
+      "n": 23,
+      "avg": 0,
+      "max": 0
+     },
+     "Minimap.onStep": {
+      "n": 23,
+      "avg": 0,
+      "max": 0.1
+     }
+    },
+    "spikes": [
+     {
+      "i": 0,
+      "ms": 8.6,
+      "parts": {
+       "updateLogic": 1,
+       "ui.layout": 1.2,
+       "map.update": 2.2,
+       "lighting.update": 0.7
+      }
+     },
+     {
+      "i": 4,
+      "ms": 64.9,
+      "parts": {
+       "World.onStep": 54.1,
+       "updateLogic": 55.6,
+       "ui.layout": 2.3,
+       "map.update": 3.1,
+       "camera.follow": 0.6,
+       "updateNavRing": 1.2
+      }
+     },
+     {
+      "i": 5,
+      "ms": 11.8,
+      "parts": {
+       "updateLogic": 4,
+       "ui.layout": 1.2,
+       "hero.update": 0.8,
+       "map.update": 2.9
+      }
+     },
+     {
+      "i": 6,
+      "ms": 10.7,
+      "parts": {
+       "updateLogic": 1,
+       "ui.layout": 0.6,
+       "map.update": 1.7,
+       "findTarget": 0.7
+      }
+     },
+     {
+      "i": 14,
+      "ms": 8.8,
+      "parts": {
+       "World.onStep": 0.6,
+       "updateLogic": 0.8,
+       "ui.layout": 3.6,
+       "ui.show": 2,
+       "map.update": 1.2
+      }
+     },
+     {
+      "i": 34,
+      "ms": 8.8,
+      "parts": {
+       "World.onStep": 0.7,
+       "updateLogic": 1.2,
+       "ui.layout": 4.3,
+       "map.update": 1.6,
+       "updateNavRing": 0.9
+      }
+     },
+     {
+      "i": 54,
+      "ms": 10.1,
+      "parts": {
+       "World.onStep": 3.4,
+       "updateLogic": 3.6,
+       "ui.layout": 1,
+       "ui.show": 0.8,
+       "map.update": 0.7,
+       "updateNavRing": 3.7
+      }
+     },
+     {
+      "i": 64,
+      "ms": 8.5,
+      "parts": {
+       "World.onStep": 1.3,
+       "updateLogic": 4.6,
+       "ui.layout": 1.6,
+       "updateNavRing": 1.4
+      }
+     },
+     {
+      "i": 160,
+      "ms": 11.9,
+      "parts": {
+       "ui.layout": 1.1,
+       "map.update": 9.1,
+       "lighting.update": 0.7
+      }
+     },
+     {
+      "i": 178,
+      "ms": 8.4,
+      "parts": {
+       "World.onStep": 1.8,
+       "updateLogic": 2.4,
+       "ui.layout": 2.2,
+       "updateVehicles": 0.7,
+       "map.update": 1.1
+      }
+     },
+     {
+      "i": 231,
+      "ms": 9.6,
+      "parts": {
+       "ui.layout": 5.4,
+       "map.update": 2.1,
+       "lighting.update": 1.3
+      }
+     }
+    ]
+   },
+   "C": {
+    "renderMed": 30.5,
+    "renderNoShadowMed": 12.4,
+    "renderMax": 267.2
+   }
+  },
+  "rivel_town": {
+   "map": {
+    "id": "rivel_town",
+    "w": 72,
+    "h": 60,
+    "kind": "town",
+    "x": 35,
+    "y": 52,
+    "from": "world"
+   },
+   "A": {
+    "casters": {
+     "n": 214,
+     "small035": 110,
+     "small06": 125,
+     "small1": 142,
+     "triSmall06": 27852,
+     "noCull": 36,
+     "top": [
+      "part:82/2424tri/r0.4",
+      "buildings:51/56138tri/r42.7",
+      "body_merged:20/126508tri/r0.8",
+      "rigid_merged:16/5536tri/r0.6",
+      "world3d_rivel_town:11/10620tri/r46.9",
+      "mob76_straw:9/624tri/r0.5",
+      "crests:7/3696tri/r8.8",
+      "env_town_kit:4/9172tri/r44.0",
+      "furniture:3/1036tri/r30.6",
+      "body:3/36tri/r0.5",
+      "head:3/36tri/r0.2",
+      "tm83_hat:3/224tri/r0.3",
+      "mob76_kerchief:2/290tri/r0.3"
+     ],
+     "topTri": [
+      "body_merged:20/126508tri",
+      "buildings:51/56138tri",
+      "world3d_rivel_town:11/10620tri",
+      "env_town_kit:4/9172tri",
+      "rigid_merged:16/5536tri",
+      "crests:7/3696tri",
+      "part:82/2424tri",
+      "furniture:3/1036tri"
+     ]
+    },
+    "calls": 425,
+    "shadowCalls": 258,
+    "mainCalls": 167,
+    "tri": 534990,
+    "mainTri": 265052,
+    "meshes": 491,
+    "visibleMeshes": 453,
+    "castShadowAll": 385,
+    "castShadowVisible": 347,
+    "instanced": 30,
+    "batched": 1,
+    "sprites": 47,
+    "lights": 7,
+    "pointLights": 5,
+    "transparentMatsUses": 35,
+    "alphaTestUses": 9,
+    "materialsVisible": 224,
+    "programs": 116,
+    "geometries": 297,
+    "textures": 118,
+    "buffer": [
+     482,
+     628
+    ],
+    "shadowMap": 1024,
+    "joinShown": 0,
+    "shadowHalf": null,
+    "camDist": 33.8,
+    "pixelRatio": 1.25
+   },
+   "B": {
+    "frames": 600,
+    "wall": 1845,
+    "mean": 3.04,
+    "p50": 2.8,
+    "p90": 5,
+    "p99": 9.2,
+    "max": 13.4,
+    "over16": 0,
+    "over33": 0,
+    "tilesVisited": 19,
+    "moved": [
+     "35,52",
+     "26,53"
+    ],
+    "map": "rivel_town",
+    "parts": {
+     "ui.layout": {
+      "n": 600,
+      "avg": 0.765,
+      "max": 5.4
+     },
+     "map.update": {
+      "n": 600,
+      "avg": 0.734,
+      "max": 8.1
+     },
+     "updateLogic": {
+      "n": 600,
+      "avg": 0.146,
+      "max": 5.1
+     },
+     "updateNavRing": {
+      "n": 600,
+      "avg": 0.137,
+      "max": 9.4
+     },
+     "lighting.update": {
+      "n": 600,
+      "avg": 0.104,
+      "max": 3.7
+     },
+     "ui.show": {
+      "n": 600,
+      "avg": 0.061,
+      "max": 2.2
+     },
+     "hero.update": {
+      "n": 600,
+      "avg": 0.039,
+      "max": 0.9
+     },
+     "findTarget": {
+      "n": 600,
+      "avg": 0.037,
+      "max": 1.9
+     },
+     "updateCutout": {
+      "n": 600,
+      "avg": 0.035,
+      "max": 1.5
+     },
+     "World.onStep": {
+      "n": 44,
+      "avg": 0.034,
+      "max": 3
+     },
+     "camera.follow": {
+      "n": 600,
+      "avg": 0.033,
+      "max": 3.1
+     },
+     "fx78.update": {
+      "n": 600,
+      "avg": 0.019,
+      "max": 3
+     },
+     "ui.setPrompt": {
+      "n": 600,
+      "avg": 0.015,
+      "max": 1
+     },
+     "updateFollowers": {
+      "n": 600,
+      "avg": 0.013,
+      "max": 2
+     },
+     "updateVehicles": {
+      "n": 600,
+      "avg": 0.008,
+      "max": 1.3
+     },
+     "join.update": {
+      "n": 600,
+      "avg": 0.008,
+      "max": 0.8
+     },
+     "Minimap.onStep": {
+      "n": 44,
+      "avg": 0.004,
+      "max": 0.8
+     },
+     "car79.update": {
+      "n": 600,
+      "avg": 0.002,
+      "max": 0.4
+     },
+     "updatePlaceLabel": {
+      "n": 88,
+      "avg": 0.002,
+      "max": 0.5
+     },
+     "Minimap.reveal": {
+      "n": 44,
+      "avg": 0.001,
+      "max": 0.6
+     }
+    },
+    "spikes": [
+     {
+      "i": 0,
+      "ms": 9.2,
+      "parts": {
+       "ui.layout": 2,
+       "map.update": 2,
+       "lighting.update": 1.4
+      }
+     },
+     {
+      "i": 4,
+      "ms": 8.2,
+      "parts": {
+       "updateLogic": 2,
+       "ui.layout": 2.1,
+       "map.update": 1.2,
+       "updateNavRing": 2.1
+      }
+     },
+     {
+      "i": 14,
+      "ms": 9.7,
+      "parts": {
+       "ui.layout": 2.8,
+       "map.update": 2.3,
+       "updateNavRing": 1.8
+      }
+     },
+     {
+      "i": 34,
+      "ms": 13.4,
+      "parts": {
+       "World.onStep": 0.7,
+       "updateLogic": 0.7,
+       "updateVehicles": 1.3,
+       "updateNavRing": 9.4
+      }
+     },
+     {
+      "i": 54,
+      "ms": 8.2,
+      "parts": {
+       "updateLogic": 0.6,
+       "ui.layout": 3.6,
+       "map.update": 1,
+       "updateNavRing": 1
+      }
+     },
+     {
+      "i": 65,
+      "ms": 8.7,
+      "parts": {
+       "updateLogic": 0.6,
+       "ui.layout": 5.4,
+       "map.update": 1.9
+      }
+     },
+     {
+      "i": 187,
+      "ms": 8.5,
+      "parts": {
+       "World.onStep": 3,
+       "updateLogic": 3,
+       "ui.layout": 1.5,
+       "map.update": 1.2,
+       "updateNavRing": 1.5
+      }
+     },
+     {
+      "i": 207,
+      "ms": 9.2,
+      "parts": {
+       "ui.layout": 4.5,
+       "map.update": 1.1,
+       "lighting.update": 0.9,
+       "updateNavRing": 1.9
+      }
+     },
+     {
+      "i": 252,
+      "ms": 10.5,
+      "parts": {
+       "ui.layout": 1,
+       "map.update": 8.1
+      }
+     },
+     {
+      "i": 338,
+      "ms": 9.2,
+      "parts": {
+       "World.onStep": 1,
+       "updateLogic": 1.1,
+       "ui.layout": 2.8,
+       "map.update": 1,
+       "updateNavRing": 2.5
+      }
+     }
+    ]
+   },
+   "C": {
+    "renderMed": 21.6,
+    "renderNoShadowMed": 13.9,
+    "renderMax": 92.4
+   }
+  },
+  "tradia": {
+   "map": {
+    "id": "tradia",
+    "w": 72,
+    "h": 44,
+    "kind": "town",
+    "x": 35,
+    "y": 40,
+    "from": "world_magicka"
+   },
+   "A": {
+    "casters": {
+     "n": 235,
+     "small035": 107,
+     "small06": 132,
+     "small1": 151,
+     "triSmall06": 22052,
+     "noCull": 33,
+     "top": [
+      "part:82/2424tri/r0.4",
+      "buildings:60/71246tri/r39.4",
+      "body_merged:19/120754tri/r0.8",
+      "rigid_merged:14/5144tri/r0.6",
+      "mob76_wizard:14/1112tri/r0.5",
+      "env_tradia:12/14552tri/r42.2",
+      "tower72_x72_tower:8/592tri/r6.2",
+      "furniture:6/4752tri/r22.4",
+      "BufferGeometry:5/204tri/r0.5",
+      "elevator_td_sky_elevator:4/5314tri/r18.0",
+      "body:3/36tri/r0.5",
+      "head:3/36tri/r0.2",
+      "tm83_hat:3/224tri/r0.3",
+      "mob76_beret:2/248tri/r0.3"
+     ],
+     "topTri": [
+      "body_merged:19/120754tri",
+      "buildings:60/71246tri",
+      "env_tradia:12/14552tri",
+      "elevator_td_sky_elevator:4/5314tri",
+      "rigid_merged:14/5144tri",
+      "furniture:6/4752tri",
+      "part:82/2424tri",
+      "mob76_wizard:14/1112tri"
+     ]
+    },
+    "calls": 459,
+    "shadowCalls": 281,
+    "mainCalls": 178,
+    "tri": 567758,
+    "mainTri": 280604,
+    "meshes": 419,
+    "visibleMeshes": 406,
+    "castShadowAll": 325,
+    "castShadowVisible": 313,
+    "instanced": 36,
+    "batched": 1,
+    "sprites": 86,
+    "lights": 8,
+    "pointLights": 6,
+    "transparentMatsUses": 30,
+    "alphaTestUses": 4,
+    "materialsVisible": 207,
+    "programs": 137,
+    "geometries": 465,
+    "textures": 159,
+    "buffer": [
+     482,
+     628
+    ],
+    "shadowMap": 1024,
+    "joinShown": 0,
+    "shadowHalf": null,
+    "camDist": 29.9,
+    "pixelRatio": 1.25
+   },
+   "B": {
+    "frames": 600,
+    "wall": 1504,
+    "mean": 2.49,
+    "p50": 2.4,
+    "p90": 3.2,
+    "p99": 6.6,
+    "max": 11.5,
+    "over16": 0,
+    "over33": 0,
+    "tilesVisited": 15,
+    "moved": [
+     "35,40",
+     "49,40"
+    ],
+    "map": "tradia",
+    "parts": {
+     "map.update": {
+      "n": 600,
+      "avg": 0.672,
+      "max": 8.7
+     },
+     "ui.layout": {
+      "n": 600,
+      "avg": 0.583,
+      "max": 4.4
+     },
+     "lighting.update": {
+      "n": 600,
+      "avg": 0.109,
+      "max": 3.9
+     },
+     "updateLogic": {
+      "n": 600,
+      "avg": 0.09,
+      "max": 2.5
+     },
+     "ui.show": {
+      "n": 600,
+      "avg": 0.05,
+      "max": 1.4
+     },
+     "updateNavRing": {
+      "n": 600,
+      "avg": 0.047,
+      "max": 1.8
+     },
+     "hero.update": {
+      "n": 600,
+      "avg": 0.046,
+      "max": 0.9
+     },
+     "findTarget": {
+      "n": 600,
+      "avg": 0.024,
+      "max": 1
+     },
+     "updateCutout": {
+      "n": 600,
+      "avg": 0.023,
+      "max": 1
+     },
+     "camera.follow": {
+      "n": 600,
+      "avg": 0.015,
+      "max": 0.8
+     },
+     "ui.setPrompt": {
+      "n": 600,
+      "avg": 0.015,
+      "max": 0.8
+     },
+     "World.onStep": {
+      "n": 14,
+      "avg": 0.013,
+      "max": 1.4
+     },
+     "fx78.update": {
+      "n": 600,
+      "avg": 0.012,
+      "max": 0.9
+     },
+     "updateVehicles": {
+      "n": 600,
+      "avg": 0.008,
+      "max": 0.9
+     },
+     "updateFollowers": {
+      "n": 600,
+      "avg": 0.007,
+      "max": 0.8
+     },
+     "join.update": {
+      "n": 600,
+      "avg": 0.006,
+      "max": 0.9
+     },
+     "car79.update": {
+      "n": 600,
+      "avg": 0.005,
+      "max": 0.8
+     },
+     "updatePlaceLabel": {
+      "n": 28,
+      "avg": 0.001,
+      "max": 0.7
+     },
+     "Minimap.onStep": {
+      "n": 14,
+      "avg": 0.001,
+      "max": 0.7
+     },
+     "Minimap.reveal": {
+      "n": 14,
+      "avg": 0,
+      "max": 0.1
+     }
+    },
+    "spikes": [
+     {
+      "i": 4,
+      "ms": 9.7,
+      "parts": {
+       "World.onStep": 1.4,
+       "updateLogic": 1.6,
+       "ui.layout": 4.4,
+       "map.update": 0.8,
+       "updateNavRing": 1.4
+      }
+     },
+     {
+      "i": 212,
+      "ms": 11.5,
+      "parts": {
+       "ui.show": 0.9,
+       "map.update": 8.7,
+       "lighting.update": 0.9
+      }
+     }
+    ]
+   },
+   "C": {
+    "renderMed": 21.8,
+    "renderNoShadowMed": 12.1,
+    "renderMax": 79.8
+   }
+  },
+  "world_magicka": {
+   "map": {
+    "id": "world_magicka",
+    "w": 120,
+    "h": 120,
+    "kind": "field",
+    "x": 68,
+    "y": 75,
+    "from": "magicka_city"
+   },
+   "A": {
+    "casters": {
+     "n": 76,
+     "small035": 16,
+     "small06": 30,
+     "small1": 50,
+     "triSmall06": 2388,
+     "noCull": 12,
+     "top": [
+      "BufferGeometry:17/676tri/r1.2",
+      "CylinderGeometry:14/392tri/r0.6",
+      "castle82_magicka:10/2020tri/r15.2",
+      "floating82_magicka:9/934tri/r5.7",
+      "tm83_hat:9/672tri/r0.3",
+      "body_merged:6/39296tri/r0.8",
+      "rigid_merged:6/1104tri/r0.6",
+      "landmark_origin_lab:3/424tri/r2.5",
+      "world3d_world_magicka:1/228tri/r24.0",
+      "landmark_tradia:1/3142tri/r3.8"
+     ],
+     "topTri": [
+      "body_merged:6/39296tri",
+      "landmark_tradia:1/3142tri",
+      "castle82_magicka:10/2020tri",
+      "rigid_merged:6/1104tri",
+      "floating82_magicka:9/934tri",
+      "BufferGeometry:17/676tri",
+      "tm83_hat:9/672tri",
+      "landmark_origin_lab:3/424tri"
+     ]
+    },
+    "calls": 220,
+    "shadowCalls": 88,
+    "mainCalls": 132,
+    "tri": 201362,
+    "mainTri": 133616,
+    "meshes": 231,
+    "visibleMeshes": 230,
+    "castShadowAll": 97,
+    "castShadowVisible": 97,
+    "instanced": 7,
+    "batched": 3,
+    "sprites": 36,
+    "lights": 10,
+    "pointLights": 8,
+    "transparentMatsUses": 22,
+    "alphaTestUses": 2,
+    "materialsVisible": 91,
+    "programs": 152,
+    "geometries": 620,
+    "textures": 161,
+    "buffer": [
+     482,
+     628
+    ],
+    "shadowMap": 1024,
+    "joinShown": 1,
+    "shadowHalf": null,
+    "camDist": 24,
+    "pixelRatio": 1.25
+   },
+   "B": {
+    "frames": 600,
+    "wall": 1730,
+    "mean": 2.85,
+    "p50": 2.4,
+    "p90": 5.1,
+    "p99": 8.4,
+    "max": 53.7,
+    "over16": 1,
+    "over33": 1,
+    "tilesVisited": 39,
+    "moved": [
+     "68,75",
+     "58,86"
+    ],
+    "map": "world_magicka",
+    "parts": {
+     "ui.layout": {
+      "n": 600,
+      "avg": 0.765,
+      "max": 4.4
+     },
+     "updateLogic": {
+      "n": 600,
+      "avg": 0.553,
+      "max": 44.6
+     },
+     "map.update": {
+      "n": 600,
+      "avg": 0.474,
+      "max": 3
+     },
+     "World.onStep": {
+      "n": 55,
+      "avg": 0.178,
+      "max": 43.6
+     },
+     "updateNavRing": {
+      "n": 600,
+      "avg": 0.13,
+      "max": 2.9
+     },
+     "lighting.update": {
+      "n": 600,
+      "avg": 0.129,
+      "max": 3.8
+     },
+     "join.update": {
+      "n": 600,
+      "avg": 0.064,
+      "max": 5
+     },
+     "ui.show": {
+      "n": 600,
+      "avg": 0.052,
+      "max": 1
+     },
+     "hero.update": {
+      "n": 600,
+      "avg": 0.051,
+      "max": 3.1
+     },
+     "findTarget": {
+      "n": 600,
+      "avg": 0.038,
+      "max": 2.7
+     },
+     "camera.follow": {
+      "n": 600,
+      "avg": 0.025,
+      "max": 3.2
+     },
+     "updateCutout": {
+      "n": 600,
+      "avg": 0.025,
+      "max": 2.3
+     },
+     "fx78.update": {
+      "n": 600,
+      "avg": 0.019,
+      "max": 0.9
+     },
+     "ui.setPrompt": {
+      "n": 600,
+      "avg": 0.015,
+      "max": 0.9
+     },
+     "updateFollowers": {
+      "n": 600,
+      "avg": 0.008,
+      "max": 1
+     },
+     "updateVehicles": {
+      "n": 600,
+      "avg": 0.006,
+      "max": 0.9
+     },
+     "Minimap.onStep": {
+      "n": 55,
+      "avg": 0.005,
+      "max": 0.7
+     },
+     "updatePlaceLabel": {
+      "n": 110,
+      "avg": 0.003,
+      "max": 0.8
+     },
+     "car79.update": {
+      "n": 600,
+      "avg": 0.002,
+      "max": 0.4
+     },
+     "Minimap.reveal": {
+      "n": 55,
+      "avg": 0.001,
+      "max": 0.7
+     }
+    },
+    "spikes": [
+     {
+      "i": 4,
+      "ms": 53.7,
+      "parts": {
+       "World.onStep": 43.6,
+       "updateLogic": 44.6,
+       "ui.layout": 4.3,
+       "map.update": 1.2,
+       "lighting.update": 0.8,
+       "updateNavRing": 1.7
+      }
+     },
+     {
+      "i": 14,
+      "ms": 8.4,
+      "parts": {
+       "World.onStep": 2.1,
+       "updateLogic": 3.3,
+       "ui.layout": 2,
+       "map.update": 1.1,
+       "updateNavRing": 1.8
+      }
+     },
+     {
+      "i": 64,
+      "ms": 9.7,
+      "parts": {
+       "updateLogic": 1.4,
+       "ui.layout": 3.4,
+       "map.update": 1,
+       "lighting.update": 0.9,
+       "updateNavRing": 1.9
+      }
+     },
+     {
+      "i": 142,
+      "ms": 8.8,
+      "parts": {
+       "World.onStep": 1,
+       "updateLogic": 4.3,
+       "ui.layout": 1.9,
+       "lighting.update": 0.9,
+       "updateNavRing": 1.2
+      }
+     },
+     {
+      "i": 182,
+      "ms": 8.4,
+      "parts": {
+       "World.onStep": 1.9,
+       "updateLogic": 2.8,
+       "ui.layout": 2.1,
+       "map.update": 1.2,
+       "updateNavRing": 1.2
+      }
+     },
+     {
+      "i": 475,
+      "ms": 8.5,
+      "parts": {
+       "World.onStep": 1,
+       "updateLogic": 1.7,
+       "ui.layout": 4.4,
+       "map.update": 0.8,
+       "updateNavRing": 1.4
+      }
+     }
+    ]
+   },
+   "C": {
+    "renderMed": 13,
+    "renderNoShadowMed": 9.3,
+    "renderMax": 21.9
+   }
+  }
+ },
+ "errors": []
+}

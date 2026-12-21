@@ -132,7 +132,7 @@
       { id: 'kf_hald', x: 8, y: 2, sprite: 'king', dir: 'down', wander: 0, hideIf: 'hald_confronted', talk: async function (c) {
         if ((root.State.data.inventory.ledger_record || 0) < 3) { await c.say('財務局長ハルド', ['私はハルド、財務局長だ。納税は義務であり、復興は希望だ。……用がないなら帰りたまえ。', (c.flag('elna_rescued') ? 'エルナ……君が逃げた帳簿は、どうせ誰にも読めん。' : '')].filter(Boolean)); return; }
         await c.say('財務局長ハルド', ['……三つの記録を揃えたか。存在しない復興事業、鉱山の魔物への送金、研究施設への支出。', '認めよう。だがそれは大宰相の命令だ。私はただ、国を守るための帳簿を書いた。', '衛兵！ この者たちを拘束しろ！']);
-        var r = await c.battle(['federal_captain', 'federal_soldier', 'federal_soldier'], { boss: true }); if (r === 'lost') { await root.World.gameOver(); return; } if (r !== 'won') return;
+        var r = await c.battle(['federal_captain', 'federal_soldier', 'federal_soldier'], { boss: true, bossRewardKey: 'enc_hald_guards' });   // v8.7 イベントの中ボス（通常の敵の出現とは別） if (r === 'lost') { await root.World.gameOver(); return; } if (r !== 'won') return;
         await c.msg(['ハルドは混乱に乗じて窓から逃げた。「王都へ……大宰相殿に……」']);
         c.setFlag('hald_confronted', true); c.setFlag('lab_known', true);
         await c.say('エルナ', ['逃げたわね。王都セントラ、大宰相セヴランのもとへ。', '記録は揃った。……問題は、これをどう使うか。一度に公開すれば、南区は暴動になる。監察官リーヴに託せば時間がかかる。被害者に直接返せば、政府は記録ごと消しに来る。']);
@@ -222,7 +222,15 @@
   ], warps: [{ x: 5, y: 8, to: 'kalion_city', tx: 23, ty: 19 }],
     npcs: [
       { id: 'kv_bartender', x: 2, y: 2, sprite: 'bartender', dir: 'down', wander: 0, talk: async function (c) { await c.tavern(); } },
-      { id: 'kv_drunk', x: 8, y: 4, sprite: 'villager_m', dir: 'down', wander: 0, talk: async function (c) { await c.say('酔った男', ['復興事業ってのはな、どこにもねえんだよ。俺は運送屋だ。鉱石を「砦」へ運んだ。帰りは空だ。', '王都の塔？ ありゃ大宰相の私邸だ。……おっと、聞かなかったことにしてくれ。']); } }
+      { id: 'kv_drunk', x: 8, y: 4, sprite: 'villager_m', dir: 'down', wander: 0, talk: async function (c) { await c.say('酔った男', ['復興事業ってのはな、どこにもねえんだよ。俺は運送屋だ。鉱石を「砦」へ運んだ。帰りは空だ。', '王都の塔？ ありゃ大宰相の私邸だ。……おっと、聞かなかったことにしてくれ。']); } },
+      // v6.7 ミナの加入場所：ダウの村 → カリオンの裏通りの酒場
+      { id: 'mina', x: 8, y: 6, sprite: 'mina', dir: 'left', wander: 0, talk: async function (c) {
+        if (c.hasCompanion('mina')) return;
+        await c.say('ミナ', ['あたしはミナ。ダウの村から来た宝探しよ。', 'この街じゃ、拾った宝まで税で持っていかれるの。……取り返す機会をうかがってたところ。', 'あんたたち、徴収官に目をつけられてるんでしょ？ 面白そうじゃない。宝箱を開けるのと逃げ足には自信があるの。仲間にしてよ！']);
+        var a = await c.choice('ミナを仲間にしますか？', ['はい', 'いいえ']);
+        if (a === 0) { c.join('mina'); await c.msg(['ミナが仲間になった！']); }
+        else await c.say('ミナ', ['ふーん。気が変わったら、この酒場にいるから。']);
+      } }
     ] });
 
   /* ---------- 地図から消えた村（サブ） ---------- */
@@ -361,6 +369,7 @@
     npcs: [
       { id: 'sk_valen', x: 5, y: 2, sprite: 'royal_guard', dir: 'down', wander: 0, talk: async function (c) {
         var d = root.State.data;
+        if (c.flag('kyle_oath_done') && d.party.indexOf('kyle') >= 0 && root.Bonds && root.Bonds.rescuePending('kyle_oath')) { await root.Bonds.rescue('kyle_oath', { ctx: 'npc' }); return; }   // v9.4.1 カイルが一騎打ちのあとに加入したとき：カイルを連れて会うと「カイルの誓い」を達成（報酬は既存のまま）
         if (c.flag('kyle_oath_done')) { await c.say('騎士団長ヴァレン', [c.flag('sevran_fallen') ? '大宰相は退いた。騎士団は王ではなく民に誓いを立て直す。……カイル、戻ってこいとは言わん。お前の道を行け。' : '通行証は渡した。王宮の奥に、帳簿の中枢がある。親衛隊長ドレクが守っている。']); return; }
         var n = ['testimony_1', 'testimony_2', 'testimony_3'].filter(function (f) { return d.flags[f]; }).length;
         if (n < 3) { await c.say('騎士団長ヴァレン', ['私はヴァレン。騎士団長だ。……王宮の通行証が欲しいのなら、理由を示せ。', '大宰相の帳簿を疑うなら、被害者の証言を三つ持ってこい。騎士の剣は、証拠のないところには抜かん。']); return; }
@@ -395,6 +404,15 @@
         await c.say('元兵士', ['証言……。ああ、する。俺が没収した家は三十二軒。全部覚えてる。', '帳簿には「納付遅延」とあった。だが現場で納付書を見せられたことが何度もある。俺は「記録が優先だ」と言った。……言わされたんじゃない。俺が言ったんだ。']);
         c.setFlag('testimony_3', true); await c.msg(['元兵士の証言を記録した。（証言 ' + ['testimony_1', 'testimony_2', 'testimony_3'].filter(function (f) { return root.State.data.flags[f]; }).length + '/3）']);
         await c.remark('kyle', ['「言わされたんじゃない、俺が言った」……。', 'それを言えるようになるまで、俺は何年かかった。'], 'kyle_remark_tavern');
+      } },
+      // v6.7 ルシアの加入場所：ダウの村の修行場 → 王都セントラの酒場
+      { id: 'lucia', x: 8, y: 6, sprite: 'lucia', dir: 'left', wander: 0, talk: async function (c) {
+        if (c.hasCompanion('lucia')) return;
+        if (!c.flag('learned_dow') || !c.flag('learned_ema')) { await c.say('ルシア', ['私はルシア。師匠ハケイの一番弟子……のつもり。', '波形と移動平均の教えを修めた人となら、一緒に旅をしてもいい。']); return; }
+        await c.say('ルシア', ['私はルシア。師匠ハケイの一番弟子……のつもり。', '師匠に言われて、山を越えたこの国の「波」を見に来たの。', 'あなた、師匠の教えを二つも修めたのね。私は「波を読む力」をもっと高めたい。一緒に行かせて。']);
+        var a = await c.choice('ルシアを仲間にしますか？', ['はい', 'いいえ']);
+        if (a === 0) { c.join('lucia'); await c.msg(['ルシアが仲間になった！']); }
+        else await c.say('ルシア', ['そう。……私はしばらく、この街の波を見ている。']);
       } }
     ] });
   K.innInterior('sentra_inn', '王都の宿', 'sentra_capital', 6, 24, 60);

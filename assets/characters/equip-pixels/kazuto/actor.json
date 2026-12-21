@@ -1,0 +1,1719 @@
+{
+ "menuBase": "menu",
+ "materials": {
+  "shield": {
+   "z": 30,
+   "layers": [
+    {
+     "part": "shield_f"
+    },
+    {
+     "part": "shield_t",
+     "tint": "main",
+     "onlyColor": true
+    },
+    {
+     "part": "shield_e"
+    }
+   ]
+  },
+  "head_hat": {
+   "z": 20,
+   "base": "base_hat",
+   "layers": [
+    {
+     "part": "head_hat_t",
+     "tint": "main"
+    },
+    {
+     "part": "head_hat_f"
+    }
+   ],
+   "generated": true
+  },
+  "head_cap": {
+   "z": 20,
+   "base": "base_cap",
+   "layers": [
+    {
+     "part": "head_cap_t",
+     "tint": "main"
+    },
+    {
+     "part": "head_cap_f",
+     "optional": true
+    }
+   ],
+   "generated": true
+  },
+  "head_circlet": {
+   "z": 21,
+   "layers": [
+    {
+     "part": "head_circlet_t",
+     "tint": "main"
+    },
+    {
+     "part": "head_circlet_f"
+    }
+   ],
+   "generated": true
+  },
+  "armor_robe": {
+   "z": 10,
+   "covers": [
+    "body",
+    "sleeve"
+   ],
+   "generated": true,
+   "layers": [
+    {
+     "part": "jf_x",
+     "erase": true,
+     "optional": true
+    },
+    {
+     "part": "jf_capehem_f",
+     "optional": true
+    },
+    {
+     "part": "jf_cloth_t",
+     "tint": "main"
+    },
+    {
+     "part": "jf_skirt_t",
+     "tint": "main",
+     "optional": true
+    },
+    {
+     "part": "jf_skirt_f",
+     "optional": true
+    }
+   ],
+   "over": {
+    "z": 45,
+    "layers": [
+     {
+      "part": "jf_sleeve_t",
+      "tint": "main",
+      "optional": true
+     },
+     {
+      "part": "jf_sleeve_f",
+      "optional": true
+     }
+    ]
+   }
+  },
+  "item:knight_sword": {
+   "z": 40,
+   "art": "sword_knight",
+   "layers": [
+    {
+     "part": "art_sword_knight"
+    }
+   ],
+   "hand": true
+  },
+  "item:sage_staff": {
+   "z": 40,
+   "art": "staff_sage",
+   "layers": [
+    {
+     "part": "art_staff_sage"
+    }
+   ],
+   "hand": true
+  },
+  "item:crater_axe": {
+   "z": 40,
+   "art": "axe_battle",
+   "layers": [
+    {
+     "part": "art_axe_battle"
+    }
+   ],
+   "hand": true
+  },
+  "item:crash_axe": {
+   "z": 40,
+   "art": "axe_battle",
+   "layers": [
+    {
+     "part": "art_axe_battle"
+    }
+   ],
+   "hand": true
+  },
+  "item:t68_dark_axe": {
+   "z": 40,
+   "art": "axe_battle",
+   "layers": [
+    {
+     "part": "art_axe_battle"
+    }
+   ],
+   "hand": true
+  },
+  "item:bu_garon_axe": {
+   "z": 40,
+   "art": "axe_battle",
+   "layers": [
+    {
+     "part": "art_axe_battle"
+    }
+   ],
+   "hand": true
+  },
+  "item:bu_zarg_chainbreaker": {
+   "z": 40,
+   "art": "axe_battle",
+   "layers": [
+    {
+     "part": "art_axe_battle"
+    }
+   ],
+   "hand": true
+  },
+  "item:knight_shield": {
+   "z": 30,
+   "art": "shield_knight",
+   "layers": [
+    {
+     "part": "art_shield_knight"
+    }
+   ]
+  },
+  "item:knight_helm": {
+   "z": 20,
+   "art": "helm_knight",
+   "layers": [
+    {
+     "part": "art_helm_knight"
+    }
+   ],
+   "base": "base_helm"
+  }
+ },
+ "views": {
+  "menu": {
+   "src": "assets/characters/companions/kazuto.png",
+   "w": 249,
+   "h": 258,
+   "dir": "front",
+   "pivot": [
+    124,
+    257
+   ],
+   "body": {
+    "x0": 45,
+    "y0": 0,
+    "x1": 206,
+    "y1": 258
+   },
+   "frame": {
+    "x0": -2,
+    "y0": -29,
+    "x1": 251,
+    "y1": 258
+   },
+   "grip": {
+    "x": 56,
+    "y": 146,
+    "order": "剣：拳の下に鍔（剣を後に描く）／槍・斧：柄の上に拳を描き直す"
+   },
+   "offhand": {
+    "x": 198,
+    "y": 155,
+    "order": "盾：左の拳と前腕の上（体・鎧の後に描く）"
+   },
+   "parts": {
+    "base_plain": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/base_plain.png?v=858334a7",
+     "x": 28,
+     "y": 0,
+     "w": 215,
+     "h": 258
+    },
+    "armor_shape_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/armor_shape_f.png?v=2b32b0a1",
+     "x": 47,
+     "y": 60,
+     "w": 157,
+     "h": 198
+    },
+    "armor_heavy_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/armor_heavy_t.png?v=ece52585",
+     "x": 48,
+     "y": 60,
+     "w": 156,
+     "h": 195
+    },
+    "armor_light_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/armor_light_t.png?v=5c2975ac",
+     "x": 48,
+     "y": 60,
+     "w": 156,
+     "h": 195
+    },
+    "shield_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/shield_f.png?v=b9a4d180",
+     "x": 154,
+     "y": 67,
+     "w": 89,
+     "h": 176
+    },
+    "shield_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/shield_t.png?v=de20751f",
+     "x": 154,
+     "y": 67,
+     "w": 89,
+     "h": 176
+    },
+    "shield_e": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/shield_e.png?v=7ac34e58",
+     "x": 156,
+     "y": 69,
+     "w": 85,
+     "h": 166
+    },
+    "weapon_sword": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/weapon_sword.png?v=9b509588",
+     "x": 0,
+     "y": 146,
+     "w": 85,
+     "h": 106
+    },
+    "hand": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/hand.png?v=d501bded",
+     "x": 45,
+     "y": 127,
+     "w": 25,
+     "h": 36
+    },
+    "base_helm": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/base_helm.png?v=fa80b309",
+     "x": 28,
+     "y": 2,
+     "w": 215,
+     "h": 256
+    },
+    "head_helm_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/head_helm_t.png?v=923a2e8e",
+     "x": 94,
+     "y": 3,
+     "w": 67,
+     "h": 56
+    },
+    "head_helm_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/head_helm_f.png?v=3ba04b79",
+     "x": 93,
+     "y": 2,
+     "w": 69,
+     "h": 58
+    },
+    "weapon_spear": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/weapon_spear.png?v=10e02504",
+     "x": 38,
+     "y": 0,
+     "w": 30,
+     "h": 245
+    },
+    "weapon_axe": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/weapon_axe.png?v=3e71cd5f",
+     "x": 21,
+     "y": 73,
+     "w": 42,
+     "h": 101
+    },
+    "weapon_dagger": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/weapon_dagger.png?v=068e8621",
+     "x": 44,
+     "y": 90,
+     "w": 22,
+     "h": 74
+    },
+    "weapon_bow": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/weapon_bow.png?v=549da815",
+     "x": 52,
+     "y": 76,
+     "w": 28,
+     "h": 139
+    },
+    "weapon_staff_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/weapon_staff_t.png?v=5f234771",
+     "x": 47,
+     "y": 3,
+     "w": 19,
+     "h": 19
+    },
+    "weapon_staff_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/weapon_staff_f.png?v=d98a7a3b",
+     "x": 43,
+     "y": 0,
+     "w": 27,
+     "h": 257
+    },
+    "jf_cloth_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_cloth_t.png?v=d3a4bd75",
+     "x": 52,
+     "y": 60,
+     "w": 145,
+     "h": 160
+    },
+    "jf_cape_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_cape_t.png?v=ce2894ae",
+     "x": 46,
+     "y": 90,
+     "w": 160,
+     "h": 168
+    },
+    "jf_capeup_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_capeup_t.png?v=ce2894ae",
+     "x": 46,
+     "y": 90,
+     "w": 160,
+     "h": 168
+    },
+    "jf_skirt_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_skirt_t.png?v=a84fcf6d",
+     "x": 56,
+     "y": 152,
+     "w": 138,
+     "h": 89
+    },
+    "jf_skirt_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_skirt_f.png?v=cb00cd68",
+     "x": 54,
+     "y": 154,
+     "w": 142,
+     "h": 91
+    },
+    "jf_sleeve_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_sleeve_t.png?v=f87f1ef7",
+     "x": 39,
+     "y": 70,
+     "w": 171,
+     "h": 73
+    },
+    "jf_sleeve_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_sleeve_f.png?v=fc93cf7d",
+     "x": 37,
+     "y": 69,
+     "w": 175,
+     "h": 79
+    },
+    "base_cap": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/base_cap.png?v=e2108f64",
+     "x": 28,
+     "y": 1,
+     "w": 215,
+     "h": 257
+    },
+    "head_cap_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/head_cap_t.png?v=ca7cb4c4",
+     "x": 95,
+     "y": 1,
+     "w": 65,
+     "h": 36
+    },
+    "head_cap_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/head_cap_f.png?v=a261416b",
+     "x": 94,
+     "y": 0,
+     "w": 67,
+     "h": 38
+    },
+    "head_circlet_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/head_circlet_t.png?v=9cf3a5b7",
+     "x": 95,
+     "y": 24,
+     "w": 65,
+     "h": 12
+    },
+    "head_circlet_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/head_circlet_f.png?v=10decde8",
+     "x": 94,
+     "y": 23,
+     "w": 67,
+     "h": 14
+    },
+    "base_hat": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/base_hat.png?v=7f8ead43",
+     "x": 28,
+     "y": 0,
+     "w": 215,
+     "h": 258
+    },
+    "jf_pl_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_pl_t.png?v=e2b0a44c",
+     "x": 78,
+     "y": 61,
+     "w": 98,
+     "h": 16
+    },
+    "jf_pl_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_pl_f.png?v=d8a30c5c",
+     "x": 77,
+     "y": 60,
+     "w": 100,
+     "h": 18
+    },
+    "jf_mt_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_mt_t.png?v=587ffd08",
+     "x": 47,
+     "y": 59,
+     "w": 156,
+     "h": 45
+    },
+    "jf_mt_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_mt_f.png?v=507fc033",
+     "x": 46,
+     "y": 60,
+     "w": 158,
+     "h": 45
+    },
+    "head_hat_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/head_hat_t.png?v=67ddd11d",
+     "x": 82,
+     "y": -26,
+     "w": 91,
+     "h": 66
+    },
+    "head_hat_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/head_hat_f.png?v=a4a029d6",
+     "x": 81,
+     "y": -27,
+     "w": 93,
+     "h": 68
+    },
+    "art_sword_knight": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/art_sword_knight__menu.png?v=1a895b42",
+     "x": 0,
+     "y": 156,
+     "w": 64,
+     "h": 95
+    },
+    "art_staff_sage": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/art_staff_sage__menu.png?v=f892c6f9",
+     "x": 16,
+     "y": 0,
+     "w": 79,
+     "h": 258
+    },
+    "art_axe_battle": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/art_axe_battle__menu.png?v=d571121a",
+     "x": 8,
+     "y": 71,
+     "w": 59,
+     "h": 103
+    },
+    "art_shield_knight": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/art_shield_knight__menu.png?v=2d578a11",
+     "x": 153,
+     "y": 66,
+     "w": 92,
+     "h": 179
+    },
+    "art_helm_knight": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/art_helm_knight__menu.png?v=b8e5cab7",
+     "x": 90,
+     "y": 0,
+     "w": 76,
+     "h": 85
+    }
+   }
+  },
+  "front": {
+   "src": "assets/characters/party-directions-add68/sprites/kazuto/front.png",
+   "w": 320,
+   "h": 320,
+   "dir": "front",
+   "pivot": [
+    160,
+    304
+   ],
+   "body": {
+    "x0": 85,
+    "y0": 46,
+    "x1": 246,
+    "y1": 304
+   },
+   "grip": {
+    "x": 96,
+    "y": 192,
+    "order": "剣：拳の下に鍔（剣を後に描く）／槍・斧：柄の上に拳を描き直す"
+   },
+   "offhand": {
+    "x": 238,
+    "y": 201,
+    "order": "盾：左の拳と前腕の上（体・鎧の後に描く）"
+   },
+   "from": "menu",
+   "parts": {
+    "base_plain": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/base_plain.png?v=858334a7",
+     "x": 68,
+     "y": 46,
+     "w": 215,
+     "h": 258
+    },
+    "armor_shape_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/armor_shape_f.png?v=2b32b0a1",
+     "x": 87,
+     "y": 106,
+     "w": 157,
+     "h": 198
+    },
+    "armor_heavy_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/armor_heavy_t.png?v=ece52585",
+     "x": 88,
+     "y": 106,
+     "w": 156,
+     "h": 195
+    },
+    "armor_light_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/armor_light_t.png?v=5c2975ac",
+     "x": 88,
+     "y": 106,
+     "w": 156,
+     "h": 195
+    },
+    "shield_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/shield_f.png?v=b9a4d180",
+     "x": 194,
+     "y": 113,
+     "w": 89,
+     "h": 176
+    },
+    "shield_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/shield_t.png?v=de20751f",
+     "x": 194,
+     "y": 113,
+     "w": 89,
+     "h": 176
+    },
+    "shield_e": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/shield_e.png?v=7ac34e58",
+     "x": 196,
+     "y": 115,
+     "w": 85,
+     "h": 166
+    },
+    "weapon_sword": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/weapon_sword.png?v=9b509588",
+     "x": 40,
+     "y": 192,
+     "w": 85,
+     "h": 106
+    },
+    "hand": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/hand.png?v=d501bded",
+     "x": 85,
+     "y": 173,
+     "w": 25,
+     "h": 36
+    },
+    "base_helm": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/base_helm.png?v=fa80b309",
+     "x": 68,
+     "y": 48,
+     "w": 215,
+     "h": 256
+    },
+    "head_helm_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/head_helm_t.png?v=923a2e8e",
+     "x": 134,
+     "y": 49,
+     "w": 67,
+     "h": 56
+    },
+    "head_helm_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/head_helm_f.png?v=3ba04b79",
+     "x": 133,
+     "y": 48,
+     "w": 69,
+     "h": 58
+    },
+    "weapon_spear": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/weapon_spear.png?v=10e02504",
+     "x": 78,
+     "y": 46,
+     "w": 30,
+     "h": 245
+    },
+    "weapon_axe": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/weapon_axe.png?v=3e71cd5f",
+     "x": 61,
+     "y": 119,
+     "w": 42,
+     "h": 101
+    },
+    "weapon_dagger": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/weapon_dagger.png?v=068e8621",
+     "x": 84,
+     "y": 136,
+     "w": 22,
+     "h": 74
+    },
+    "weapon_bow": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/weapon_bow.png?v=549da815",
+     "x": 92,
+     "y": 122,
+     "w": 28,
+     "h": 139
+    },
+    "weapon_staff_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/weapon_staff_t.png?v=5f234771",
+     "x": 87,
+     "y": 49,
+     "w": 19,
+     "h": 19
+    },
+    "weapon_staff_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/weapon_staff_f.png?v=d98a7a3b",
+     "x": 83,
+     "y": 46,
+     "w": 27,
+     "h": 257
+    },
+    "jf_cloth_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_cloth_t.png?v=d3a4bd75",
+     "x": 92,
+     "y": 106,
+     "w": 145,
+     "h": 160
+    },
+    "jf_cape_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_cape_t.png?v=ce2894ae",
+     "x": 86,
+     "y": 136,
+     "w": 160,
+     "h": 168
+    },
+    "jf_capeup_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_capeup_t.png?v=ce2894ae",
+     "x": 86,
+     "y": 136,
+     "w": 160,
+     "h": 168
+    },
+    "jf_skirt_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_skirt_t.png?v=a84fcf6d",
+     "x": 96,
+     "y": 198,
+     "w": 138,
+     "h": 89
+    },
+    "jf_skirt_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_skirt_f.png?v=cb00cd68",
+     "x": 94,
+     "y": 200,
+     "w": 142,
+     "h": 91
+    },
+    "jf_sleeve_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_sleeve_t.png?v=f87f1ef7",
+     "x": 79,
+     "y": 116,
+     "w": 171,
+     "h": 73
+    },
+    "jf_sleeve_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_sleeve_f.png?v=fc93cf7d",
+     "x": 77,
+     "y": 115,
+     "w": 175,
+     "h": 79
+    },
+    "base_cap": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/base_cap.png?v=e2108f64",
+     "x": 68,
+     "y": 47,
+     "w": 215,
+     "h": 257
+    },
+    "head_cap_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/head_cap_t.png?v=ca7cb4c4",
+     "x": 135,
+     "y": 47,
+     "w": 65,
+     "h": 36
+    },
+    "head_cap_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/head_cap_f.png?v=a261416b",
+     "x": 134,
+     "y": 46,
+     "w": 67,
+     "h": 38
+    },
+    "head_circlet_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/head_circlet_t.png?v=9cf3a5b7",
+     "x": 135,
+     "y": 70,
+     "w": 65,
+     "h": 12
+    },
+    "head_circlet_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/head_circlet_f.png?v=10decde8",
+     "x": 134,
+     "y": 69,
+     "w": 67,
+     "h": 14
+    },
+    "base_hat": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/base_hat.png?v=7f8ead43",
+     "x": 68,
+     "y": 46,
+     "w": 215,
+     "h": 258
+    },
+    "jf_pl_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_pl_t.png?v=e2b0a44c",
+     "x": 118,
+     "y": 107,
+     "w": 98,
+     "h": 16
+    },
+    "jf_pl_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_pl_f.png?v=d8a30c5c",
+     "x": 117,
+     "y": 106,
+     "w": 100,
+     "h": 18
+    },
+    "jf_mt_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_mt_t.png?v=587ffd08",
+     "x": 87,
+     "y": 105,
+     "w": 156,
+     "h": 45
+    },
+    "jf_mt_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/jf_mt_f.png?v=507fc033",
+     "x": 86,
+     "y": 106,
+     "w": 158,
+     "h": 45
+    },
+    "head_hat_t": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/head_hat_t.png?v=67ddd11d",
+     "x": 122,
+     "y": 20,
+     "w": 91,
+     "h": 66
+    },
+    "head_hat_f": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/head_hat_f.png?v=a4a029d6",
+     "x": 121,
+     "y": 19,
+     "w": 93,
+     "h": 68
+    },
+    "art_sword_knight": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/art_sword_knight__menu.png?v=1a895b42",
+     "x": 40,
+     "y": 202,
+     "w": 64,
+     "h": 95
+    },
+    "art_staff_sage": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/art_staff_sage__menu.png?v=f892c6f9",
+     "x": 56,
+     "y": 46,
+     "w": 79,
+     "h": 258
+    },
+    "art_axe_battle": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/art_axe_battle__menu.png?v=d571121a",
+     "x": 48,
+     "y": 117,
+     "w": 59,
+     "h": 103
+    },
+    "art_shield_knight": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/art_shield_knight__menu.png?v=2d578a11",
+     "x": 193,
+     "y": 112,
+     "w": 92,
+     "h": 179
+    },
+    "art_helm_knight": {
+     "url": "assets/characters/equip-pixels/kazuto/menu/art_helm_knight__menu.png?v=b8e5cab7",
+     "x": 130,
+     "y": 46,
+     "w": 76,
+     "h": 85
+    }
+   }
+  },
+  "back": {
+   "src": "assets/characters/party-directions-add68/sprites/kazuto/back.png",
+   "w": 320,
+   "h": 320,
+   "dir": "back",
+   "pivot": [
+    160,
+    304
+   ],
+   "body": {
+    "x0": 68,
+    "y0": 47,
+    "x1": 301,
+    "y1": 304
+   },
+   "frame": {
+    "x0": -2,
+    "y0": -2,
+    "x1": 322,
+    "y1": 320
+   },
+   "grip": {
+    "x": 251,
+    "y": 181,
+    "order": "剣：正面の剣を左右に返して右手（マントの陰）の先に置く／槍・斧：柄の上に拳を描き直す"
+   },
+   "offhand": {
+    "x": 108,
+    "y": 205,
+    "order": "盾：左腕の外側（体の後ろの左腕の上）"
+   },
+   "parts": {
+    "base_plain": {
+     "url": "assets/characters/equip-pixels/kazuto/back/base_plain.png?v=7e095b08",
+     "x": 68,
+     "y": 47,
+     "w": 233,
+     "h": 257
+    },
+    "armor_shape_f": {
+     "url": "assets/characters/equip-pixels/kazuto/back/armor_shape_f.png?v=21991e42",
+     "x": 82,
+     "y": 110,
+     "w": 167,
+     "h": 194
+    },
+    "armor_heavy_t": {
+     "url": "assets/characters/equip-pixels/kazuto/back/armor_heavy_t.png?v=45383ba6",
+     "x": 82,
+     "y": 112,
+     "w": 167,
+     "h": 189
+    },
+    "armor_light_t": {
+     "url": "assets/characters/equip-pixels/kazuto/back/armor_light_t.png?v=0e5a8197",
+     "x": 82,
+     "y": 112,
+     "w": 167,
+     "h": 189
+    },
+    "shield_f": {
+     "url": "assets/characters/equip-pixels/kazuto/back/shield_f.png?v=42a878c8",
+     "x": 68,
+     "y": 111,
+     "w": 86,
+     "h": 190
+    },
+    "shield_t": {
+     "url": "assets/characters/equip-pixels/kazuto/back/shield_t.png?v=bd8dbb60",
+     "x": 68,
+     "y": 111,
+     "w": 86,
+     "h": 190
+    },
+    "shield_e": {
+     "url": "assets/characters/equip-pixels/kazuto/back/shield_e.png?v=6c4ed529",
+     "x": 71,
+     "y": 114,
+     "w": 81,
+     "h": 185
+    },
+    "hand": {
+     "url": "assets/characters/equip-pixels/kazuto/back/hand.png?v=00a44aff",
+     "x": 236,
+     "y": 153,
+     "w": 17,
+     "h": 30
+    },
+    "base_helm": {
+     "url": "assets/characters/equip-pixels/kazuto/back/base_helm.png?v=ddb584c0",
+     "x": 68,
+     "y": 47,
+     "w": 233,
+     "h": 257
+    },
+    "head_helm_t": {
+     "url": "assets/characters/equip-pixels/kazuto/back/head_helm_t.png?v=d504f832",
+     "x": 133,
+     "y": 44,
+     "w": 66,
+     "h": 49
+    },
+    "head_helm_f": {
+     "url": "assets/characters/equip-pixels/kazuto/back/head_helm_f.png?v=e1c7c61c",
+     "x": 132,
+     "y": 43,
+     "w": 68,
+     "h": 51
+    },
+    "weapon_sword": {
+     "url": "assets/characters/equip-pixels/kazuto/back/weapon_sword.png?v=c333c38b",
+     "x": 223,
+     "y": 181,
+     "w": 85,
+     "h": 106
+    },
+    "weapon_spear": {
+     "url": "assets/characters/equip-pixels/kazuto/back/weapon_spear.png?v=b54e87ef",
+     "x": 240,
+     "y": 31,
+     "w": 29,
+     "h": 249
+    },
+    "weapon_axe": {
+     "url": "assets/characters/equip-pixels/kazuto/back/weapon_axe.png?v=f8c13494",
+     "x": 245,
+     "y": 108,
+     "w": 41,
+     "h": 101
+    },
+    "weapon_dagger": {
+     "url": "assets/characters/equip-pixels/kazuto/back/weapon_dagger.png?v=387fa12c",
+     "x": 242,
+     "y": 125,
+     "w": 21,
+     "h": 74
+    },
+    "weapon_bow": {
+     "url": "assets/characters/equip-pixels/kazuto/back/weapon_bow.png?v=8b063957",
+     "x": 228,
+     "y": 111,
+     "w": 28,
+     "h": 138
+    },
+    "weapon_staff_t": {
+     "url": "assets/characters/equip-pixels/kazuto/back/weapon_staff_t.png?v=5f234771",
+     "x": 242,
+     "y": 12,
+     "w": 19,
+     "h": 19
+    },
+    "weapon_staff_f": {
+     "url": "assets/characters/equip-pixels/kazuto/back/weapon_staff_f.png?v=e6debf09",
+     "x": 238,
+     "y": 5,
+     "w": 27,
+     "h": 298
+    },
+    "jf_cloth_t": {
+     "url": "assets/characters/equip-pixels/kazuto/back/jf_cloth_t.png?v=a400cd44",
+     "x": 100,
+     "y": 110,
+     "w": 146,
+     "h": 152
+    },
+    "jf_cape_t": {
+     "url": "assets/characters/equip-pixels/kazuto/back/jf_cape_t.png?v=a4bc0b21",
+     "x": 68,
+     "y": 100,
+     "w": 233,
+     "h": 204
+    },
+    "jf_x": {
+     "url": "assets/characters/equip-pixels/kazuto/back/jf_x.png?v=38e7a1b5",
+     "x": 68,
+     "y": 216,
+     "w": 233,
+     "h": 88
+    },
+    "jf_capeup_t": {
+     "url": "assets/characters/equip-pixels/kazuto/back/jf_capeup_t.png?v=23fba6df",
+     "x": 71,
+     "y": 100,
+     "w": 230,
+     "h": 116
+    },
+    "jf_capehem_t": {
+     "url": "assets/characters/equip-pixels/kazuto/back/jf_capehem_t.png?v=5e7fbbe6",
+     "x": 71,
+     "y": 216,
+     "w": 228,
+     "h": 9
+    },
+    "jf_capehem_f": {
+     "url": "assets/characters/equip-pixels/kazuto/back/jf_capehem_f.png?v=c739cfe2",
+     "x": 71,
+     "y": 216,
+     "w": 228,
+     "h": 9
+    },
+    "jf_skirt_t": {
+     "url": "assets/characters/equip-pixels/kazuto/back/jf_skirt_t.png?v=f9debdbb",
+     "x": 96,
+     "y": 205,
+     "w": 153,
+     "h": 84
+    },
+    "jf_skirt_f": {
+     "url": "assets/characters/equip-pixels/kazuto/back/jf_skirt_f.png?v=7122549c",
+     "x": 94,
+     "y": 207,
+     "w": 158,
+     "h": 86
+    },
+    "base_cap": {
+     "url": "assets/characters/equip-pixels/kazuto/back/base_cap.png?v=e82cfb10",
+     "x": 68,
+     "y": 47,
+     "w": 233,
+     "h": 257
+    },
+    "head_cap_t": {
+     "url": "assets/characters/equip-pixels/kazuto/back/head_cap_t.png?v=98f278e9",
+     "x": 137,
+     "y": 42,
+     "w": 59,
+     "h": 38
+    },
+    "head_cap_f": {
+     "url": "assets/characters/equip-pixels/kazuto/back/head_cap_f.png?v=3f373f2d",
+     "x": 136,
+     "y": 41,
+     "w": 61,
+     "h": 40
+    },
+    "head_circlet_t": {
+     "url": "assets/characters/equip-pixels/kazuto/back/head_circlet_t.png?v=1dc2f9d9",
+     "x": 136,
+     "y": 71,
+     "w": 61,
+     "h": 12
+    },
+    "head_circlet_f": {
+     "url": "assets/characters/equip-pixels/kazuto/back/head_circlet_f.png?v=dee494ee",
+     "x": 135,
+     "y": 70,
+     "w": 63,
+     "h": 14
+    },
+    "base_hat": {
+     "url": "assets/characters/equip-pixels/kazuto/back/base_hat.png?v=f766fe12",
+     "x": 68,
+     "y": 47,
+     "w": 233,
+     "h": 257
+    },
+    "jf_pl_t": {
+     "url": "assets/characters/equip-pixels/kazuto/back/jf_pl_t.png?v=846775cf",
+     "x": 120,
+     "y": 95,
+     "w": 92,
+     "h": 16
+    },
+    "jf_pl_f": {
+     "url": "assets/characters/equip-pixels/kazuto/back/jf_pl_f.png?v=3368876d",
+     "x": 119,
+     "y": 94,
+     "w": 94,
+     "h": 18
+    },
+    "jf_mt_t": {
+     "url": "assets/characters/equip-pixels/kazuto/back/jf_mt_t.png?v=9a40ca89",
+     "x": 90,
+     "y": 93,
+     "w": 166,
+     "h": 47
+    },
+    "jf_mt_f": {
+     "url": "assets/characters/equip-pixels/kazuto/back/jf_mt_f.png?v=fbc9a773",
+     "x": 89,
+     "y": 95,
+     "w": 168,
+     "h": 46
+    },
+    "head_hat_t": {
+     "url": "assets/characters/equip-pixels/kazuto/back/head_hat_t.png?v=906d9eba",
+     "x": 131,
+     "y": 30,
+     "w": 71,
+     "h": 55
+    },
+    "head_hat_f": {
+     "url": "assets/characters/equip-pixels/kazuto/back/head_hat_f.png?v=0e4f4f53",
+     "x": 130,
+     "y": 29,
+     "w": 73,
+     "h": 57
+    },
+    "art_sword_knight": {
+     "url": "assets/characters/equip-pixels/kazuto/back/art_sword_knight__back.png?v=b9047c70",
+     "x": 243,
+     "y": 191,
+     "w": 65,
+     "h": 95
+    },
+    "art_staff_sage": {
+     "url": "assets/characters/equip-pixels/kazuto/back/art_staff_sage__back.png?v=32ab204e",
+     "x": 205,
+     "y": 4,
+     "w": 91,
+     "h": 300
+    },
+    "art_axe_battle": {
+     "url": "assets/characters/equip-pixels/kazuto/back/art_axe_battle__back.png?v=6256cf42",
+     "x": 239,
+     "y": 105,
+     "w": 59,
+     "h": 104
+    },
+    "art_shield_knight": {
+     "url": "assets/characters/equip-pixels/kazuto/back/art_shield_knight__back.png?v=fd24b0a6",
+     "x": 67,
+     "y": 110,
+     "w": 89,
+     "h": 193
+    },
+    "art_helm_knight": {
+     "url": "assets/characters/equip-pixels/kazuto/back/art_helm_knight__back.png?v=2e4013d7",
+     "x": 131,
+     "y": 40,
+     "w": 71,
+     "h": 68
+    }
+   }
+  }
+ },
+ "jobs": {
+  "_robe": {
+   "z": 5,
+   "layers": [
+    {
+     "part": "jf_x",
+     "erase": true,
+     "optional": true
+    },
+    {
+     "part": "jf_capeup_t",
+     "tint": "pal2",
+     "optional": true,
+     "region": "cape"
+    },
+    {
+     "part": "jf_cloth_t",
+     "tint": "main",
+     "region": "body"
+    },
+    {
+     "part": "jf_skirt_t",
+     "tint": "main",
+     "optional": true,
+     "region": "body"
+    },
+    {
+     "part": "jf_skirt_f",
+     "optional": true,
+     "region": "body"
+    }
+   ],
+   "over": {
+    "z": 45,
+    "layers": [
+     {
+      "part": "jf_sleeve_t",
+      "tint": "main",
+      "optional": true,
+      "region": "sleeve"
+     },
+     {
+      "part": "jf_sleeve_f",
+      "optional": true,
+      "region": "sleeve"
+     },
+     {
+      "part": "jf_capehem_t",
+      "tint": "pal2",
+      "optional": true,
+      "region": "cape"
+     }
+    ]
+   }
+  },
+  "_coat": {
+   "z": 5,
+   "layers": [
+    {
+     "part": "jf_x",
+     "erase": true,
+     "optional": true
+    },
+    {
+     "part": "jf_capeup_t",
+     "tint": "pal2",
+     "optional": true,
+     "region": "cape"
+    },
+    {
+     "part": "jf_cloth_t",
+     "tint": "main",
+     "region": "body"
+    },
+    {
+     "part": "jf_skirt_t",
+     "tint": "main",
+     "optional": true,
+     "region": "body"
+    },
+    {
+     "part": "jf_skirt_f",
+     "optional": true,
+     "region": "body"
+    }
+   ],
+   "over": {
+    "z": 45,
+    "layers": [
+     {
+      "part": "jf_capehem_t",
+      "tint": "pal2",
+      "optional": true,
+      "region": "cape"
+     }
+    ]
+   }
+  },
+  "_cape": {
+   "z": 5,
+   "layers": [
+    {
+     "part": "jf_cape_t",
+     "tint": "pal2",
+     "optional": true,
+     "region": "cape"
+    },
+    {
+     "part": "jf_cloth_t",
+     "tint": "main",
+     "region": "body"
+    }
+   ]
+  },
+  "_knight": {
+   "z": 5,
+   "layers": [
+    {
+     "part": "jf_cape_t",
+     "tint": "pal2",
+     "optional": true,
+     "region": "cape"
+    },
+    {
+     "part": "jf_cloth_t",
+     "tint": "main",
+     "region": "body"
+    },
+    {
+     "part": "jf_pl_t",
+     "tint": "pal2",
+     "optional": true,
+     "region": "shoulder"
+    },
+    {
+     "part": "jf_pl_f",
+     "optional": true,
+     "region": "shoulder"
+    }
+   ]
+  },
+  "_mantle": {
+   "z": 5,
+   "layers": [
+    {
+     "part": "jf_cape_t",
+     "tint": "pal2",
+     "optional": true,
+     "region": "cape"
+    },
+    {
+     "part": "jf_cloth_t",
+     "tint": "main",
+     "region": "body"
+    },
+    {
+     "part": "jf_mt_t",
+     "tint": "pal2",
+     "optional": true,
+     "region": "shoulder"
+    },
+    {
+     "part": "jf_mt_f",
+     "optional": true,
+     "region": "shoulder"
+    }
+   ]
+  },
+  "mage": {
+   "like": "_robe",
+   "pal": {
+    "main": "#4f2a78",
+    "dark": "#2a1545",
+    "light": "#a283cf",
+    "trim": "#a283cf",
+    "acc": "#a283cf"
+   },
+   "pal2": {
+    "main": "#5c3468",
+    "dark": "#28122e",
+    "light": "#7e5290",
+    "trim": "#7e5290",
+    "acc": "#7e5290"
+   }
+  },
+  "priest": {
+   "like": "_robe",
+   "pal": {
+    "main": "#e6e0cc",
+    "dark": "#9a927c",
+    "light": "#fffbea",
+    "trim": "#fffbea",
+    "acc": "#fffbea"
+   },
+   "pal2": {
+    "main": "#34509a",
+    "dark": "#18244a",
+    "light": "#6a8ad0",
+    "trim": "#6a8ad0",
+    "acc": "#6a8ad0"
+   }
+  },
+  "sage": {
+   "like": "_robe",
+   "pal": {
+    "main": "#2f6e4a",
+    "dark": "#16382a",
+    "light": "#76b48a",
+    "trim": "#76b48a",
+    "acc": "#76b48a"
+   },
+   "pal2": {
+    "main": "#b88a2a",
+    "dark": "#5a3c10",
+    "light": "#ecc66a",
+    "trim": "#ecc66a",
+    "acc": "#ecc66a"
+   }
+  },
+  "chronomancer": {
+   "like": "_robe",
+   "pal": {
+    "main": "#cbb68a",
+    "dark": "#7a6440",
+    "light": "#f2e6c2",
+    "trim": "#f2e6c2",
+    "acc": "#f2e6c2"
+   },
+   "pal2": {
+    "main": "#5a3a6e",
+    "dark": "#2a1838",
+    "light": "#9472aa",
+    "trim": "#9472aa",
+    "acc": "#9472aa"
+   }
+  },
+  "spirit_warden": {
+   "like": "_robe",
+   "pal": {
+    "main": "#5f7d34",
+    "dark": "#2e3e16",
+    "light": "#a4c070",
+    "trim": "#a4c070",
+    "acc": "#a4c070"
+   },
+   "pal2": {
+    "main": "#7a5a32",
+    "dark": "#3a2814",
+    "light": "#b48c5a",
+    "trim": "#b48c5a",
+    "acc": "#b48c5a"
+   }
+  },
+  "master": {
+   "like": "_robe",
+   "pal": {
+    "main": "#24345a",
+    "dark": "#10182e",
+    "light": "#5a72a8",
+    "trim": "#5a72a8",
+    "acc": "#5a72a8"
+   },
+   "pal2": {
+    "main": "#b8902a",
+    "dark": "#5a420e",
+    "light": "#ead07a",
+    "trim": "#ead07a",
+    "acc": "#ead07a"
+   }
+  },
+  "merchant": {
+   "like": "_coat",
+   "pal": {
+    "main": "#8a5a2a",
+    "dark": "#44280e",
+    "light": "#c8965a",
+    "trim": "#c8965a",
+    "acc": "#c8965a"
+   },
+   "pal2": {
+    "main": "#2f6a5a",
+    "dark": "#143028",
+    "light": "#64a090",
+    "trim": "#64a090",
+    "acc": "#64a090"
+   }
+  },
+  "auditor": {
+   "like": "_coat",
+   "pal": {
+    "main": "#34343e",
+    "dark": "#16161c",
+    "light": "#70707e",
+    "trim": "#70707e",
+    "acc": "#70707e"
+   },
+   "pal2": {
+    "main": "#7a1f2a",
+    "dark": "#3a0c12",
+    "light": "#b04a56",
+    "trim": "#b04a56",
+    "acc": "#b04a56"
+   }
+  },
+  "artisan": {
+   "like": "_coat",
+   "pal": {
+    "main": "#6a4a2a",
+    "dark": "#30200e",
+    "light": "#a47c52",
+    "trim": "#a47c52",
+    "acc": "#a47c52"
+   },
+   "pal2": {
+    "main": "#4a4a50",
+    "dark": "#222226",
+    "light": "#86868e",
+    "trim": "#86868e",
+    "acc": "#86868e"
+   }
+  },
+  "mechanist": {
+   "like": "_coat",
+   "pal": {
+    "main": "#2f6474",
+    "dark": "#122e36",
+    "light": "#6aa4b4",
+    "trim": "#6aa4b4",
+    "acc": "#6aa4b4"
+   },
+   "pal2": {
+    "main": "#b88a3a",
+    "dark": "#5a3e12",
+    "light": "#e8c070",
+    "trim": "#e8c070",
+    "acc": "#e8c070"
+   }
+  },
+  "loop_trader": {
+   "like": "_coat",
+   "pal": {
+    "main": "#1f5a3a",
+    "dark": "#0c2a1a",
+    "light": "#5a9a72",
+    "trim": "#5a9a72",
+    "acc": "#5a9a72"
+   },
+   "pal2": {
+    "main": "#c8a050",
+    "dark": "#6a4a18",
+    "light": "#f2d488",
+    "trim": "#f2d488",
+    "acc": "#f2d488"
+   }
+  },
+  "knight": {
+   "like": "_knight",
+   "pal": {
+    "main": "#b8bcc8",
+    "dark": "#5a5e6a",
+    "light": "#eef0f6",
+    "trim": "#eef0f6",
+    "acc": "#eef0f6"
+   },
+   "pal2": {
+    "main": "#2a4a9a",
+    "dark": "#121e48",
+    "light": "#6a8ad8",
+    "trim": "#6a8ad8",
+    "acc": "#6a8ad8"
+   }
+  },
+  "oath_knight": {
+   "like": "_knight",
+   "pal": {
+    "main": "#8a8070",
+    "dark": "#3e382e",
+    "light": "#c8bea8",
+    "trim": "#c8bea8",
+    "acc": "#c8bea8"
+   },
+   "pal2": {
+    "main": "#3a2a5a",
+    "dark": "#1a1230",
+    "light": "#6e5a96",
+    "trim": "#6e5a96",
+    "acc": "#6e5a96"
+   }
+  },
+  "magicknight": {
+   "like": "_knight",
+   "pal": {
+    "main": "#3a3a6a",
+    "dark": "#1a1a34",
+    "light": "#7a7ab0",
+    "trim": "#7a7ab0",
+    "acc": "#7a7ab0"
+   },
+   "pal2": {
+    "main": "#6a2a8a",
+    "dark": "#300e40",
+    "light": "#a466c4",
+    "trim": "#a466c4",
+    "acc": "#a466c4"
+   }
+  },
+  "waveblade": {
+   "like": "_mantle",
+   "pal": {
+    "main": "#2a6a8a",
+    "dark": "#103244",
+    "light": "#6aaccc",
+    "trim": "#6aaccc",
+    "acc": "#6aaccc"
+   },
+   "pal2": {
+    "main": "#1f8a96",
+    "dark": "#0a3c42",
+    "light": "#5ac4cc",
+    "trim": "#5ac4cc",
+    "acc": "#5ac4cc"
+   }
+  },
+  "monk": {
+   "like": "_mantle",
+   "pal": {
+    "main": "#c87a2a",
+    "dark": "#6a3a0e",
+    "light": "#f0b46a",
+    "trim": "#f0b46a",
+    "acc": "#f0b46a"
+   },
+   "pal2": {
+    "main": "#8a3a1a",
+    "dark": "#401608",
+    "light": "#c46a42",
+    "trim": "#c46a42",
+    "acc": "#c46a42"
+   }
+  },
+  "navigator": {
+   "like": "_mantle",
+   "pal": {
+    "main": "#2a3a6a",
+    "dark": "#121a34",
+    "light": "#6a7ab0",
+    "trim": "#6a7ab0",
+    "acc": "#6a7ab0"
+   },
+   "pal2": {
+    "main": "#d8d2bc",
+    "dark": "#7a7462",
+    "light": "#fffbec",
+    "trim": "#fffbec",
+    "acc": "#fffbec"
+   }
+  },
+  "surveyor": {
+   "like": "_mantle",
+   "pal": {
+    "main": "#8a6a3a",
+    "dark": "#42301a",
+    "light": "#c4a46e",
+    "trim": "#c4a46e",
+    "acc": "#c4a46e"
+   },
+   "pal2": {
+    "main": "#4a6a3a",
+    "dark": "#20301a",
+    "light": "#84a46e",
+    "trim": "#84a46e",
+    "acc": "#84a46e"
+   }
+  },
+  "hunter": {
+   "like": "_mantle",
+   "pal": {
+    "main": "#55502a",
+    "dark": "#2c2a16",
+    "light": "#b0a862",
+    "trim": "#b0a862",
+    "acc": "#b0a862"
+   },
+   "pal2": {
+    "main": "#2f6e2a",
+    "dark": "#10240f",
+    "light": "#78bf62",
+    "trim": "#78bf62",
+    "acc": "#78bf62"
+   }
+  },
+  "thief": {
+   "like": "_cape",
+   "pal": {
+    "main": "#3c3c48",
+    "dark": "#131317",
+    "light": "#7c7c90",
+    "trim": "#7c7c90",
+    "acc": "#7c7c90"
+   },
+   "pal2": {
+    "main": "#2e2a54",
+    "dark": "#0e0c1c",
+    "light": "#6a62a0",
+    "trim": "#6a62a0",
+    "acc": "#6a62a0"
+   }
+  }
+ },
+ "generated": [
+  "jf_cloth_t",
+  "jf_cape_t",
+  "jf_capeup_t",
+  "jf_skirt_t",
+  "jf_skirt_f",
+  "jf_sleeve_t",
+  "jf_sleeve_f",
+  "jf_x",
+  "jf_capehem_t",
+  "jf_capehem_f",
+  "base_cap",
+  "head_cap_t",
+  "head_cap_f",
+  "head_circlet_t",
+  "head_circlet_f",
+  "base_hat",
+  "jf_pl_t",
+  "jf_pl_f",
+  "jf_mt_t",
+  "jf_mt_f",
+  "head_hat_t",
+  "head_hat_f"
+ ]
+}
